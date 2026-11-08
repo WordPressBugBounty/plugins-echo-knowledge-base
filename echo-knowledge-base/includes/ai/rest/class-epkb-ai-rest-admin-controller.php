@@ -146,26 +146,18 @@ class EPKB_AI_REST_Admin_Controller extends EPKB_AI_REST_Base_Controller {
 						), 400 );
 					}
 
-					// Test the API key against the AI provider before saving
-					$encrypted_test_key = EPKB_Utilities::encrypt_data( $new_config[$key_field] );
-					$old_key = EPKB_AI_Config_Specs::get_unmasked_api_key_for_provider( $key_provider );
-
-					// Temporarily set the new key to test it
-					EPKB_AI_Config_Specs::update_ai_config_value( $key_field, $encrypted_test_key );
-
-					$client = EPKB_AI_Provider::get_client( $key_provider );
-					$test_result = $client->test_connection();
-
-					// Restore old key if test fails
+					// Test the API key against the AI provider before saving; nothing is stored if the test fails
+					$test_result = EPKB_AI_Provider::test_api_key( $key_provider, $new_config[$key_field] );
 					if ( is_wp_error( $test_result ) ) {
-						EPKB_AI_Config_Specs::update_ai_config_value( $key_field, $old_key );
 						return $this->create_rest_response( array( 'error' => $test_result->get_error_code(), 'message' => $test_result->get_error_message() ), 400 );
 					}
 
-					$new_config[$key_field] = $encrypted_test_key;
+					// Compare plain keys - encryption uses a random IV so encrypted values always differ
+					$key_changed = EPKB_AI_Provider::get_api_key( $key_provider ) !== $new_config[$key_field];
+					$new_config[$key_field] = EPKB_Utilities::encrypt_data( $new_config[$key_field] );
 
 					// Detect key change for the selected provider — existing training data will need re-sync
-					if ( $old_key !== $encrypted_test_key && $key_provider === $selected_provider ) {
+					if ( $key_changed && $key_provider === $selected_provider ) {
 						$collection_ids = EPKB_AI_Training_Data_Config_Specs::get_collection_ids_by_provider( $key_provider );
 						if ( ! empty( $collection_ids ) && EPKB_AI_Training_Data_DB::count_synced_data( $collection_ids ) > 0 ) {
 							$key_changed_needs_resync = true;

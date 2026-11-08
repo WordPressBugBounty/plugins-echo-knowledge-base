@@ -20,6 +20,7 @@
         <custom-type translate="1">epkb_post_type_18</custom-type>
         <custom-type translate="1">epkb_post_type_19</custom-type>
         <custom-type translate="1">epkb_post_type_20</custom-type>
+        <custom-type translate="1">echo_kb_faq</custom-type>
     </custom-types>
     <taxonomies>
         <taxonomy translate="1">epkb_post_type_1_category</taxonomy>
@@ -62,7 +63,12 @@
         <taxonomy translate="1">epkb_post_type_19_tag</taxonomy>
         <taxonomy translate="1">epkb_post_type_20_category</taxonomy>
         <taxonomy translate="1">epkb_post_type_20_tag</taxonomy>
+        <taxonomy translate="1">echo_kb_faq_category</taxonomy>
+        <taxonomy translate="1">epkb_glossary</taxonomy>
     </taxonomies>
+    <custom-term-fields>
+        <custom-term-field action="copy-once">epkb_glossary_status</custom-term-field>
+    </custom-term-fields>
     <admin-texts>
         <key name="epkb_config_1">
             <key name="breadcrumb_description_text"/>

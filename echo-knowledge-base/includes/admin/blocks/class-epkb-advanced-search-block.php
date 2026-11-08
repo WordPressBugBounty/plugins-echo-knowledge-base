@@ -222,6 +222,15 @@ final class EPKB_Advanced_Search_Block extends EPKB_Abstract_Block {
 							'advanced_search_text_highlight_enabled' => array(
 								'setting_type' => 'toggle'
 							),
+							'advanced_search_text_highlight_settings_link' => array(
+								'setting_type' => 'section_description',
+								'description' => esc_html__( 'To change the highlight colors and the position of the navigation arrows', 'echo-knowledge-base' ) . ', ',
+								'link_text' => esc_html__( 'click here', 'echo-knowledge-base' ),
+								'link_url' => admin_url( 'edit.php?post_type=' . EPKB_KB_Handler::get_post_type( EPKB_KB_Config_DB::DEFAULT_KB_ID ) . '&page=epkb-kb-configuration#settings__article-page__article-page-search-box' ),
+								'hide_on_dependencies' => array(
+									'advanced_search_text_highlight_enabled' => 'off',
+								),
+							),
 							'advanced_search_faqs_toggle' => array(
 								'setting_type' => 'toggle'
 							),

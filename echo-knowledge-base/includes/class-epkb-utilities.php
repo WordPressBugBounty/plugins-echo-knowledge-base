@@ -2466,6 +2466,9 @@ class EPKB_Utilities {
 			return '';
 		}
 
+		// SECURITY: CSS is output inside <style> elements; '<' lets an interpolated value close the element (e.g. '</style>') and is never needed in our CSS
+		$css = str_replace( '<', '', $css );
+
 		// Remove comments
 		$css = preg_replace( '/(?<!\\\\)\/\*(.*?)\*(?<!\\\\)\//Ss', '', $css );
 

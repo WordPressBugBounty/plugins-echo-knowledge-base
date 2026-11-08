@@ -959,6 +959,13 @@ jQuery( document ).ready( function( $ ) {
 	}
 
 	// Preview Update: on single setting change except colors
+	// some settings do not need to trigger AJAX update for preview
+	const noPreviewUpdateSettings = [ 'search_result_mode', 'search_box_results_style', 'article_search_box_results_style', 'article_search_result_mode', 'advanced_search_mp_show_top_category',
+		'advanced_search_ap_show_top_category', 'advanced_search_mp_results_list_size', 'advanced_search_ap_results_list_size', 'advanced_search_text_highlight_enabled',
+		'advanced_search_text_highlight_nav_style', 'advanced_search_text_highlight_nav_position', 'advanced_search_text_highlight_color', 'advanced_search_text_highlight_active_color',
+		'advanced_search_text_highlight_nav_button_color', 'advanced_search_text_highlight_nav_button_text_color',
+		'advanced_search_mp_results_page_size', 'advanced_search_ap_results_page_size', 'advanced_search_mp_box_results_style', 'advanced_search_ap_box_results_style', 'article_views_counter_method', 'back_navigation_mode', 'advanced_search_faqs_toggle'];
+
 	$( document ).on( 'change', '#epkb-fe__editor input, #epkb-fe__editor select, #epkb-fe__editor textarea', function( event, is_triggered_programmatically ) {
 
 		// Programmatically triggered 'change' event from Settings UI inherited functionality passes the additional argument to let other handlers know it was triggered by script
@@ -974,10 +981,6 @@ jQuery( document ).ready( function( $ ) {
 		let $field = $( this );
 		const field_name = $field.attr( 'name' );
 
-		// some settings do not need to trigger AJAX update for preview
-		const noPreviewUpdateSettings = [ 'search_result_mode', 'search_box_results_style', 'article_search_box_results_style', 'article_search_result_mode', 'advanced_search_mp_show_top_category',
-			'advanced_search_ap_show_top_category', 'advanced_search_mp_results_list_size', 'advanced_search_ap_results_list_size', 'advanced_search_text_highlight_enabled',
-			'advanced_search_mp_results_page_size', 'advanced_search_ap_results_page_size', 'advanced_search_mp_box_results_style', 'advanced_search_ap_box_results_style', 'article_views_counter_method', 'back_navigation_mode', 'advanced_search_faqs_toggle'];
 		if ( noPreviewUpdateSettings.includes( field_name ) ) {
 			return;
 		}
@@ -1449,6 +1452,10 @@ jQuery( document ).ready( function( $ ) {
 	// Before send AJAX request for the preview update, the color-picker should wait until the user stopped to change the color
 	let colorpicker_update_timeout = false;
 	function colorpicker_update( event, ui ) {
+
+		if ( noPreviewUpdateSettings.includes( $( event.target ).attr( 'name' ) ) ) {
+			return;
+		}
 
 		// Remove previous timeout handler
 		if ( colorpicker_update_timeout ) {

@@ -15,6 +15,7 @@ class EPKB_AI_Provider {
 	const SMARTEST_PRESET = 'smartest';
 
 	private static $cached_active_provider = null;
+	private static $test_api_keys = array();	// provider => plain key being tested before it is saved
 
 	/**
 	 * List of supported providers.
@@ -225,13 +226,13 @@ class EPKB_AI_Provider {
 		if ( $provider === self::PROVIDER_CHATGPT ) {
 			return array(
 				self::FASTEST_PRESET => array(
-					'model' => 'gpt-5.6-luna',
+					'model' => 'gpt-6-luna',
 				),
 				self::BALANCED_PRESET => array(
-					'model' => 'gpt-5.6-terra',
+					'model' => 'gpt-6.1-terra',
 				),
 				self::SMARTEST_PRESET => array(
-					'model'  => 'gpt-5.6-terra',
+					'model'  => 'gpt-6.1-sol',
 					'params' => array(
 						'reasoning'         => 'high',
 						'verbosity'         => 'medium',
@@ -246,10 +247,10 @@ class EPKB_AI_Provider {
 				'model' => 'gemini-3.5-flash-lite',
 			),
 			self::BALANCED_PRESET => array(
-				'model' => 'gemini-3.7-flash',
+				'model' => 'gemini-3.8-flash',
 			),
 			self::SMARTEST_PRESET => array(
-				'model'  => 'gemini-3.7-flash',
+				'model'  => 'gemini-3.8-flash',
 				'params' => array(
 					'thinking_level'    => 'high',
 					'max_output_tokens' => 4096,
@@ -262,7 +263,8 @@ class EPKB_AI_Provider {
 	 * Map legacy stored model IDs to stable preset behavior.
 	 *
 	 * This preserves the intent of old saved "pro" selections without keeping
-	 * the retired model definitions active in the runtime catalog.
+	 * the retired model definitions active in the runtime catalog. ChatGPT needs no
+	 * entries because its legacy pro models resolve to the Smartest preset model.
 	 *
 	 * @param string $provider
 	 * @return array
@@ -272,10 +274,7 @@ class EPKB_AI_Provider {
 		$provider = self::normalize_provider( $provider );
 
 		if ( $provider === self::PROVIDER_CHATGPT ) {
-			return array(
-				'gpt-5.2-pro' => self::SMARTEST_PRESET,
-				'gpt-5.4-pro' => self::SMARTEST_PRESET,
-			);
+			return array();
 		}
 
 		return array(
@@ -738,12 +737,31 @@ class EPKB_AI_Provider {
 	 */
 	public static function get_api_key( $provider = null ) {
 		$provider = $provider ?: self::get_active_provider();
+		if ( isset( self::$test_api_keys[ $provider ] ) ) {
+			return self::$test_api_keys[ $provider ];
+		}
 		$encrypted = EPKB_AI_Config_Specs::get_unmasked_api_key_for_provider( $provider );
 		if ( empty( $encrypted ) ) {
 			return '';
 		}
 		$decrypted = EPKB_Utilities::decrypt_data( $encrypted );
 		return $decrypted !== false ? $decrypted : '';
+	}
+
+	/**
+	 * Test an API key against the provider without saving it, so an invalid key never reaches the database
+	 *
+	 * @param string $provider Provider constant
+	 * @param string $api_key Plain API key
+	 * @return true|WP_Error
+	 */
+	public static function test_api_key( $provider, $api_key ) {
+		self::$test_api_keys[ $provider ] = $api_key;
+		try {
+			return self::get_client( $provider )->test_connection();
+		} finally {
+			unset( self::$test_api_keys[ $provider ] );
+		}
 	}
 
 	/**

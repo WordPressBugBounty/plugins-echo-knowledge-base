@@ -74,14 +74,18 @@ class EPKB_WPML {
 
 		$icl_adjust_id_url_filter_off = true;
 		$category = get_term( $category_id );
+		$icl_adjust_id_url_filter_off = $temp_icl_adjust_id_url_filter_off;
 		if ( empty( $category ) || is_wp_error( $category ) || ! property_exists( $category, 'term_id' ) ) {
 			return true;
 		}
 
+		// keep categories of a non-translatable taxonomy so that WPML does not empty the KB
+		if ( ! apply_filters( 'wpml_is_translated_taxonomy', false, $category->taxonomy ) ) {
+			return false;
+		}
+
 		$args = array( 'element_id' => $category->term_taxonomy_id, 'element_type' => 'category' );
 		$my_category_language_code = apply_filters( 'wpml_element_language_code', null, $args );
-
-		$icl_adjust_id_url_filter_off = $temp_icl_adjust_id_url_filter_off;
 
 		return $my_category_language_code != $current_lang;
 	}
@@ -109,17 +113,31 @@ class EPKB_WPML {
 
 		$icl_adjust_id_url_filter_off = true;
 		$category = get_term($category_id);
+		$icl_adjust_id_url_filter_off = $temp_icl_adjust_id_url_filter_off;
 		if ( empty( $category ) || is_wp_error( $category ) || ! property_exists( $category, 'term_id' ) ) {
 			return;
 		}
 
-		$args = array( 'element_id' => $category->term_taxonomy_id, 'element_type' => 'category' );
-		$my_category_language_code = apply_filters( 'wpml_element_language_code', null, $args );
-
-		if ( $my_category_language_code != $current_lang ) {
-			unset($seq_data[$category_id]);
+		// translated category: keep or drop the whole bucket by its language
+		if ( apply_filters( 'wpml_is_translated_taxonomy', false, $category->taxonomy ) ) {
+			$args = array( 'element_id' => $category->term_taxonomy_id, 'element_type' => 'category' );
+			$my_category_language_code = apply_filters( 'wpml_element_language_code', null, $args );
+			if ( $my_category_language_code != $current_lang ) {
+				unset( $seq_data[$category_id] );
+			}
+			return;
 		}
 
-		$icl_adjust_id_url_filter_off = $temp_icl_adjust_id_url_filter_off;
+		// shared category (taxonomy not translatable) holds articles of all languages: drop articles of other languages
+		$ix = 0;
+		foreach ( $seq_data[$category_id] as $article_id => $unused ) {
+			if ( ++$ix < 3 ) {    // first two entries are category name and description
+				continue;
+			}
+			$article_lang = apply_filters( 'wpml_element_language_code', null, array( 'element_id' => $article_id, 'element_type' => 'post' ) );
+			if ( ! empty( $article_lang ) && $article_lang != $current_lang ) {
+				unset( $seq_data[$category_id][$article_id] );
+			}
+		}
 	}
 }

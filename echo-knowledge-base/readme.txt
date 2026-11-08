@@ -7,7 +7,7 @@ Tags: knowledge base, documentation, ai, chat, faq
 Requires at least: 5.3
 Tested up to: 7.1
 Requires PHP: 5.6
-Stable tag: 17.311.1
+Stable tag: 17.320.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -266,7 +266,7 @@ For detailed setup and configuration instructions, please visit our [Documentati
 *(For more details, see our [AI Integration Guide](https://www.echoknowledgebase.com/documentation/setup-ai-provider-and-key/) in the documentation.)*
 
 **Q: What AI models do you support?**
-**A:** We support current OpenAI models (GPT-5.6 Terra and GPT-5.6 Luna) and Google Gemini models (Gemini 3.7 Flash and Gemini 3.5 Flash-Lite). Gemini models can speed up AI Chat and AI Search by up to 50%, making them an excellent choice for performance-focused deployments.
+**A:** We support current OpenAI models (GPT-6.1 Terra, GPT-6.1 Sol and GPT-6 Luna) and Google Gemini models (Gemini 3.8 Flash and Gemini 3.5 Flash-Lite). Gemini models can speed up AI Chat and AI Search by up to 50%, making them an excellent choice for performance-focused deployments.
 
 ### Support & Updates
 
@@ -349,6 +349,12 @@ For a full comparison and pricing, visit our [Pricing Page](https://www.echoknow
 18. Glossary 
 
 == Changelog ==
+
+= 17.320.0 =
+Release Date: Nov 8, 2026
+* Fix: FAQs, FAQ Groups and Glossary terms are now translatable with WPML out of the box
+* Update: new Gemini and GPT models
+* Update: Custom CSS security hardening
 
 = 17.311.1 =
 Release Date: Oct 17, 2026

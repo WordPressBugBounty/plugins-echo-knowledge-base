@@ -8,20 +8,21 @@
  */
 class EPKB_Gemini_Model_Catalog implements EPKB_AI_Model_Catalog_Interface {
 
-	const DEFAULT_MODEL = 'gemini-3.7-flash';
+	const DEFAULT_MODEL = 'gemini-3.8-flash';
 	const DEFAULT_MAX_OUTPUT_TOKENS = 8192;
 	const DEFAULT_MAX_NUM_RESULTS = 10;
 
 	const DEPRECATED_MODELS = array(
 		'gemini-2.5-flash'              => 'gemini-3.5-flash-lite',
 		'gemini-2.5-flash-lite'         => 'gemini-3.5-flash-lite',
-		'gemini-2.5-pro'                => 'gemini-3.7-flash',
-		'gemini-3-flash-preview'        => 'gemini-3.7-flash',
-		'gemini-3-pro-preview'          => 'gemini-3.7-flash',
+		'gemini-2.5-pro'                => 'gemini-3.8-flash',
+		'gemini-3-flash-preview'        => 'gemini-3.8-flash',
+		'gemini-3-pro-preview'          => 'gemini-3.8-flash',
 		'gemini-3.1-flash-lite'         => 'gemini-3.5-flash-lite',
 		'gemini-3.1-flash-lite-preview' => 'gemini-3.5-flash-lite',
-		'gemini-3.1-pro'                => 'gemini-3.7-flash',
-		'gemini-3.1-pro-preview'        => 'gemini-3.7-flash',
+		'gemini-3.1-pro'                => 'gemini-3.8-flash',
+		'gemini-3.1-pro-preview'        => 'gemini-3.8-flash',
+		'gemini-3.7-flash'              => 'gemini-3.8-flash',
 	);
 
 	/**
@@ -77,8 +78,8 @@ class EPKB_Gemini_Model_Catalog implements EPKB_AI_Model_Catalog_Interface {
 				'thinking_level_options'     => array( 'minimal', 'low', 'medium', 'high' ),
 				'parameters'                 => array( 'thinking_level', 'max_output_tokens' )
 			),
-			'gemini-3.7-flash' => array(
-				'name'                       => 'Gemini 3.7 Flash',
+			'gemini-3.8-flash' => array(
+				'name'                       => 'Gemini 3.8 Flash',
 				'type'                       => 'gemini',
 				'description'                => __( 'Latest balanced Gemini model for chat and search.', 'echo-knowledge-base' ),
 				'default_params'             => array(

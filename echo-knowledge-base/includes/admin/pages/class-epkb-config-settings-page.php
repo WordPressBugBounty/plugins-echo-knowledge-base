@@ -439,7 +439,8 @@ class EPKB_Config_Settings_Page {
 				}
 
 				if ( in_array( $setting_name, ['template_category_archive_page_style', 'articles_comments_global', 'rating_feedback_trigger_stars',
-					'rating_feedback_required_stars', 'rating_feedback_trigger_like', 'rating_feedback_required_like'] ) ) {
+					'rating_feedback_required_stars', 'rating_feedback_trigger_like', 'rating_feedback_required_like',
+					'advanced_search_text_highlight_nav_style', 'advanced_search_text_highlight_nav_position'] ) ) {
 					EPKB_HTML_Elements::custom_dropdown( array_merge_recursive( $input_args, [
 						'value' => $this->kb_config[$setting_name],
 						'input_group_class' => $input_group_class,
@@ -2438,7 +2439,6 @@ class EPKB_Config_Settings_Page {
 
 					'advanced_search_mp_filter_category_level' => 'asea',
 					// not for Main Page 'advanced_search_mp_visibility'         => 'asea',
-					'advanced_search_text_highlight_enabled' => 'asea',
 
 					// PRO feature ad
 					'asea_pro_description' => 'not_asea',
@@ -3353,6 +3353,20 @@ class EPKB_Config_Settings_Page {
 				),
 			];
 		}
+		// Article Page - Search Term Highlighting - applies to articles opened from any search results, so it does not depend on the Article Page search box settings
+		$sub_contents_configs['article-page-search-box'][] = array(
+			'title'     => esc_html__( 'Search Term Highlighting', 'echo-knowledge-base' ),
+			'fields'    => [
+				'advanced_search_text_highlight_enabled' => 'asea',
+				'advanced_search_text_highlight_nav_style' => 'asea',
+				'advanced_search_text_highlight_nav_position' => 'asea',
+				'advanced_search_text_highlight_color' => 'asea',
+				'advanced_search_text_highlight_active_color' => 'asea',
+				'advanced_search_text_highlight_nav_button_color' => 'asea',
+				'advanced_search_text_highlight_nav_button_text_color' => 'asea',
+			],
+			'data'      => ['target' => 'search-highlight-ap'],
+		);
 	}
 
 	return $sub_contents_configs;

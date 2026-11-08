@@ -48,8 +48,9 @@ class EPKB_Articles_Index_Shortcode {
 		// get add-on configuration
 		$kb_id = empty( $attributes['kb_id'] ) ? EPKB_Utilities::get_eckb_kb_id() : $attributes['kb_id'];
 		$kb_id = EPKB_Utilities::sanitize_int( $kb_id, EPKB_KB_Config_DB::DEFAULT_KB_ID );
+		$kb_config = epkb_get_instance()->kb_config_obj->get_kb_config_or_default( $kb_id );
 
-		$indexed_articles_list = self::get_indexed_articles_list( $kb_id );
+		$indexed_articles_list = self::get_indexed_articles_list( $kb_config );
 		if ( empty( $indexed_articles_list ) ) {
 			ob_start(); ?>
 			<div id="epkb-article-index-dir-container">
@@ -59,8 +60,6 @@ class EPKB_Articles_Index_Shortcode {
 			</div><?php
 			return ob_get_clean();
 		}
-
-		$kb_config = epkb_get_instance()->kb_config_obj->get_kb_config_or_default( $kb_id );
 
 		$setting_names = EPKB_Core_Utilities::get_style_setting_name( $kb_config['kb_main_page_layout'] );
 		$article_color_escaped = EPKB_Utilities::get_inline_style( 'color:: ' . $setting_names['article_font_color'], $kb_config );
@@ -138,16 +137,16 @@ class EPKB_Articles_Index_Shortcode {
 	/**
 	 * Get sorted and indexed KB articles
 	 *
-	 * @param $kb_id
+	 * @param $kb_config
 	 *
 	 * @return array
 	 */
-	private static function get_indexed_articles_list( $kb_id ) {
+	private static function get_indexed_articles_list( $kb_config ) {
 
 		// name for non-alphabetic indexes
 		$other_index_char = esc_html__( 'Other', 'echo-knowledge-base' );
 
-		$articles_list = self::get_articles_list( $kb_id );
+		$articles_list = self::get_articles_list( $kb_config );
 
         // Sort results alphabetically excluding all special characters
 		uasort( $articles_list, function ( $a, $b ) {
@@ -216,13 +215,18 @@ class EPKB_Articles_Index_Shortcode {
 	/**
 	 * Get all KB articles
 	 *
-	 * @param $kb_id
+	 * @param $kb_config
 	 *
 	 * @return array
 	 */
-	private static function get_articles_list( $kb_id ) {
+	private static function get_articles_list( $kb_config ) {
 
-		$articles_seq_data = EPKB_Utilities::get_kb_option( $kb_id, EPKB_Articles_Admin::KB_ARTICLES_SEQ_META, array(), true );
+		$articles_seq_data = EPKB_Utilities::get_kb_option( $kb_config['id'], EPKB_Articles_Admin::KB_ARTICLES_SEQ_META, array(), true );
+
+		// for WPML show only articles of the active language
+		if ( EPKB_Utilities::is_wpml_enabled( $kb_config ) ) {
+			$articles_seq_data = EPKB_WPML::apply_article_language_filter( $articles_seq_data );
+		}
 
 		$articles_list = array();
 		foreach ( $articles_seq_data as $category_id => $category_articles ) {
