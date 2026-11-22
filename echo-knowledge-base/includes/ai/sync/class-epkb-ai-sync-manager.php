@@ -377,7 +377,8 @@ class EPKB_AI_Sync_Manager {
 			);
 		}
 
-		$is_in_vector_store = $this->vector_store->get_file_details_from_vector_store( $existing_record->store_id, $file_id );
+		// check the collection's current store (it differs from the record's store if the store was re-created)
+		$is_in_vector_store = $this->vector_store->get_file_details_from_vector_store( $vector_store_id, $file_id );
 		if ( is_wp_error( $is_in_vector_store ) ) {
 			return $is_in_vector_store;
 		}

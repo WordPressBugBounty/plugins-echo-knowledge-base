@@ -443,12 +443,7 @@ jQuery( document ).ready( function( $ ) {
 
 				// Handle generic KB error (caught by KB)
 				if ( ! response.success ) {
-					try {
-						let responseJson = JSON.parse( response );
-						if ( responseJson.message ) {
-							$( 'body' ).append( $( responseJson.message ) );
-						}
-					} catch ( e ) {}
+					epkb_show_ajax_error( response );
 					return;
 				}
 
@@ -874,6 +869,14 @@ jQuery( document ).ready( function( $ ) {
 				selected_categories_preset: selected_categories_preset
 			},
 			success: function( response ) {
+
+				// the save failed so show the error and keep the unsaved changes in the editor instead of reloading
+				if ( ! response.success ) {
+					epkb_show_ajax_error( response );
+					epkb_loading_Dialog( 'remove', '', loadingContainer );
+					return;
+				}
+
 				// Add URL parameter to reopen the Page feature in the editor after reload
 				const reload_url = new URL( window.location.href );
 				reload_url.searchParams.set( 'epkb_fe_reopen_feature', feature_name );
@@ -1527,12 +1530,7 @@ jQuery( document ).ready( function( $ ) {
 				if ( response.success ) {
 
 				} else {
-					try {
-						let responseJson = JSON.parse( response );
-						if ( responseJson.message ) {
-							$( 'body' ).append( $( responseJson.message ) );
-						}
-					} catch ( e ) {}
+					epkb_show_ajax_error( response );
 				}
 
 				// Remove loading dialog
@@ -2145,6 +2143,16 @@ jQuery( document ).ready( function( $ ) {
 	function epkb_show_success_notification( $message, $title = '' ) {
 		$('.eckb-bottom-notice-message').remove();
 		$('body').append( epkb_admin_notification( $title, $message, 'success' ) );
+	}
+
+	// Show the error notice of a failed KB AJAX request; KB returns it as a JSON string that holds the notice HTML
+	function epkb_show_ajax_error( response ) {
+		try {
+			let responseJson = JSON.parse( response );
+			if ( responseJson.message ) {
+				$( 'body' ).append( $( responseJson.message ) );
+			}
+		} catch ( e ) {}
 	}
 
 	// Re-open editor if the page was reloaded programmatically on setting change

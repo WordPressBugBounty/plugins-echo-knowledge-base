@@ -1171,15 +1171,6 @@ class EPKB_AI_Utilities {
 			}
 		}
 
-		// Check for X-RateLimit-Reset from transient (second priority)
-		if ( $server_hint_delay === 0 ) {
-			$rate_limit_info = get_transient( 'epkb_openai_rate_limit' );
-			if ( ! empty( $rate_limit_info['reset_in'] ) && $rate_limit_info['remaining'] === 0 ) {
-				// Use actual reset time from OpenAI headers
-				$server_hint_delay = $rate_limit_info['reset_in'] + 1;
-			}
-		}
-
 		// Use the maximum of calculated backoff and server hint
 		$delay = max( $calculated_delay, $server_hint_delay );
 

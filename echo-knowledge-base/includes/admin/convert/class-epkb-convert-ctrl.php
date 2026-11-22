@@ -150,8 +150,6 @@ class EPKB_Convert_Ctrl {
 		// change post type for selected posts
 		$processed_articles_count = 0;
 
-		wp_suspend_cache_invalidation();
-
 		foreach ( $selected_rows as $post_id ) {
 
 			if ( ! get_post_status( $post_id ) ) {
@@ -300,15 +298,13 @@ class EPKB_Convert_Ctrl {
 			$output_message = esc_html__( 'Converting completed successfully', 'echo-knowledge-base' );
 		}
 
-		$errors_text = '';
+		// each message becomes one row in the progress log
+		$process_errors = array();
 		foreach ( $errors as $post_name => $error ) {
-			$errors_text .= '<div class="epkb-admin-row">
-				<span>' . esc_html( $post_name ) . '</span>
-				<span>' . esc_html( $error ) . '</span>
-			</div>';
+			$process_errors[] = esc_html( $post_name . ': ' . $error );
 		}
 
-		wp_die( wp_json_encode( array( 'success' => $output_message, 'inserted' => $processed_articles_count, 'process_errors' => $errors_text ) ) );
+		wp_die( wp_json_encode( array( 'success' => $output_message, 'inserted' => $processed_articles_count, 'process_errors' => $process_errors ) ) );
 	}
 
 	private function get_selected_term_filters( $source_post_type ) {

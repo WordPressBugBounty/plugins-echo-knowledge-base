@@ -174,11 +174,16 @@ class EPKB_Reset {
 		$depth++;
 
 		foreach( $category_seq_data as $category_id => $cat ) {
-			$category = $article_sequence[$category_id]; ?>
+
+			// category is missing from the articles sequence i.e. the two sequences are out of sync
+			$category = empty( $article_sequence[$category_id] ) ? array( $category_id . ' - ' . __( 'missing from the articles sequence', 'echo-knowledge-base' ), '' ) : $article_sequence[$category_id];
+
+			// the category term might be deleted while it is still in the sequence
+			$category_link = get_term_link( $category_id ); ?>
 
 			<div class="epkb-show-sequence-item epkb-show-sequence-item--depth-<?php echo esc_attr( $depth ); ?>">
 				<div class="epkb-show-sequence-category_name"  style="border-left-width: <?php echo esc_attr( $depth * 10 ); ?>px;">
-					<a href="<?php echo esc_url( get_term_link( $category_id ) ); ?>" target="_blank"><?php echo esc_html( $category[0] ); ?></a>
+					<a href="<?php echo esc_url( is_wp_error( $category_link ) ? '' : $category_link ); ?>" target="_blank"><?php echo esc_html( $category[0] ); ?></a>
 					<div class="epkb-show-sequence-category_description"><?php echo esc_html( $category[1] ); ?></div>
 				</div>
 

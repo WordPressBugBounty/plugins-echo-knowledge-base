@@ -414,6 +414,7 @@ jQuery(document).ready(function($) {
 
 		epkb_convert_data.selected_term_filters = epkb_get_selected_term_filters();
 		epkb_convert_data.selected_count = epkb_convert_data.selected_array.length;
+		epkb_convert_data.converted_count = 0;
 
 		// read settings
 		if ( epkb_convert_data.$wrap.find('input[name="convert_terms_mode"]:checked').length ) {
@@ -496,6 +497,8 @@ jQuery(document).ready(function($) {
 				return false;
 			}
 
+			epkb_convert_data.converted_count += parseInt( response.inserted ) || 0;
+
 			// Error messages that are not stopping convert
 			if ( typeof response.process_errors == 'object' ) {
 				for ( let error in response.process_errors ) {
@@ -512,7 +515,7 @@ jQuery(document).ready(function($) {
 			// Has no more steps. convert complete
 			if ( typeof response.success != 'undefined' ) {
 				$bar.epkb('progress/add_log', { message: response.success, type: 'success' });
-				$bar.epkb('progress/add_log', { message: epkb_convert_data.selected_count - epkb_convert_data.selected_array.length + ' ' + epkb_vars.msg_articles_converted, type: 'success' });
+				$bar.epkb('progress/add_log', { message: epkb_convert_data.converted_count + ' ' + epkb_vars.msg_articles_converted, type: 'success' });
 
 				$bar.epkb('progress/set', 100);
 				epkb_convert_data.$wrap.find('.epkb-convert-button-cancel').addClass('epkb-hidden');

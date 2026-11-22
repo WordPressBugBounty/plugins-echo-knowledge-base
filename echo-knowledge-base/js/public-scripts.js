@@ -1130,23 +1130,19 @@ jQuery(document).ready(function($) {
 				return false;
 			}
 
+			// keep the address bar in sync so the current section can be shared; replaceState so Back still leaves the article
+			history.replaceState( history.state, '', '#' + target );
+
+			// no scroll follows when the page is already at its end, so update the highlight now
+			TOC.scrollSpy();
+
 			let current_scroll_top = $('[data-id=' + target + ']').offset().top - TOC.offset;
 			let animate_speed = parseInt($(this).closest('.eckb-article-toc').data('speed'));
 			$('body, html').animate({ scrollTop: current_scroll_top }, animate_speed);
 			return false;
 			});
-			
+
 			this.scrollSpy();
-			
-			// scroll to element if it is in the hash 
-			if ( ! location.hash ) {
-				return;
-			}
-			
-			let hash_link = $('[data-target=' + location.hash.slice(1) + ']' );
-			if ( hash_link.length ) {
-				hash_link.trigger( 'click' );
-			}
 		},
 		
 		getOptions: function() {
@@ -1343,10 +1339,12 @@ jQuery(document).ready(function($) {
 			let $highlightedEl = false;
 			let offset = $articleTocLocal.data( 'offset' );
 
-			// scrolled to the end, activate last el
+			// scrolled to the end where the last sections share the screen: activate the one the reader chose in the TOC or URL if it is in view, otherwise the last el
 			if ( currentBottom == $(document).height() ) {
 				highlighted = true;
-				$highlightedEl = $('.eckb-article-toc__level a').last();
+				let $chosenEl = $('.eckb-article-toc__level a').filter( function() { return this.hash === location.hash; } );
+				let $chosenHeader = $( '[data-id="' + CSS.escape( $chosenEl.attr( 'data-target' ) ) + '"]' );
+				$highlightedEl = $chosenHeader.length && $chosenHeader.offset().top > currentTop ? $chosenEl : $('.eckb-article-toc__level a').last();
 				$('.eckb-article-toc__level a').removeClass('active');
 				$highlightedEl.addClass('active');
 			// at least less than 1 px from the end
@@ -1418,6 +1416,31 @@ jQuery(document).ready(function($) {
 				let $tocTitle = $tocInner.find( '.eckb-article-toc__title' );   // TOC may be rendered without a title
 				$tocInner.scrollTop( highlightPosition - ( $tocTitle.length ? $tocTitle.position().top : 0 ) );
 			}
+		},
+
+		// deep link from outside the page: jump to the heading and keep it aligned while content above it is still loading, until the reader scrolls
+		scrollToHash: function() {
+			let $header = $( '[data-id="' + CSS.escape( location.hash.slice( 1 ) ) + '"]:visible' );
+			if ( ! location.hash || ! $header.length ) {
+				return;
+			}
+
+			let aligned_top;
+			let observer = new ResizeObserver( function() {
+				window.scrollTo( { top: $header.offset().top - TOC.offset, behavior: 'instant' } );
+				aligned_top = window.scrollY;
+			} );
+			observer.observe( document.body );
+			observer.observe( $( '#eckb-article-content-body' )[0] );
+
+			// a scroll to any other position was not ours, so the reader has moved on
+			let stop_on_reader_scroll = function() {
+				if ( Math.abs( window.scrollY - aligned_top ) > 1 ) {
+					observer.disconnect();
+					$( window ).off( 'scroll', stop_on_reader_scroll );
+				}
+			};
+			$( window ).on( 'scroll', stop_on_reader_scroll );
 		},
 	};
 	function mobile_TOC() {
@@ -1502,6 +1525,14 @@ jQuery(document).ready(function($) {
 			$(window).off('scroll.eckbTOCspy resize.eckbTOCspy');
 			$(window).on('scroll.eckbTOCspy', TOC.scrollSpy);
 			$(window).on('resize.eckbTOCspy', TOC.scrollSpy);
+
+			// not on Back/Forward, where the browser restores the reader's own scroll position
+			if ( performance.getEntriesByType( 'navigation' )[0].type !== 'back_forward' ) {
+				TOC.scrollToHash();
+			}
+
+			// anchor changed in the address bar of the already open article
+			$(window).on('hashchange', TOC.scrollToHash);
 		  }, 500);
 
 		// Article Views Counter ----------------------------------/

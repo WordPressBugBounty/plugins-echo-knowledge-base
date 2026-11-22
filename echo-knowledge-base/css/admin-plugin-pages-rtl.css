@@ -3147,16 +3147,6 @@
   left: auto;
   right: 58px;
 }
-[dir=rtl] .epkb-features-container .epkb-features__new-feature .epkb-fnf__header .epkb-fnf__header__widget {
-  right: -47px;
-  left: auto;
-  padding: 35px 42px 3px 34px;
-  transform: rotate(40deg);
-}
-[dir=rtl] .epkb-features-container .epkb-features__new-feature .epkb-fnf__header .epkb-fnf__header__widget .epkbfa-puzzle-piece {
-  left: auto;
-  right: 56px;
-}
 [dir=rtl] .epkb-features-container .epkb-elementor-msg {
   margin-left: unset;
   margin-right: 20px;

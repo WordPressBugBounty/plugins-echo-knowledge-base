@@ -7,7 +7,7 @@ Tags: knowledge base, documentation, ai, chat, faq
 Requires at least: 5.3
 Tested up to: 7.1
 Requires PHP: 5.6
-Stable tag: 17.320.0
+Stable tag: 17.400.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -349,6 +349,15 @@ For a full comparison and pricing, visit our [Pricing Page](https://www.echoknow
 18. Glossary 
 
 == Changelog ==
+
+= 17.400.0 =
+Release Date: Nov 22, 2026
+* New: AI Training Data now includes content from articles built with Divi 5
+* Update: AI API key is verified with the AI provider before it is saved
+* Update: Articles Index shortcode and block show only articles in the current language when WPML is active
+* Update: clicking an article TOC item updates the URL so the section link can be shared
+* Update: removed links to retired demo websites
+* Fix: article TOC links opened from outside the article now land on the correct section
 
 = 17.320.0 =
 Release Date: Nov 8, 2026

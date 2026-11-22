@@ -130,7 +130,8 @@ class EPKB_Glossary_Frontend {
 				}
 
 				$escaped_name = preg_quote( $term->name, '/' );
-				$pattern = '/(?<!\w)(' . $escaped_name . ')(?!\w)/iu';
+				// '&' and '#' in the lookbehind keep a term such as "amp" or "8217" from matching inside an HTML entity (&amp; &#8217;)
+				$pattern = '/(?<![\w&#])(' . $escaped_name . ')(?!\w)/iu';
 
 				if ( preg_match( $pattern, $parts[$i] ) ) {
 					$tooltip_text = esc_attr( $term->description );

@@ -88,8 +88,8 @@ class EPKB_Gemini_Client {
 				return $parsed;
 			}
 
-			// 6. Check if we should do a short retry e.g., for transient network errors
-			$last_error = $request_duration < 5 && $attempt < self::DEFAULT_MAX_RETRIES ? null : $parsed;
+			// 6. Keep the error so that the next attempt waits (backoff or the Retry-After sent by the provider) instead of retrying a rate limit right away
+			$last_error = $parsed;
 
 		} // end for()
 

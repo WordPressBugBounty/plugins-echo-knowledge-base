@@ -20,7 +20,8 @@ class EPKB_Export_Import {
 										// FUTURE DODO Links Editor and MKB
 							);
 
-	private $ignored_fields = array('id', 'status', 'kb_main_pages', 'kb_name', 'kb_articles_common_path','categories_in_url_enabled','wpml_is_enabled');
+	// version fields are ignored because an imported older version would run the plugin upgrades again for all KBs
+	private $ignored_fields = array('id', 'status', 'kb_main_pages', 'kb_name', 'kb_articles_common_path','categories_in_url_enabled','wpml_is_enabled', 'upgrade_plugin_version', 'first_plugin_version');
 
 	/**
 	 * Run export

@@ -148,30 +148,9 @@ class EPKB_Articles_Index_Shortcode {
 
 		$articles_list = self::get_articles_list( $kb_config );
 
-        // Sort results alphabetically excluding all special characters
+		// Sort by the same cleaned title that decides the index section (special characters and leading numbers removed) so that sections are in alphabetical order
 		uasort( $articles_list, function ( $a, $b ) {
-
-			// get first letter - if article starts with non-letter, then set to empty
-			$is_first_a_letter = preg_match( '/[\p{L}]/u', mb_substr( trim( $a ), 0, 1 ) );
-			$is_first_b_letter = preg_match( '/[\p{L}]/u', mb_substr( trim( $b ), 0, 1 ) );
-
-			// CASE: if only one of the articles starts with letter, then it always has higher priority
-			if ( empty( $is_first_a_letter ) && ! empty( $is_first_b_letter ) ) {
-				return 1;
-			}
-			if ( ! empty( $is_first_a_letter ) && empty( $is_first_b_letter ) ) {
-				return 0;
-			}
-
-			// CASE: if both articles start with letter or both articles start with non-letter character, then sort alphabetically by first letter
-			$a = self::clean_string_for_alphabetically_sorting( $a );
-			$b = self::clean_string_for_alphabetically_sorting( $b );
-
-			if ( $a == $b ) {
-				return 0;
-			}
-
-			return ( $a < $b ) ? -1 : 1;
+			return strcmp( self::clean_string_for_alphabetically_sorting( $a ), self::clean_string_for_alphabetically_sorting( $b ) );
 		} );
 
 		$indexed_articles_list = array();

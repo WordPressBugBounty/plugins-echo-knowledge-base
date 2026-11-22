@@ -135,6 +135,7 @@ class EPKB_AI_Search_Results_Handler {
 
 		// Build articles data array
 		$articles_data = array();
+		$content_processor = new EPKB_AI_Content_Processor();
 		foreach ( $articles as $post ) {
 			$article_url = get_permalink( $post->ID );
 			if ( empty( $article_url ) || is_wp_error( $article_url ) ) {
@@ -145,7 +146,7 @@ class EPKB_AI_Search_Results_Handler {
 				'id' => $post->ID,
 				'title' => $post->post_title,
 				'url' => $article_url,
-				'excerpt' => EPKB_Utilities::is_link_editor( $post ) ? '' : ( ! empty( $post->post_excerpt ) ? $post->post_excerpt : wp_trim_words( $post->post_content, 25 ) )
+				'excerpt' => EPKB_Utilities::is_link_editor( $post ) ? '' : ( ! empty( $post->post_excerpt ) ? $post->post_excerpt : wp_trim_words( $content_processor->get_plain_text( $post->post_content ), 25 ) )
 			);
 		}
 

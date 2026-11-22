@@ -69,7 +69,7 @@ class EPKB_Uninstall {
 	    wp_clear_scheduled_hook( 'epkb_do_content_analysis_cron_event' );
 
 	    // Delete AI transients
-	    delete_transient( 'epkb_openai_rate_limit' );
+	    delete_transient( 'epkb_chatgpt_rate_limit' );
 	    delete_transient( 'epkb_ai_dashboard_status' );
 	    delete_transient( 'epkb_ai_chat_security_logs' );
 	    delete_transient( 'epkb_ai_sync_lock' );

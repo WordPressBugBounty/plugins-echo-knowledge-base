@@ -80,6 +80,11 @@ class EPKB_AI_ChatGPT_Vector_Store {
 				return $existing_store_id;
 			}
 
+			// keep the store on any other error (timeout, rate limit, invalid key) - it still holds the synced files
+			if ( $store_info->get_error_code() !== 'not_found' ) {
+				return $store_info;
+			}
+
 			// If store doesn't exist anymore, clear it from the collection
 			$collection_config['ai_training_data_store_id'] = '';
 			$collection_config['override_vector_store_id'] = true; // Allow overriding the vector store ID
@@ -297,7 +302,7 @@ class EPKB_AI_ChatGPT_Vector_Store {
 	 *
 	 * @param string $vector_store_id Vector store ID
 	 * @param string $file_id File ID
-	 * @return array|WP_Error File details or error
+	 * @return array|false|WP_Error File details, false if the file is not in the vector store, or error
 	 */
 	public function get_file_details_from_vector_store( $vector_store_id, $file_id ) {
 
@@ -305,7 +310,9 @@ class EPKB_AI_ChatGPT_Vector_Store {
 			return new WP_Error( 'missing_params', __( 'Vector store ID and file ID are required', 'echo-knowledge-base' ) );
 		}
 
-		return $this->client->request( self::VECTOR_STORES_ENDPOINT . "/{$vector_store_id}" . self::FILES_ENDPOINT . "/{$file_id}", array(), 'GET', 'vector_store_file' );
+		$response = $this->client->request( self::VECTOR_STORES_ENDPOINT . "/{$vector_store_id}" . self::FILES_ENDPOINT . "/{$file_id}", array(), 'GET', 'vector_store_file' );
+
+		return is_wp_error( $response ) && $response->get_error_code() === 'not_found' ? false : $response;
 	}
 
 	/**
@@ -324,10 +331,11 @@ class EPKB_AI_ChatGPT_Vector_Store {
 		for ( $attempt = 0; $attempt < self::FILE_PROCESSING_POLL_ATTEMPTS; $attempt++ ) {
 			$file_details = $this->get_file_details_from_vector_store( $vector_store_id, $file_id );
 			if ( is_wp_error( $file_details ) ) {
-				if ( $file_details->get_error_code() !== 'not_found' ) {
-					return $file_details;
-				}
-			} else {
+				return $file_details;
+			}
+
+			// false means the file is not in the vector store yet so keep polling
+			if ( $file_details !== false ) {
 				$status = isset( $file_details['status'] ) ? strtolower( (string) $file_details['status'] ) : '';
 				if ( $status === '' || $status === 'completed' ) {
 					return $file_details;

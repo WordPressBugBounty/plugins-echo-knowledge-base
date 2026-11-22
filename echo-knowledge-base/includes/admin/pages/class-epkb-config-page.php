@@ -748,7 +748,6 @@ class EPKB_Config_Page {
 				'title'        => esc_html__( 'AI Smart Search', 'echo-knowledge-base' ),
 				'desc'         => esc_html__( 'Display AI-powered smart search with customizable results columns and sections.', 'echo-knowledge-base' ),
 				'desc_escaped' => $this->get_ai_smart_search_box_html( $kb_id ),
-				'demo'         => 'https://contentdisplay.wpengine.com/contact-us/',
 				'docs'         => 'https://www.echoknowledgebase.com/documentation/ai-smart-search-shortcode/',
 			],
 			[

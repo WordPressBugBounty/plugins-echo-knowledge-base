@@ -225,8 +225,7 @@ class EPKB_Layout_Article_Sidebar extends EPKB_Layout {
 
 						/** RECURSION DISPLAY SUB-SUB-...-CATEGORIES */
 						if ( ! empty( $sub_sub_category_list ) && strlen( $level ) < 20 ) {
-							$levelNum ++;
-							$this->display_sub_sub_categories( $sub_sub_category_list, $level, $levelNum, $current_category_id );
+							$this->display_sub_sub_categories( $sub_sub_category_list, $level, $levelNum + 1, $current_category_id );
 						}
 
 						/** DISPLAY SUB-SUB-CATEGORY ARTICLES LIST */

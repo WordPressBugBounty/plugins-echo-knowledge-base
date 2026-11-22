@@ -93,10 +93,13 @@ class EPKB_AI_Gemini_Vector_Store {
 				return $existing_store_id;
 			}
 
-			// Store doesn't exist anymore, clear it
-			$collection_config['ai_training_data_store_id'] = '';
-			$collection_config['override_vector_store_id'] = true;
-			EPKB_AI_Training_Data_Config_Specs::update_training_data_collection( $collection_id, $collection_config );
+			// keep the store on any other error (timeout, rate limit, invalid key) - it still holds the synced files.
+			// Gemini reports a missing store as 403 permission denied (authentication_failed), the same as a key without access to the store
+			if ( ! in_array( $store_info->get_error_code(), array( 'not_found', 'authentication_failed' ), true ) ) {
+				return $store_info;
+			}
+
+			// the stored ID is replaced below only once a new store is created, so a failed creation does not leave the collection without a store
 		}
 
 		// Create new store

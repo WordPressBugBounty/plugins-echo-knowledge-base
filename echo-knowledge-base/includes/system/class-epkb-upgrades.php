@@ -145,8 +145,6 @@ class EPKB_Upgrades {
 	 */
 	private static function invoke_upgrades( $last_version ) {
 
-		self::maybe_upgrade_ai_configuration();
-
 		// update all KBs
 		$all_kb_configs = epkb_get_instance()->kb_config_obj->get_kb_configs();
 		foreach ( $all_kb_configs as $kb_config ) {
@@ -156,7 +154,10 @@ class EPKB_Upgrades {
 			$kb_config['upgrade_plugin_version'] = Echo_Knowledge_Base::$version;
 
 			// store the updated KB data
-			epkb_get_instance()->kb_config_obj->update_kb_configuration( $kb_config['id'], $kb_config );
+			$result = epkb_get_instance()->kb_config_obj->update_kb_configuration( $kb_config['id'], $kb_config );
+			if ( is_wp_error( $result ) ) {
+				EPKB_Logging::add_log( 'Could not save upgraded KB configuration', $kb_config['id'], $result );
+			}
 		}
 
 		// ensure default KB is updated
@@ -252,9 +253,7 @@ class EPKB_Upgrades {
 		$training_data_db->migrate_error_to_skipped();
 	}
 
-	/**
-	 * AI configuration migrations. Runs once per plugin version upgrade via invoke_upgrades(); idempotent via static flag.
-	 *
+	/*
 	 * =========================================================================
 	 * AI Provider/Model Maintenance Playbooks
 	 * =========================================================================
@@ -279,12 +278,11 @@ class EPKB_Upgrades {
 		 *     the catalog DEFAULT_MODEL constant.
 		 *  4. Verify runtime resolution still matches the intended preset contract.
 	 *
-	 * Playbook B — Retire or rename a model (runs via maybe_upgrade_ai_configuration()):
+	 * Playbook B — Retire or rename a model (no upgrade step; stored config holds presets, not model IDs):
 	 *  1. Add 'old-id' => 'new-id' to the provider catalog DEPRECATED_MODELS constant.
-	 *     That covers legacy stored model IDs when provider preset migration resolves them and
-	 *     also covers runtime resolution.
-	 *  2. If the replacement model needs preset or stored-config rewrites, add that logic to
-	 *     EPKB_AI_Provider::migrate_ai_config(). Keep these migrations idempotent.
+	 *     resolve_model_name() applies it at runtime.
+	 *  2. A retired/unknown stored preset falls back to 'balanced' via normalize_preset_key(). If a different
+	 *     fallback is needed, add it to EPKB_AI_Provider::migrate_ai_config() (applied on settings save).
 	 *  3. If the old ID appears outside the catalogs, remove or update those literals. In the
 	 *     base plugin, remaining non-catalog literals should usually be limited to migration code.
 	 *
@@ -306,27 +304,6 @@ class EPKB_Upgrades {
 	 *  6. class-epkb-ai-training-data-config-specs.php — 'ai_training_data_provider' default.
 	 *  7. class-epkb-ai-config-specs.php — collection fallback provider.
 	 */
-	private static function maybe_upgrade_ai_configuration() {
-		static $ai_config_migration_done = false;
-
-		if ( $ai_config_migration_done ) {
-			return;
-		}
-		$ai_config_migration_done = true;
-
-		$ai_config = get_option( 'epkb_ai_configuration', array() );
-		if ( empty( $ai_config ) || ! is_array( $ai_config ) ) {
-			return;
-		}
-
-		$migrated_config = EPKB_AI_Provider::migrate_ai_config( $ai_config );
-		if ( maybe_serialize( $migrated_config ) === maybe_serialize( $ai_config ) ) {
-			return;
-		}
-
-		update_option( 'epkb_ai_configuration', $migrated_config, true );
-		EPKB_AI_Config_Specs::clear_cache();
-	}
 
 	/**
 	 * Set glossary_enable to 'off' for existing users (16.011.1 or less). New users get default 'on' from spec.
@@ -359,10 +336,10 @@ class EPKB_Upgrades {
 		}
 		$ai_migration_done = true;
 
-		// Set chatgpt as default provider for existing users who don't have it set
-		// New users will get 'gemini' from the default config spec
+		// Set chatgpt as provider for existing users: either no provider is set, or the legacy ai_key (OpenAI only) is still present,
+		// in which case an earlier upgrade step already stored the 'gemini' default. New users get 'gemini' from the default config spec
 		$raw_config = get_option( 'epkb_ai_configuration', array() );
-		if ( empty( $raw_config['ai_provider'] ) ) {
+		if ( empty( $raw_config['ai_provider'] ) || ! empty( $raw_config['ai_key'] ) ) {
 			$raw_config['ai_provider'] = 'chatgpt';
 		}
 
@@ -477,7 +454,6 @@ class EPKB_Upgrades {
 	private static function upgrade_to_v13_60_0( &$kb_config ) {
 		if ( $kb_config['kb_main_page_layout'] == EPKB_Layout::CLASSIC_LAYOUT ) {
 			$kb_config['sub_article_list_margin'] = 20;
-			$kb_config['nof_articles_displayed'] = 0;
 		}
 	}
 

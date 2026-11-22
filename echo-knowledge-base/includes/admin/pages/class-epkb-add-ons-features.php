@@ -545,17 +545,6 @@ class EPKB_Add_Ons_Features {
 	}
 
 	/**
-	 * Display list of CREL add-on features
-	 */
-	public static function display_crel_features_details() {
-		$features = self::crel_features_list();
-		$features = empty($features) || ! is_array($features) ? array() : $features;
-		foreach ( $features as $date => $feature ) {
-			self::new_feature( $date, $feature );
-		}
-	}
-
-	/**
 	 * Display feature information with image.
 	 *
 	 * @param $date
@@ -584,9 +573,6 @@ class EPKB_Add_Ons_Features {
 					case 'new-plugin':
 						echo '<span class="epkb-fnf__header__new-add-on"> <i class="epkbfa epkbfa-plug " aria-hidden="true"></i>' . esc_html__( 'New Plugin', 'echo-knowledge-base') . '</span>';
 						break;
-					case 'widget':
-						echo '<span class="epkb-fnf__header__widget"> <i class="epkbfa epkbfa-puzzle-piece " aria-hidden="true"></i>' . esc_html__( 'Widget', 'echo-knowledge-base') . '</span>';
-						break;
 				} ?>
 				<h3 class="epkb-fnf__header__title"><?php echo esc_html( $args['title'] ); ?></h3>
 			</div>		<?php
@@ -599,27 +585,22 @@ class EPKB_Add_Ons_Features {
 				<div class="epkb-fnf__video">
 					<iframe width="560" height="170" src="<?php echo esc_url( $args['video'] ); ?>" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 				</div>			<?php
-			}
-			if ( $args['plugin-type'] != 'elementor' ) { ?>
-	            <div class="epkb-fnf__meta">					<?php
-		            switch ( $args['plugin-type'] ) {
-			            case 'add-on':
-				            echo '<div class="epkb-fnf__meta__addon">' . esc_html__( 'Add-on', 'echo-knowledge-base') . '</div>';
-				            break;
-			            case 'core':
-				            echo '<div class="epkb-fnf__meta__core">' . esc_html__( 'Core', 'echo-knowledge-base') . '</div>';
-				            break;
-			            case 'plugin':
-				            echo '<div class="epkb-fnf__meta__addon">' . esc_html__( 'Plugin', 'echo-knowledge-base') . '</div>';
-				            break;
-			            case 'elementor':
-				            echo '<div class="epkb-fnf__meta__addon">' . esc_html__( 'Elementor', 'echo-knowledge-base') . '</div>';
-				            break;
-		            }    ?>
-					<div class="epkb-fnf__meta__plugin"><?php echo esc_html( $args['plugin'] ); ?></div>
-					<div class="epkb-fnf__meta__date"><?php echo esc_html( $date ); ?></div>
-				</div>			<?php
-			}   ?>
+			}	?>
+			<div class="epkb-fnf__meta">				<?php
+				switch ( $args['plugin-type'] ) {
+					case 'add-on':
+						echo '<div class="epkb-fnf__meta__addon">' . esc_html__( 'Add-on', 'echo-knowledge-base') . '</div>';
+						break;
+					case 'core':
+						echo '<div class="epkb-fnf__meta__core">' . esc_html__( 'Core', 'echo-knowledge-base') . '</div>';
+						break;
+					case 'plugin':
+						echo '<div class="epkb-fnf__meta__addon">' . esc_html__( 'Plugin', 'echo-knowledge-base') . '</div>';
+						break;
+				}	?>
+				<div class="epkb-fnf__meta__plugin"><?php echo esc_html( $args['plugin'] ); ?></div>
+				<div class="epkb-fnf__meta__date"><?php echo esc_html( $date ); ?></div>
+			</div>
 			<div class="epkb-fnf__body">
 				<p>
 					<?php echo wp_kses_post( $args['description']); ?>
@@ -633,126 +614,6 @@ class EPKB_Add_Ons_Features {
 			}       ?>
 
 		</div>    <?php
-	}
-
-	/**
-	 * Filter crel features array to add latest
-	 * @return array
-	 */
-	private static function crel_features_list() {
-		$features = array();
-
-		$features['2020.12.15'] = array(
-			'plugin'            => esc_html__( 'Widget', 'echo-knowledge-base'),
-			'title'             => esc_html__( 'Image Guide', 'echo-knowledge-base'),
-			'description'       => '<p>' . esc_html__( "Add hotspots to screenshots and images, and connect each hotspot to a note.", 'echo-knowledge-base') . '</p>',
-			'video'             => 'https://www.youtube.com/embed/SZEP_zxBvy4',
-			'learn_more_url'    => 'https://www.creative-addons.com/elementor-widgets/image-guide/',
-			'plugin-type'       => 'elementor',
-			'type'              => 'widget'
-		);
-
-		$features['2020.12.16'] = array(
-			'plugin'            => esc_html__( 'Widget', 'echo-knowledge-base'),
-			'title'             => esc_html__( 'Text and Image', 'echo-knowledge-base'),
-			'description'       => '<p>' . esc_html__( 'Easy way to add text and image combo with one widget.', 'echo-knowledge-base') . '</p>',
-			'video'             => 'https://www.youtube.com/embed/0Lpi-M2i32U',
-			'learn_more_url'    => 'https://www.creative-addons.com/elementor-widgets/text-image/',
-			'plugin-type'       => 'elementor',
-			'type'              => 'widget'
-		);
-
-		$features['2020.10.15'] = array(
-			'plugin'            => esc_html__( 'Widget', 'echo-knowledge-base'),
-			'title'             => esc_html__( 'Notification Box', 'echo-knowledge-base'),
-			'description'       => '<p>' . esc_html__( "Provide important information using a prominent style to instantly catch reader's attention.", 'echo-knowledge-base') . '</p>',
-			'image'             => 'https://www.creative-addons.com/wp-content/uploads/2020/10/Notification-box-features.jpg',
-			'learn_more_url'    => 'https://www.creative-addons.com/elementor-widgets/notification-box/',
-			'plugin-type'       => 'elementor',
-			'type'              => 'widget'
-		);
-
-		$features['2020.10.16'] = array(
-			'plugin'            => esc_html__( 'Widget', 'echo-knowledge-base'),
-			'title'             => esc_html__( 'Advanced Heading', 'echo-knowledge-base'),
-			'description'       => '<p>' . esc_html__( 'Create custom headings with lots of options. Add a link or a badge to take your documentation to the next level.', 'echo-knowledge-base') . '</p>',
-			'image'             => 'https://www.creative-addons.com/wp-content/uploads/2020/10/advanced-heading-features.jpg',
-			'learn_more_url'    => 'https://www.creative-addons.com/elementor-widgets/advanced-heading/',
-			'plugin-type'       => 'elementor',
-			'type'              => 'widget'
-		);
-
-		$features['2020.10.17'] = array(
-			'plugin'            => esc_html__( 'Widget', 'echo-knowledge-base'),
-			'title'             => esc_html__( 'Step-by-step / How To', 'echo-knowledge-base'),
-			'description'       => '<p>' . esc_html__( 'Create amazing step-by-step documentation consistently and quickly with our powerful Steps widget.', 'echo-knowledge-base') . '</p>',
-			'image'             => 'https://www.creative-addons.com/wp-content/uploads/2020/10/steps-features.jpg',
-			'learn_more_url'    => 'https://www.creative-addons.com/elementor-widgets/steps/',
-			'plugin-type'       => 'elementor',
-			'type'              => 'widget'
-		);
-
-		$features['2021.05.20'] = array(
-			'plugin'            => esc_html__( 'Widget', 'echo-knowledge-base'),
-			'title'             => esc_html__( 'Code Block', 'echo-knowledge-base'),
-			'description'       => '<p>' . esc_html__( "Embed source code examples in your article. The user can copy and expand the code. Show code examples in CSS, HTML, JS, PHP, C# and more.", 'echo-knowledge-base') . '</p>',
-			'image'             => 'https://www.creative-addons.com/wp-content/uploads/2021/06/Code-block-top-image-5.png',
-			'learn_more_url'    => 'https://www.creative-addons.com/elementor-widgets/code-block/',
-			'plugin-type'       => 'elementor',
-			'type'              => 'widget'
-		);
-		
-		$features['2020.10.18'] = array(
-		   'plugin'            => esc_html__( 'Widget', 'echo-knowledge-base'),
-		   'title'             => esc_html__( 'Advanced Lists', 'echo-knowledge-base'),
-		   'description'       => '<p>' . esc_html__( 'Make multi-level lists easily. Show levels as numbers, letters or in other formats.', 'echo-knowledge-base') . '</p>',
-		   'image'             => 'https://www.creative-addons.com/wp-content/uploads/2020/10/advanced-list-features.jpg',
-		   'learn_more_url'    => 'https://www.creative-addons.com/elementor-widgets/advanced-lists/',
-		   'plugin-type'       => 'elementor',
-		   'type'              => 'widget'
-		);
-
-		$features['2020.10.19'] = array(
-			'plugin'            => esc_html__( 'Widget', 'echo-knowledge-base'),
-			'title'             => esc_html__( 'KB Search', 'echo-knowledge-base'),
-			'description'       => '<p>' . esc_html__( 'Add a Search Box to any page to search documentation stored in Echo Knowledge Base.', 'echo-knowledge-base') . '</p>',
-			'image'             => 'https://www.creative-addons.com/wp-content/uploads/2020/10/kb-search-features.jpg',
-			'learn_more_url'    => 'https://www.creative-addons.com/elementor-widgets/knowledge-base-search/',
-			'plugin-type'       => 'elementor',
-			'type'              => 'widget'
-		);
-
-		$features['2020.10.20'] = array(
-			'plugin'            => esc_html__( 'Widget', 'echo-knowledge-base'),
-			'title'             => esc_html__( 'KB Categories', 'echo-knowledge-base'),
-			'description'       => '<p>' . esc_html__( 'Display your Knowledge base Categories in stunning layouts with our powerful Elementor widget.', 'echo-knowledge-base') . '</p>',
-			'image'             => 'https://www.creative-addons.com/wp-content/uploads/2020/10/more-kb-widgets-features.jpg',
-			'learn_more_url'    => 'https://www.creative-addons.com/elementor-widgets/knowledge-base-categories/',
-			'plugin-type'       => 'elementor',
-			'type'              => 'widget'
-		);
-
-		$features['2020.10.21'] = array(
-			'plugin'            => esc_html__( 'Widget', 'echo-knowledge-base'),
-			'title'             => esc_html__( 'KB Recent Articles', 'echo-knowledge-base'),
-			'description'       => '<p>' . esc_html__( 'Display your Knowledge Base Articles in stunning layouts with our powerful Elementor widget.', 'echo-knowledge-base') . '</p>',
-			'image'             => 'https://www.creative-addons.com/wp-content/uploads/2020/10/more-kb-widgets-features.jpg',
-			'learn_more_url'    => 'https://www.creative-addons.com/elementor-widgets/knowledge-base-recent-articles/',
-			'plugin-type'       => 'elementor',
-			'type'              => 'widget'
-		);
-
-		$features['2020.10.22'] = array(
-			'plugin'            => esc_html__( 'Widget', 'echo-knowledge-base'),
-			'title'             => esc_html__( 'Knowledge Base Widget', 'echo-knowledge-base'),
-			'description'       => '<p>' . esc_html__( 'Display your Knowledge base on any page.', 'echo-knowledge-base') . '</p>',
-			'image'             => 'https://www.creative-addons.com/wp-content/uploads/2020/10/kb-main-page-features.jpg',
-			'learn_more_url'    => 'https://www.creative-addons.com/elementor-widgets/knowledge-base/',
-			'plugin-type'       => 'elementor',
-			'type'              => 'widget'
-		);
-
-		return $features;
 	}
 }
 

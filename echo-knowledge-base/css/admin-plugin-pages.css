@@ -10567,20 +10567,6 @@ html:not(:lang(en)) #ekb-admin-page-wrap .epkb-settings-control-type-toggle .epk
   top: 12px;
   left: 58px;
 }
-.epkb-features-container .epkb-features__new-feature .epkb-fnf__header .epkb-fnf__header__widget {
-  position: absolute;
-  top: -14px;
-  left: -47px;
-  background-color: #507AB8;
-  padding: 35px 34px 3px 42px;
-  color: #FFFFFF;
-  transform: rotate(-40deg);
-}
-.epkb-features-container .epkb-features__new-feature .epkb-fnf__header .epkb-fnf__header__widget .epkbfa-puzzle-piece {
-  position: absolute;
-  top: 19px;
-  left: 56px;
-}
 .epkb-features-container .epkb-features__new-feature .epkb-fnf__img {
   height: 170px;
   overflow: hidden;

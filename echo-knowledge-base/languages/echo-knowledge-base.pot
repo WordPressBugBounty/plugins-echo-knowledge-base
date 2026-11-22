@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Knowledge Base for Documents and FAQs\n"
-"POT-Creation-Date: 2026-10-31 06:07-0700\n"
+"POT-Creation-Date: 2026-11-22 09:15-0700\n"
 "PO-Revision-Date: 2025-06-08 08:46-0700\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -807,9 +807,9 @@ msgstr ""
 #: includes/admin/kb-configuration/class-epkb-kb-config-specs.php:3493
 #: includes/admin/kb-configuration/class-epkb-kb-config-specs.php:3663
 #: includes/admin/pages/class-epkb-config-settings-page.php:1279
-#: includes/ai/services/class-epkb-ai-provider.php:828
-#: includes/ai/services/class-epkb-ai-provider.php:834
-#: includes/ai/services/class-epkb-ai-provider.php:841
+#: includes/ai/services/class-epkb-ai-provider.php:846
+#: includes/ai/services/class-epkb-ai-provider.php:852
+#: includes/ai/services/class-epkb-ai-provider.php:859
 msgid "Medium"
 msgstr ""
 
@@ -1100,11 +1100,11 @@ msgstr ""
 #: includes/admin/faqs/class-epkb-faqs-page.php:402
 #: includes/admin/kb-configuration/class-epkb-kb-config-category.php:48
 #: includes/admin/pages/class-epkb-add-ons-features.php:265
-#: includes/admin/pages/class-epkb-add-ons-features.php:629
+#: includes/admin/pages/class-epkb-add-ons-features.php:610
 #: includes/admin/pages/class-epkb-add-ons-page.php:87
 #: includes/admin/pages/class-epkb-config-page.php:364
 #: includes/admin/pages/class-epkb-config-page.php:447
-#: includes/admin/pages/class-epkb-config-page.php:1092
+#: includes/admin/pages/class-epkb-config-page.php:1091
 #: includes/admin/pages/class-epkb-config-settings-page.php:1148
 #: includes/admin/pages/class-epkb-config-settings-page.php:1951
 #: includes/admin/pages/class-epkb-config-settings-page.php:1958
@@ -1271,7 +1271,7 @@ msgstr ""
 
 #: includes/admin/blocks/class-epkb-blocks-settings.php:501
 #: includes/admin/editor/class-epkb-frontend-editor.php:276
-#: includes/admin/pages/class-epkb-config-page.php:879
+#: includes/admin/pages/class-epkb-config-page.php:878
 #: includes/admin/pages/class-epkb-config-settings-page.php:1361
 #: includes/admin/pages/class-epkb-dashboard-page.php:130
 msgid "Setup Wizard"
@@ -1440,7 +1440,7 @@ msgstr ""
 #: includes/admin/kb-configuration/class-epkb-kb-config-layout-modular.php:172
 #: includes/admin/kb-configuration/class-epkb-kb-config-layout-modular.php:392
 #: includes/class-epkb-core-utilities.php:390
-#: includes/system/class-epkb-upgrades.php:535
+#: includes/system/class-epkb-upgrades.php:511
 msgid "Featured Articles"
 msgstr ""
 
@@ -1603,7 +1603,6 @@ msgid "below"
 msgstr ""
 
 #: includes/admin/class-epkb-site-builders.php:60
-#: includes/admin/pages/class-epkb-add-ons-features.php:616
 #: includes/admin/wizard/class-epkb-kb-wizard-setup.php:769
 msgid "Elementor"
 msgstr ""
@@ -1712,11 +1711,11 @@ msgstr ""
 msgid "No articles were selected for import."
 msgstr ""
 
-#: includes/admin/convert/class-epkb-convert-ctrl.php:158
+#: includes/admin/convert/class-epkb-convert-ctrl.php:156
 msgid "Post not found"
 msgstr ""
 
-#: includes/admin/convert/class-epkb-convert-ctrl.php:158
+#: includes/admin/convert/class-epkb-convert-ctrl.php:156
 #: includes/ai/analysis/class-epkb-ai-content-analysis-job-manager.php:67
 #: includes/ai/rest/class-epkb-ai-rest-content-analysis-controller.php:504
 #: includes/ai/rest/class-epkb-ai-rest-content-analysis-controller.php:588
@@ -1729,23 +1728,23 @@ msgstr ""
 msgid "Article not found"
 msgstr ""
 
-#: includes/admin/convert/class-epkb-convert-ctrl.php:162
+#: includes/admin/convert/class-epkb-convert-ctrl.php:160
 msgid "Selected content does not match the source type."
 msgstr ""
 
-#: includes/admin/convert/class-epkb-convert-ctrl.php:172
+#: includes/admin/convert/class-epkb-convert-ctrl.php:170
 msgid "Selected content does not match the active filters."
 msgstr ""
 
-#: includes/admin/convert/class-epkb-convert-ctrl.php:228
+#: includes/admin/convert/class-epkb-convert-ctrl.php:226
 msgid "Can not create term"
 msgstr ""
 
-#: includes/admin/convert/class-epkb-convert-ctrl.php:297
+#: includes/admin/convert/class-epkb-convert-ctrl.php:295
 msgid "Converting completed with warnings"
 msgstr ""
 
-#: includes/admin/convert/class-epkb-convert-ctrl.php:300
+#: includes/admin/convert/class-epkb-convert-ctrl.php:298
 msgid "Converting completed successfully"
 msgstr ""
 
@@ -1910,10 +1909,10 @@ msgid "No PDF data received."
 msgstr ""
 
 #: includes/admin/editor/class-epkb-frontend-editor.php:133
-#: includes/admin/pages/class-epkb-config-page.php:1042
-#: includes/admin/pages/class-epkb-config-page.php:1060
-#: includes/admin/pages/class-epkb-config-page.php:1067
-#: includes/admin/pages/class-epkb-config-page.php:1089
+#: includes/admin/pages/class-epkb-config-page.php:1041
+#: includes/admin/pages/class-epkb-config-page.php:1059
+#: includes/admin/pages/class-epkb-config-page.php:1066
+#: includes/admin/pages/class-epkb-config-page.php:1088
 #: includes/class-epkb-html-admin.php:858
 #: includes/class-epkb-html-admin.php:878
 #: includes/class-epkb-html-admin.php:904
@@ -2025,7 +2024,7 @@ msgstr ""
 #: includes/admin/editor/class-epkb-frontend-editor.php:943
 #: includes/admin/editor/class-epkb-frontend-editor.php:1000
 #: includes/admin/editor/class-epkb-frontend-editor.php:1058
-#: js/ai/admin-ai-chat.js:2202 js/ai/admin-ai-general-settings.js:584
+#: js/ai/admin-ai-chat.js:2202 js/ai/admin-ai-general-settings.js:588
 #: js/ai/admin-ai-search.js:1993
 msgid "Settings saved successfully"
 msgstr ""
@@ -2210,7 +2209,7 @@ msgstr ""
 #: includes/system/scripts-registration-admin.php:263
 #: includes/system/scripts-registration-public.php:248
 #: js/ai/admin-ai-content-analysis-table.js:2907
-#: js/ai/admin-ai-general-settings.js:638
+#: js/ai/admin-ai-general-settings.js:642
 #: js/ai/admin-ai-training-data-table.js:2059
 #: js/ai/admin-ai-training-data.js:490 js/ai/admin-ai-util.js:128
 #: js/ai/admin-ai-util.js:902 js/ai/admin-ai-util.js:1191
@@ -2272,7 +2271,7 @@ msgstr ""
 #: js/ai/admin-ai-chat.js:468 js/ai/admin-ai-chat.js:492
 #: js/ai/admin-ai-chat.js:1469 js/ai/admin-ai-content-analysis-sync.js:854
 #: js/ai/admin-ai-content-analysis-table.js:1270
-#: js/ai/admin-ai-general-settings.js:663 js/ai/admin-ai-search.js:218
+#: js/ai/admin-ai-general-settings.js:667 js/ai/admin-ai-search.js:218
 #: js/ai/admin-ai-search.js:1083 js/ai/admin-ai-search.js:1535
 #: js/ai/admin-ai-training-data-notes.js:163
 #: js/ai/admin-ai-training-data-notes.js:316
@@ -2710,8 +2709,8 @@ msgstr ""
 #: includes/ai/admin/class-epkb-ai-admin-page.php:521
 #: includes/ai/admin/class-epkb-ai-admin-page.php:581
 #: includes/class-epkb-html-admin.php:323 js/ai/admin-ai-chat.js:1801
-#: js/ai/admin-ai-chat.js:2628 js/ai/admin-ai-general-settings.js:467
-#: js/ai/admin-ai-general-settings.js:485 js/ai/admin-ai-search.js:1668
+#: js/ai/admin-ai-chat.js:2628 js/ai/admin-ai-general-settings.js:471
+#: js/ai/admin-ai-general-settings.js:489 js/ai/admin-ai-search.js:1668
 #: js/ai/admin-ai-search.js:2296
 msgid "Save Settings"
 msgstr ""
@@ -2817,65 +2816,65 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
-#: includes/admin/kb-configuration/class-epkb-export-import.php:34
+#: includes/admin/kb-configuration/class-epkb-export-import.php:35
 msgid "Login or refresh this page to export KB configuration."
 msgstr ""
 
-#: includes/admin/kb-configuration/class-epkb-export-import.php:92
-#: includes/admin/kb-configuration/class-epkb-export-import.php:250
+#: includes/admin/kb-configuration/class-epkb-export-import.php:93
+#: includes/admin/kb-configuration/class-epkb-export-import.php:251
 msgid "Found invalid data."
 msgstr ""
 
-#: includes/admin/kb-configuration/class-epkb-export-import.php:124
+#: includes/admin/kb-configuration/class-epkb-export-import.php:125
 #: includes/ai/admin/class-epkb-ai-admin-page.php:161
 #: includes/ai/rest/class-epkb-ai-rest-base-controller.php:43
 msgid "You do not have permission."
 msgstr ""
 
-#: includes/admin/kb-configuration/class-epkb-export-import.php:131
-#: includes/admin/kb-configuration/class-epkb-export-import.php:156
-#: includes/admin/kb-configuration/class-epkb-export-import.php:163
-#: includes/admin/kb-configuration/class-epkb-export-import.php:169
-#: includes/admin/kb-configuration/class-epkb-export-import.php:177
-#: includes/admin/kb-configuration/class-epkb-export-import.php:184
+#: includes/admin/kb-configuration/class-epkb-export-import.php:132
+#: includes/admin/kb-configuration/class-epkb-export-import.php:157
+#: includes/admin/kb-configuration/class-epkb-export-import.php:164
+#: includes/admin/kb-configuration/class-epkb-export-import.php:170
+#: includes/admin/kb-configuration/class-epkb-export-import.php:178
+#: includes/admin/kb-configuration/class-epkb-export-import.php:185
 msgid "Import file format is not correct."
 msgstr ""
 
-#: includes/admin/kb-configuration/class-epkb-export-import.php:138
-#: includes/admin/kb-configuration/class-epkb-export-import.php:144
-#: includes/admin/kb-configuration/class-epkb-export-import.php:150
+#: includes/admin/kb-configuration/class-epkb-export-import.php:139
+#: includes/admin/kb-configuration/class-epkb-export-import.php:145
+#: includes/admin/kb-configuration/class-epkb-export-import.php:151
 msgid "Import tmp file format is not correct."
 msgstr ""
 
-#: includes/admin/kb-configuration/class-epkb-export-import.php:169
+#: includes/admin/kb-configuration/class-epkb-export-import.php:170
 msgid "File"
 msgstr ""
 
-#: includes/admin/kb-configuration/class-epkb-export-import.php:190
+#: includes/admin/kb-configuration/class-epkb-export-import.php:191
 msgid "Knowledge Base data is missing"
 msgstr ""
 
-#: includes/admin/kb-configuration/class-epkb-export-import.php:206
+#: includes/admin/kb-configuration/class-epkb-export-import.php:207
 msgid "Import failed because found import data for a plugin that is not active"
 msgstr ""
 
-#: includes/admin/kb-configuration/class-epkb-export-import.php:219
+#: includes/admin/kb-configuration/class-epkb-export-import.php:220
 msgid "Import failed because found invalid data."
 msgstr ""
 
-#: includes/admin/kb-configuration/class-epkb-export-import.php:258
+#: includes/admin/kb-configuration/class-epkb-export-import.php:259
 msgid "Import failed"
 msgstr ""
 
-#: includes/admin/kb-configuration/class-epkb-export-import.php:265
+#: includes/admin/kb-configuration/class-epkb-export-import.php:266
 msgid "Elegant Layouts needs to be active."
 msgstr ""
 
-#: includes/admin/kb-configuration/class-epkb-export-import.php:293
+#: includes/admin/kb-configuration/class-epkb-export-import.php:294
 msgid "Import finished successfully"
 msgstr ""
 
-#: includes/admin/kb-configuration/class-epkb-export-import.php:357
+#: includes/admin/kb-configuration/class-epkb-export-import.php:358
 msgid "is the plugin active?"
 msgstr ""
 
@@ -3168,7 +3167,7 @@ msgstr ""
 #: includes/admin/kb-configuration/class-epkb-kb-config-layout-modular.php:379
 #: includes/admin/kb-configuration/class-epkb-kb-config-layout-modular.php:422
 #: includes/admin/pages/class-epkb-config-page.php:622
-#: includes/admin/pages/class-epkb-config-page.php:793
+#: includes/admin/pages/class-epkb-config-page.php:792
 msgid "Popular Articles"
 msgstr ""
 
@@ -3181,7 +3180,7 @@ msgstr ""
 #: includes/admin/kb-configuration/class-epkb-kb-config-layout-modular.php:301
 #: includes/admin/kb-configuration/class-epkb-kb-config-layout-modular.php:313
 #: includes/admin/pages/class-epkb-config-page.php:613
-#: includes/admin/pages/class-epkb-config-page.php:784
+#: includes/admin/pages/class-epkb-config-page.php:783
 msgid "Recent Articles"
 msgstr ""
 
@@ -3266,7 +3265,7 @@ msgstr ""
 #: includes/admin/wizard/class-epkb-kb-wizard-setup.php:982
 #: includes/ai/admin/class-epkb-ai-search-tab.php:224
 #: includes/ai/config/class-epkb-ai-config-specs.php:485
-#: includes/ai/services/class-epkb-ai-provider.php:832
+#: includes/ai/services/class-epkb-ai-provider.php:850
 msgid "None"
 msgstr ""
 
@@ -3310,7 +3309,7 @@ msgstr ""
 #: includes/admin/kb-configuration/class-epkb-kb-config-layout-modular.php:468
 #: includes/class-epkb-core-utilities.php:386
 #: includes/features/kbs/class-epkb-kb-demo-data.php:916
-#: includes/system/class-epkb-upgrades.php:531
+#: includes/system/class-epkb-upgrades.php:507
 msgid "Frequently Asked Questions"
 msgstr ""
 
@@ -3533,13 +3532,13 @@ msgid "off"
 msgstr ""
 
 #: includes/admin/kb-configuration/class-epkb-kb-config-specs.php:293
-#: includes/admin/pages/class-epkb-config-page.php:1064
+#: includes/admin/pages/class-epkb-config-page.php:1063
 #: includes/admin/wizard/class-epkb-kb-wizard-setup.php:108
 msgid "Article Page"
 msgstr ""
 
 #: includes/admin/kb-configuration/class-epkb-kb-config-specs.php:294
-#: includes/admin/pages/class-epkb-config-page.php:1086
+#: includes/admin/pages/class-epkb-config-page.php:1085
 #: includes/admin/pages/class-epkb-config-settings-page.php:239
 #: includes/admin/pages/class-epkb-config-settings-page.php:1530
 #: includes/admin/settings/class-epkb-setup-steps.php:1421
@@ -5518,7 +5517,7 @@ msgid ""
 msgstr ""
 
 #: includes/admin/pages/class-epkb-add-ons-features.php:82
-#: includes/admin/pages/class-epkb-add-ons-page.php:154
+#: includes/admin/pages/class-epkb-add-ons-page.php:174
 #: includes/admin/pages/class-epkb-config-page.php:240
 #: includes/admin/pages/class-epkb-config-page.php:280
 msgid "Widgets"
@@ -5714,7 +5713,7 @@ msgstr ""
 #: includes/admin/pages/class-epkb-add-ons-features.php:309
 #: includes/admin/pages/class-epkb-add-ons-features.php:329
 #: includes/admin/pages/class-epkb-add-ons-features.php:439
-#: includes/admin/pages/class-epkb-add-ons-page.php:135
+#: includes/admin/pages/class-epkb-add-ons-page.php:155
 #: includes/admin/pages/class-epkb-dashboard-page.php:996
 #: includes/features/kbs/class-epkb-kb-demo-data.php:870
 msgid "Advanced Search"
@@ -5893,7 +5892,7 @@ msgid "Configure article to display author and create date."
 msgstr ""
 
 #: includes/admin/pages/class-epkb-add-ons-features.php:429
-#: includes/admin/pages/class-epkb-add-ons-page.php:173
+#: includes/admin/pages/class-epkb-add-ons-page.php:193
 #: includes/admin/settings/class-epkb-setup-steps.php:1622
 msgid "Article Rating and Feedback"
 msgstr ""
@@ -5937,150 +5936,25 @@ msgstr ""
 msgid "Year"
 msgstr ""
 
-#: includes/admin/pages/class-epkb-add-ons-features.php:579
+#: includes/admin/pages/class-epkb-add-ons-features.php:568
 msgid "New Add-on"
 msgstr ""
 
-#: includes/admin/pages/class-epkb-add-ons-features.php:585
+#: includes/admin/pages/class-epkb-add-ons-features.php:574
 msgid "New Plugin"
 msgstr ""
 
-#: includes/admin/pages/class-epkb-add-ons-features.php:588
-#: includes/admin/pages/class-epkb-add-ons-features.php:646
-#: includes/admin/pages/class-epkb-add-ons-features.php:656
-#: includes/admin/pages/class-epkb-add-ons-features.php:666
-#: includes/admin/pages/class-epkb-add-ons-features.php:676
-#: includes/admin/pages/class-epkb-add-ons-features.php:686
-#: includes/admin/pages/class-epkb-add-ons-features.php:696
-#: includes/admin/pages/class-epkb-add-ons-features.php:706
-#: includes/admin/pages/class-epkb-add-ons-features.php:716
-#: includes/admin/pages/class-epkb-add-ons-features.php:726
-#: includes/admin/pages/class-epkb-add-ons-features.php:736
-#: includes/admin/pages/class-epkb-add-ons-features.php:746
-msgid "Widget"
-msgstr ""
-
-#: includes/admin/pages/class-epkb-add-ons-features.php:607
+#: includes/admin/pages/class-epkb-add-ons-features.php:592
 #: includes/admin/pages/class-epkb-config-tools-page.php:389
 msgid "Add-on"
 msgstr ""
 
-#: includes/admin/pages/class-epkb-add-ons-features.php:610
+#: includes/admin/pages/class-epkb-add-ons-features.php:595
 msgid "Core"
 msgstr ""
 
-#: includes/admin/pages/class-epkb-add-ons-features.php:613
+#: includes/admin/pages/class-epkb-add-ons-features.php:598
 msgid "Plugin"
-msgstr ""
-
-#: includes/admin/pages/class-epkb-add-ons-features.php:647
-msgid "Image Guide"
-msgstr ""
-
-#: includes/admin/pages/class-epkb-add-ons-features.php:648
-msgid ""
-"Add hotspots to screenshots and images, and connect each hotspot to a note."
-msgstr ""
-
-#: includes/admin/pages/class-epkb-add-ons-features.php:657
-msgid "Text and Image"
-msgstr ""
-
-#: includes/admin/pages/class-epkb-add-ons-features.php:658
-msgid "Easy way to add text and image combo with one widget."
-msgstr ""
-
-#: includes/admin/pages/class-epkb-add-ons-features.php:667
-msgid "Notification Box"
-msgstr ""
-
-#: includes/admin/pages/class-epkb-add-ons-features.php:668
-msgid ""
-"Provide important information using a prominent style to instantly catch "
-"reader's attention."
-msgstr ""
-
-#: includes/admin/pages/class-epkb-add-ons-features.php:677
-msgid "Advanced Heading"
-msgstr ""
-
-#: includes/admin/pages/class-epkb-add-ons-features.php:678
-msgid ""
-"Create custom headings with lots of options. Add a link or a badge to take "
-"your documentation to the next level."
-msgstr ""
-
-#: includes/admin/pages/class-epkb-add-ons-features.php:687
-msgid "Step-by-step / How To"
-msgstr ""
-
-#: includes/admin/pages/class-epkb-add-ons-features.php:688
-msgid ""
-"Create amazing step-by-step documentation consistently and quickly with our "
-"powerful Steps widget."
-msgstr ""
-
-#: includes/admin/pages/class-epkb-add-ons-features.php:697
-msgid "Code Block"
-msgstr ""
-
-#: includes/admin/pages/class-epkb-add-ons-features.php:698
-msgid ""
-"Embed source code examples in your article. The user can copy and expand the "
-"code. Show code examples in CSS, HTML, JS, PHP, C# and more."
-msgstr ""
-
-#: includes/admin/pages/class-epkb-add-ons-features.php:707
-msgid "Advanced Lists"
-msgstr ""
-
-#: includes/admin/pages/class-epkb-add-ons-features.php:708
-msgid ""
-"Make multi-level lists easily. Show levels as numbers, letters or in other "
-"formats."
-msgstr ""
-
-#: includes/admin/pages/class-epkb-add-ons-features.php:717
-#: includes/admin/pages/class-epkb-config-page.php:526
-#: includes/admin/pages/class-epkb-config-page.php:640
-#: includes/admin/pages/class-epkb-config-page.php:838
-msgid "KB Search"
-msgstr ""
-
-#: includes/admin/pages/class-epkb-add-ons-features.php:718
-msgid ""
-"Add a Search Box to any page to search documentation stored in Echo "
-"Knowledge Base."
-msgstr ""
-
-#: includes/admin/pages/class-epkb-add-ons-features.php:727
-#: includes/admin/pages/class-epkb-config-page.php:649
-#: includes/admin/pages/class-epkb-config-page.php:802
-msgid "KB Categories"
-msgstr ""
-
-#: includes/admin/pages/class-epkb-add-ons-features.php:728
-msgid ""
-"Display your Knowledge base Categories in stunning layouts with our powerful "
-"Elementor widget."
-msgstr ""
-
-#: includes/admin/pages/class-epkb-add-ons-features.php:737
-msgid "KB Recent Articles"
-msgstr ""
-
-#: includes/admin/pages/class-epkb-add-ons-features.php:738
-msgid ""
-"Display your Knowledge Base Articles in stunning layouts with our powerful "
-"Elementor widget."
-msgstr ""
-
-#: includes/admin/pages/class-epkb-add-ons-features.php:747
-msgid "Knowledge Base Widget"
-msgstr ""
-
-#: includes/admin/pages/class-epkb-add-ons-features.php:748
-msgid "Display your Knowledge base on any page."
 msgstr ""
 
 #: includes/admin/pages/class-epkb-add-ons-page.php:77
@@ -6100,7 +5974,7 @@ msgstr ""
 
 #: includes/admin/pages/class-epkb-add-ons-page.php:80
 #: includes/admin/pages/class-epkb-dashboard-page.php:1046
-#: includes/ai/search-results/class-epkb-ai-search-results-handler.php:258
+#: includes/ai/search-results/class-epkb-ai-search-results-handler.php:259
 #: includes/class-epkb-html-elements.php:1018
 #: includes/class-epkb-html-forms.php:744
 #: js/ai/admin-ai-content-analysis-details.js:1944
@@ -6150,106 +6024,106 @@ msgid ""
 "Create a separate Knowledge Base for each %1$s product, service or team %2$s."
 msgstr ""
 
-#: includes/admin/pages/class-epkb-add-ons-page.php:136
-#: includes/admin/pages/class-epkb-dashboard-page.php:997
-msgid "Enhance and analyze user searches"
-msgstr ""
-
-#: includes/admin/pages/class-epkb-add-ons-page.php:138
-msgid ""
-"Enhance users' search experience and view search analytics, including "
-"popular searches and no results searches."
-msgstr ""
-
-#: includes/admin/pages/class-epkb-add-ons-page.php:144
-#: includes/admin/pages/class-epkb-dashboard-page.php:1008
-msgid "Elegant Layouts"
-msgstr ""
-
-#: includes/admin/pages/class-epkb-add-ons-page.php:145
-#: includes/admin/pages/class-epkb-dashboard-page.php:1009
-msgid "More ways to design your KB"
-msgstr ""
-
-#. translators: %1$s, %2$s, %3$s, %4$s are HTML strong tags
-#: includes/admin/pages/class-epkb-add-ons-page.php:148
-#, php-format
-msgid ""
-"Use %1$s Grid Layout %2$s or %3$s Sidebar Layout %4$s for KB Main page or "
-"combine Basic, Tabs, Grid and Sidebar layouts in many cool ways."
-msgstr ""
-
-#: includes/admin/pages/class-epkb-add-ons-page.php:155
-msgid "Shortcodes, Widgets, Sidebars"
-msgstr ""
-
-#: includes/admin/pages/class-epkb-add-ons-page.php:157
-msgid ""
-"Add KB Search, Most Recent Articles and other Widgets and shortcodes to your "
-"articles, sidebars and pages."
-msgstr ""
-
-#: includes/admin/pages/class-epkb-add-ons-page.php:163
-msgid "Custom Links for PDFs and More"
-msgstr ""
-
-#: includes/admin/pages/class-epkb-add-ons-page.php:164
-msgid "Link to PDFs, posts and pages"
-msgstr ""
-
-#. translators: %1$s and %2$s are HTML strong tags
-#: includes/admin/pages/class-epkb-add-ons-page.php:167
-#, php-format
-msgid ""
-"Set Articles to links to %1$s PDFs, pages, posts and websites %2$s. On KB "
-"Main Page, choose icons for your articles."
-msgstr ""
-
-#: includes/admin/pages/class-epkb-add-ons-page.php:174
-msgid "Let users rate your articles"
-msgstr ""
-
-#: includes/admin/pages/class-epkb-add-ons-page.php:176
-msgid ""
-"Let your readers rate the quality of your articles and submit insightful "
-"feedback. Collect analytics on the most and least rated articles."
-msgstr ""
-
-#: includes/admin/pages/class-epkb-add-ons-page.php:182
+#: includes/admin/pages/class-epkb-add-ons-page.php:135
 #: includes/admin/pages/class-epkb-dashboard-page.php:1016
 msgid "Access Manager"
 msgstr ""
 
-#: includes/admin/pages/class-epkb-add-ons-page.php:183
+#: includes/admin/pages/class-epkb-add-ons-page.php:136
 #: includes/admin/pages/class-epkb-dashboard-page.php:1017
 msgid "Protect your KB content"
 msgstr ""
 
-#: includes/admin/pages/class-epkb-add-ons-page.php:185
+#: includes/admin/pages/class-epkb-add-ons-page.php:138
 #: includes/admin/pages/class-epkb-dashboard-page.php:1019
 msgid ""
 "Restrict your Articles to certain Groups using KB Categories. Assign users "
 "to specific KB Roles within Groups."
 msgstr ""
 
-#: includes/admin/pages/class-epkb-add-ons-page.php:187
+#: includes/admin/pages/class-epkb-add-ons-page.php:140
 msgid "Try Access Manager Demo"
 msgstr ""
 
-#: includes/admin/pages/class-epkb-add-ons-page.php:193
+#: includes/admin/pages/class-epkb-add-ons-page.php:146
 #: includes/admin/pages/class-epkb-dashboard-page.php:1023
 msgid "Migrate, Copy, Import and Export"
 msgstr ""
 
-#: includes/admin/pages/class-epkb-add-ons-page.php:194
+#: includes/admin/pages/class-epkb-add-ons-page.php:147
 msgid "Import, export and copy Articles, images and more"
 msgstr ""
 
-#: includes/admin/pages/class-epkb-add-ons-page.php:196
+#: includes/admin/pages/class-epkb-add-ons-page.php:149
 msgid ""
 "Powerful import and export plugin to migrate, create and copy articles and "
 "images from your Knowledge Base. You can also import articles from CSV and "
 "other sources."
+msgstr ""
+
+#: includes/admin/pages/class-epkb-add-ons-page.php:156
+#: includes/admin/pages/class-epkb-dashboard-page.php:997
+msgid "Enhance and analyze user searches"
+msgstr ""
+
+#: includes/admin/pages/class-epkb-add-ons-page.php:158
+msgid ""
+"Enhance users' search experience and view search analytics, including "
+"popular searches and no results searches."
+msgstr ""
+
+#: includes/admin/pages/class-epkb-add-ons-page.php:164
+#: includes/admin/pages/class-epkb-dashboard-page.php:1008
+msgid "Elegant Layouts"
+msgstr ""
+
+#: includes/admin/pages/class-epkb-add-ons-page.php:165
+#: includes/admin/pages/class-epkb-dashboard-page.php:1009
+msgid "More ways to design your KB"
+msgstr ""
+
+#. translators: %1$s, %2$s, %3$s, %4$s are HTML strong tags
+#: includes/admin/pages/class-epkb-add-ons-page.php:168
+#, php-format
+msgid ""
+"Use %1$s Grid Layout %2$s or %3$s Sidebar Layout %4$s for KB Main page or "
+"combine Basic, Tabs, Grid and Sidebar layouts in many cool ways."
+msgstr ""
+
+#: includes/admin/pages/class-epkb-add-ons-page.php:175
+msgid "Shortcodes, Widgets, Sidebars"
+msgstr ""
+
+#: includes/admin/pages/class-epkb-add-ons-page.php:177
+msgid ""
+"Add KB Search, Most Recent Articles and other Widgets and shortcodes to your "
+"articles, sidebars and pages."
+msgstr ""
+
+#: includes/admin/pages/class-epkb-add-ons-page.php:183
+msgid "Custom Links for PDFs and More"
+msgstr ""
+
+#: includes/admin/pages/class-epkb-add-ons-page.php:184
+msgid "Link to PDFs, posts and pages"
+msgstr ""
+
+#. translators: %1$s and %2$s are HTML strong tags
+#: includes/admin/pages/class-epkb-add-ons-page.php:187
+#, php-format
+msgid ""
+"Set Articles to links to %1$s PDFs, pages, posts and websites %2$s. On KB "
+"Main Page, choose icons for your articles."
+msgstr ""
+
+#: includes/admin/pages/class-epkb-add-ons-page.php:194
+msgid "Let users rate your articles"
+msgstr ""
+
+#: includes/admin/pages/class-epkb-add-ons-page.php:196
+msgid ""
+"Let your readers rate the quality of your articles and submit insightful "
+"feedback. Collect analytics on the most and least rated articles."
 msgstr ""
 
 #: includes/admin/pages/class-epkb-add-ons-page.php:217
@@ -7035,6 +6909,12 @@ msgid ""
 "you have a very specific reason for having them."
 msgstr ""
 
+#: includes/admin/pages/class-epkb-config-page.php:526
+#: includes/admin/pages/class-epkb-config-page.php:640
+#: includes/admin/pages/class-epkb-config-page.php:837
+msgid "KB Search"
+msgstr ""
+
 #: includes/admin/pages/class-epkb-config-page.php:527
 msgid "Fast search bar on KB Main Page with listed results."
 msgstr ""
@@ -7092,12 +6972,12 @@ msgid ""
 msgstr ""
 
 #: includes/admin/pages/class-epkb-config-page.php:573
-#: includes/admin/pages/class-epkb-config-page.php:765
+#: includes/admin/pages/class-epkb-config-page.php:764
 msgid "Glossary Index"
 msgstr ""
 
 #: includes/admin/pages/class-epkb-config-page.php:574
-#: includes/admin/pages/class-epkb-config-page.php:766
+#: includes/admin/pages/class-epkb-config-page.php:765
 msgid ""
 "Display all glossary terms alphabetically with letter navigation and back-to-"
 "top links."
@@ -7124,17 +7004,17 @@ msgid ""
 msgstr ""
 
 #: includes/admin/pages/class-epkb-config-page.php:608
-#: includes/admin/pages/class-epkb-config-page.php:779
+#: includes/admin/pages/class-epkb-config-page.php:778
 msgid "Widgets Add-on"
 msgstr ""
 
 #: includes/admin/pages/class-epkb-config-page.php:614
-#: includes/admin/pages/class-epkb-config-page.php:785
+#: includes/admin/pages/class-epkb-config-page.php:784
 msgid "Show either recently created or recently modified KB Articles."
 msgstr ""
 
 #: includes/admin/pages/class-epkb-config-page.php:623
-#: includes/admin/pages/class-epkb-config-page.php:794
+#: includes/admin/pages/class-epkb-config-page.php:793
 msgid "Show a list of the most popular articles based on article views."
 msgstr ""
 
@@ -7150,44 +7030,49 @@ msgid ""
 msgstr ""
 
 #: includes/admin/pages/class-epkb-config-page.php:641
-#: includes/admin/pages/class-epkb-config-page.php:839
+#: includes/admin/pages/class-epkb-config-page.php:838
 msgid "Add a search box on your Home page, Contact Us page, and others."
 msgstr ""
 
+#: includes/admin/pages/class-epkb-config-page.php:649
+#: includes/admin/pages/class-epkb-config-page.php:801
+msgid "KB Categories"
+msgstr ""
+
 #: includes/admin/pages/class-epkb-config-page.php:650
-#: includes/admin/pages/class-epkb-config-page.php:803
+#: includes/admin/pages/class-epkb-config-page.php:802
 msgid ""
 "List your KB Categories for easy reference, which are typically displayed in "
 "sidebars."
 msgstr ""
 
 #: includes/admin/pages/class-epkb-config-page.php:658
-#: includes/admin/pages/class-epkb-config-page.php:811
+#: includes/admin/pages/class-epkb-config-page.php:810
 msgid "List of Category Articles"
 msgstr ""
 
 #: includes/admin/pages/class-epkb-config-page.php:659
-#: includes/admin/pages/class-epkb-config-page.php:812
+#: includes/admin/pages/class-epkb-config-page.php:811
 msgid "Display a list of articles for a given category."
 msgstr ""
 
 #: includes/admin/pages/class-epkb-config-page.php:667
-#: includes/admin/pages/class-epkb-config-page.php:820
+#: includes/admin/pages/class-epkb-config-page.php:819
 msgid "KB Tags"
 msgstr ""
 
 #: includes/admin/pages/class-epkb-config-page.php:668
-#: includes/admin/pages/class-epkb-config-page.php:821
+#: includes/admin/pages/class-epkb-config-page.php:820
 msgid "Display current KB tags ordered alphabetically."
 msgstr ""
 
 #: includes/admin/pages/class-epkb-config-page.php:676
-#: includes/admin/pages/class-epkb-config-page.php:829
+#: includes/admin/pages/class-epkb-config-page.php:828
 msgid "List of Tagged Articles"
 msgstr ""
 
 #: includes/admin/pages/class-epkb-config-page.php:677
-#: includes/admin/pages/class-epkb-config-page.php:830
+#: includes/admin/pages/class-epkb-config-page.php:829
 msgid "Display a list of articles that have a given tag."
 msgstr ""
 
@@ -7205,17 +7090,17 @@ msgid "Display Echo Knowledge Base on a page."
 msgstr ""
 
 #: includes/admin/pages/class-epkb-config-page.php:733
-#: includes/admin/pages/class-epkb-config-page.php:759
-#: includes/admin/pages/class-epkb-config-page.php:767
-#: includes/admin/pages/class-epkb-config-page.php:774
-#: includes/admin/pages/class-epkb-config-page.php:786
-#: includes/admin/pages/class-epkb-config-page.php:795
-#: includes/admin/pages/class-epkb-config-page.php:804
-#: includes/admin/pages/class-epkb-config-page.php:813
-#: includes/admin/pages/class-epkb-config-page.php:822
-#: includes/admin/pages/class-epkb-config-page.php:831
-#: includes/admin/pages/class-epkb-config-page.php:840
-#: includes/admin/pages/class-epkb-config-page.php:856
+#: includes/admin/pages/class-epkb-config-page.php:758
+#: includes/admin/pages/class-epkb-config-page.php:766
+#: includes/admin/pages/class-epkb-config-page.php:773
+#: includes/admin/pages/class-epkb-config-page.php:785
+#: includes/admin/pages/class-epkb-config-page.php:794
+#: includes/admin/pages/class-epkb-config-page.php:803
+#: includes/admin/pages/class-epkb-config-page.php:812
+#: includes/admin/pages/class-epkb-config-page.php:821
+#: includes/admin/pages/class-epkb-config-page.php:830
+#: includes/admin/pages/class-epkb-config-page.php:839
+#: includes/admin/pages/class-epkb-config-page.php:855
 msgid "Shortcode:"
 msgstr ""
 
@@ -7239,105 +7124,105 @@ msgid ""
 "sections."
 msgstr ""
 
-#: includes/admin/pages/class-epkb-config-page.php:757
+#: includes/admin/pages/class-epkb-config-page.php:756
 msgid "Articles Index Directory"
 msgstr ""
 
-#: includes/admin/pages/class-epkb-config-page.php:758
+#: includes/admin/pages/class-epkb-config-page.php:757
 msgid ""
 "Show alphabetical list of articles grouped by letter in a three-column "
 "format."
 msgstr ""
 
-#: includes/admin/pages/class-epkb-config-page.php:772
+#: includes/admin/pages/class-epkb-config-page.php:771
 msgid "Search One or More KBs"
 msgstr ""
 
-#: includes/admin/pages/class-epkb-config-page.php:773
+#: includes/admin/pages/class-epkb-config-page.php:772
 msgid "Search one or more Knowledge Bases on any page."
 msgstr ""
 
-#: includes/admin/pages/class-epkb-config-page.php:905
+#: includes/admin/pages/class-epkb-config-page.php:904
 msgid "Thank you for installing our Knowledge Base."
 msgstr ""
 
-#: includes/admin/pages/class-epkb-config-page.php:905
+#: includes/admin/pages/class-epkb-config-page.php:904
 msgid "Knowledge Base Shortcode is missing."
 msgstr ""
 
-#: includes/admin/pages/class-epkb-config-page.php:909
+#: includes/admin/pages/class-epkb-config-page.php:908
 msgid "Get started by running our Setup Wizard."
 msgstr ""
 
-#: includes/admin/pages/class-epkb-config-page.php:910
+#: includes/admin/pages/class-epkb-config-page.php:909
 msgid "Start the Setup Wizard"
 msgstr ""
 
-#: includes/admin/pages/class-epkb-config-page.php:931
+#: includes/admin/pages/class-epkb-config-page.php:930
 #: includes/admin/pages/class-epkb-config-settings-page.php:107
 msgid "Missing Main Page"
 msgstr ""
 
-#: includes/admin/pages/class-epkb-config-page.php:943
+#: includes/admin/pages/class-epkb-config-page.php:942
 msgid "Fix the Issue"
 msgstr ""
 
-#: includes/admin/pages/class-epkb-config-page.php:955
+#: includes/admin/pages/class-epkb-config-page.php:954
 msgid "License issue"
 msgstr ""
 
-#: includes/admin/pages/class-epkb-config-page.php:971
+#: includes/admin/pages/class-epkb-config-page.php:970
 #: includes/system/scripts-registration-admin.php:170
 #: js/ai/admin-ai-chat.js:1100
 msgid "Errors"
 msgstr ""
 
-#: includes/admin/pages/class-epkb-config-page.php:996
+#: includes/admin/pages/class-epkb-config-page.php:995
 msgid "Archived KBs"
 msgstr ""
 
-#: includes/admin/pages/class-epkb-config-page.php:1032
+#: includes/admin/pages/class-epkb-config-page.php:1031
 msgid ""
 "To manage non-default KBs you need Unlimited KBs add-on to be activated."
 msgstr ""
 
-#: includes/admin/pages/class-epkb-config-page.php:1046
+#: includes/admin/pages/class-epkb-config-page.php:1045
 #: includes/class-epkb-html-admin.php:812
 msgid "Edit Main Page"
 msgstr ""
 
-#: includes/admin/pages/class-epkb-config-page.php:1056
+#: includes/admin/pages/class-epkb-config-page.php:1055
 #: includes/admin/wizard/class-epkb-kb-wizard-setup.php:66
 msgid "Main Page"
 msgstr ""
 
-#: includes/admin/pages/class-epkb-config-page.php:1060
+#: includes/admin/pages/class-epkb-config-page.php:1059
 #: includes/class-epkb-html-admin.php:765
 #: includes/system/scripts-registration-admin.php:95
 msgid "Run Setup Wizard"
 msgstr ""
 
-#: includes/admin/pages/class-epkb-config-page.php:1061
+#: includes/admin/pages/class-epkb-config-page.php:1060
 msgid "Main Page is not set. Please run the Setup Wizard to create one."
 msgstr ""
 
-#: includes/admin/pages/class-epkb-config-page.php:1068
+#: includes/admin/pages/class-epkb-config-page.php:1067
 msgid "Add an Article to configure the Article Page"
 msgstr ""
 
-#: includes/admin/pages/class-epkb-config-page.php:1072
+#: includes/admin/pages/class-epkb-config-page.php:1071
 msgid "Edit settings here in Admin without visual preview"
 msgstr ""
 
-#: includes/admin/pages/class-epkb-config-page.php:1080
+#: includes/admin/pages/class-epkb-config-page.php:1079
 msgid "You are using current theme template."
 msgstr ""
 
-#: includes/admin/pages/class-epkb-config-page.php:1082
+#: includes/admin/pages/class-epkb-config-page.php:1081
 msgid "Switch to KB Template"
 msgstr ""
 
-#: includes/admin/pages/class-epkb-config-page.php:1090
+#: includes/admin/pages/class-epkb-config-page.php:1089
 msgid "Add an article with a category to configure the Archive Page"
 msgstr ""
 
@@ -9244,7 +9129,7 @@ msgid "Copied to clipboard"
 msgstr ""
 
 #: includes/admin/pages/class-epkb-dashboard-page.php:899
-#: includes/ai/search-results/class-epkb-ai-search-results-handler.php:259
+#: includes/ai/search-results/class-epkb-ai-search-results-handler.php:260
 #: includes/system/scripts-registration-admin.php:97
 #: includes/system/scripts-registration-admin.php:131
 #: js/ai/admin-ai-content-analysis-details.js:1937
@@ -11802,8 +11687,8 @@ msgstr ""
 #: includes/ai/admin/class-epkb-ai-admin-page.php:258
 #: includes/ai/admin/class-epkb-ai-content-analysis-page.php:296
 #: js/ai/admin-ai-chat.js:1801 js/ai/admin-ai-chat.js:2628
-#: js/ai/admin-ai-general-settings.js:467
-#: js/ai/admin-ai-general-settings.js:485 js/ai/admin-ai-search.js:1668
+#: js/ai/admin-ai-general-settings.js:471
+#: js/ai/admin-ai-general-settings.js:489 js/ai/admin-ai-search.js:1668
 #: js/ai/admin-ai-search.js:2296 js/ai/admin-ai-training-data-notes.js:325
 #: js/ai/admin-ai-training-data.js:1815
 msgid "Saving..."
@@ -11865,7 +11750,7 @@ msgid "AI logs have been reset successfully."
 msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-admin-page.php:271
-#: includes/ai/rest/class-epkb-ai-rest-admin-controller.php:262
+#: includes/ai/rest/class-epkb-ai-rest-admin-controller.php:254
 msgid "Settings saved successfully."
 msgstr ""
 
@@ -12661,8 +12546,8 @@ msgstr ""
 #. translators: %d is the Knowledge Base ID number
 #. translators: %d is the Knowledge Base ID
 #: includes/ai/admin/class-epkb-ai-chat-tab.php:629
-#: includes/ai/admin/class-epkb-ai-search-tab.php:685
-#: includes/ai/admin/class-epkb-ai-search-tab.php:814
+#: includes/ai/admin/class-epkb-ai-search-tab.php:683
+#: includes/ai/admin/class-epkb-ai-search-tab.php:812
 #: includes/ai/support/class-epkb-ai-utilities.php:461
 #, php-format
 msgid "Knowledge Base %d"
@@ -14091,37 +13976,33 @@ msgid ""
 "additional help"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-search-tab.php:652
-msgid "See It In Action"
-msgstr ""
-
-#: includes/ai/admin/class-epkb-ai-search-tab.php:696
+#: includes/ai/admin/class-epkb-ai-search-tab.php:694
 #, php-format
 msgid ""
 "%1$s uses %2$s but the active provider is %3$s. Switch providers or select a "
 "different collection."
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-search-tab.php:748
+#: includes/ai/admin/class-epkb-ai-search-tab.php:746
 msgid "Training Data Collection Required"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-search-tab.php:749
+#: includes/ai/admin/class-epkb-ai-search-tab.php:747
 msgid ""
 "To use AI Search, you need to select a Training Data Collection in your KB "
 "Search configuration."
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-search-tab.php:782
+#: includes/ai/admin/class-epkb-ai-search-tab.php:780
 msgid "Add AI Smart Search to non-KB Pages"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-search-tab.php:782
+#: includes/ai/admin/class-epkb-ai-search-tab.php:780
 #: js/ai/admin-ai-training-data.js:1205
 msgid "Optional"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-search-tab.php:783
+#: includes/ai/admin/class-epkb-ai-search-tab.php:781
 msgid "Add this shortcode to any page or post to display the AI Smart Search."
 msgstr ""
 
@@ -14550,57 +14431,57 @@ msgid ""
 "based on your article content."
 msgstr ""
 
-#: includes/ai/chatgpt/class-epkb-ai-chatgpt-vector-store.php:110
+#: includes/ai/chatgpt/class-epkb-ai-chatgpt-vector-store.php:115
 msgid "Failed to create vector store"
 msgstr ""
 
-#: includes/ai/chatgpt/class-epkb-ai-chatgpt-vector-store.php:142
+#: includes/ai/chatgpt/class-epkb-ai-chatgpt-vector-store.php:147
 msgid "No vector store found"
 msgstr ""
 
-#: includes/ai/chatgpt/class-epkb-ai-chatgpt-vector-store.php:195
-#: includes/ai/chatgpt/class-epkb-ai-chatgpt-vector-store.php:219
-#: includes/ai/chatgpt/class-epkb-ai-chatgpt-vector-store.php:448
+#: includes/ai/chatgpt/class-epkb-ai-chatgpt-vector-store.php:200
+#: includes/ai/chatgpt/class-epkb-ai-chatgpt-vector-store.php:224
+#: includes/ai/chatgpt/class-epkb-ai-chatgpt-vector-store.php:456
 msgid "Vector store ID is required"
 msgstr ""
 
-#: includes/ai/chatgpt/class-epkb-ai-chatgpt-vector-store.php:204
+#: includes/ai/chatgpt/class-epkb-ai-chatgpt-vector-store.php:209
 msgid "Vector store name is required"
 msgstr ""
 
-#: includes/ai/chatgpt/class-epkb-ai-chatgpt-vector-store.php:236
+#: includes/ai/chatgpt/class-epkb-ai-chatgpt-vector-store.php:241
 msgid "Failed to delete vector store"
 msgstr ""
 
-#: includes/ai/chatgpt/class-epkb-ai-chatgpt-vector-store.php:255
-#: includes/ai/chatgpt/class-epkb-ai-chatgpt-vector-store.php:280
-#: includes/ai/chatgpt/class-epkb-ai-chatgpt-vector-store.php:305
-#: includes/ai/chatgpt/class-epkb-ai-chatgpt-vector-store.php:321
+#: includes/ai/chatgpt/class-epkb-ai-chatgpt-vector-store.php:260
+#: includes/ai/chatgpt/class-epkb-ai-chatgpt-vector-store.php:285
+#: includes/ai/chatgpt/class-epkb-ai-chatgpt-vector-store.php:310
+#: includes/ai/chatgpt/class-epkb-ai-chatgpt-vector-store.php:328
 msgid "Vector store ID and file ID are required"
 msgstr ""
 
-#: includes/ai/chatgpt/class-epkb-ai-chatgpt-vector-store.php:337
-#: includes/ai/services/class-epkb-ai-provider.php:1061
+#: includes/ai/chatgpt/class-epkb-ai-chatgpt-vector-store.php:345
+#: includes/ai/services/class-epkb-ai-provider.php:1079
 msgid "AI provider failed to process the uploaded file."
 msgstr ""
 
-#: includes/ai/chatgpt/class-epkb-ai-chatgpt-vector-store.php:351
-#: includes/ai/services/class-epkb-ai-provider.php:1050
+#: includes/ai/chatgpt/class-epkb-ai-chatgpt-vector-store.php:359
+#: includes/ai/services/class-epkb-ai-provider.php:1068
 #: includes/ai/support/class-epkb-ai-log.php:290
 msgid "AI provider is still processing the uploaded file. Please try again."
 msgstr ""
 
-#: includes/ai/chatgpt/class-epkb-ai-chatgpt-vector-store.php:424
-#: includes/ai/chatgpt/class-epkb-ai-chatgpt-vector-store.php:509
-#: includes/ai/chatgpt/class-epkb-ai-chatgpt-vector-store.php:533
-#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:511
-#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:533
-#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:560
+#: includes/ai/chatgpt/class-epkb-ai-chatgpt-vector-store.php:432
+#: includes/ai/chatgpt/class-epkb-ai-chatgpt-vector-store.php:517
+#: includes/ai/chatgpt/class-epkb-ai-chatgpt-vector-store.php:541
+#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:514
+#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:536
+#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:563
 msgid "File ID is required"
 msgstr ""
 
-#: includes/ai/chatgpt/class-epkb-ai-chatgpt-vector-store.php:489
-#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:489
+#: includes/ai/chatgpt/class-epkb-ai-chatgpt-vector-store.php:497
+#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:492
 msgid "Vector store pagination cursor repeated while listing files"
 msgstr ""
 
@@ -14626,12 +14507,16 @@ msgstr ""
 msgid "CHATGPT ERROR: Invalid response from ChatGPT API"
 msgstr ""
 
-#: includes/ai/chatgpt/class-epkb-chatgpt-model-catalog.php:67
-msgid "Balanced GPT-5.6 model for most AI chat and search workloads."
+#: includes/ai/chatgpt/class-epkb-chatgpt-model-catalog.php:69
+msgid "Balanced GPT-6.1 model for most AI chat and search workloads."
 msgstr ""
 
-#: includes/ai/chatgpt/class-epkb-chatgpt-model-catalog.php:86
-msgid "Cost-efficient GPT-5.6 model for fast, lightweight responses."
+#: includes/ai/chatgpt/class-epkb-chatgpt-model-catalog.php:89
+msgid "Most capable GPT-6.1 model for complex questions."
+msgstr ""
+
+#: includes/ai/chatgpt/class-epkb-chatgpt-model-catalog.php:108
+msgid "Cost-efficient GPT-6 model for fast, lightweight responses."
 msgstr ""
 
 #: includes/ai/config/class-epkb-ai-chat-widget-config-specs.php:39
@@ -14872,55 +14757,55 @@ msgstr ""
 msgid "Training data not found"
 msgstr ""
 
-#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:114
+#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:117
 msgid "Failed to create file search store"
 msgstr ""
 
-#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:145
+#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:148
 msgid "No file search store found"
 msgstr ""
 
-#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:197
-#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:222
-#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:452
+#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:200
+#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:225
+#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:455
 msgid "Store ID is required"
 msgstr ""
 
-#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:206
+#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:209
 msgid "Store name is required"
 msgstr ""
 
-#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:262
-#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:331
-#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:515
-#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:537
-#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:564
+#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:265
+#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:334
+#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:518
+#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:540
+#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:567
 msgid "Store ID is required for Gemini"
 msgstr ""
 
-#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:282
+#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:285
 msgid "Store ID and content are required"
 msgstr ""
 
-#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:372
+#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:375
 msgid "Store ID and file ID are required"
 msgstr ""
 
-#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:382
+#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:385
 msgid "Document not found in store"
 msgstr ""
 
-#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:399
-#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:426
+#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:402
+#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:429
 msgid "Store ID and document ID are required"
 msgstr ""
 
-#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:644
-#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:675
+#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:647
+#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:678
 msgid "Operation failed"
 msgstr ""
 
-#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:684
+#: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:687
 msgid "Operation timed out"
 msgstr ""
 
@@ -14945,11 +14830,11 @@ msgstr ""
 msgid "Model, prompt, and store ID are required"
 msgstr ""
 
-#: includes/ai/gemini/class-epkb-gemini-model-catalog.php:66
+#: includes/ai/gemini/class-epkb-gemini-model-catalog.php:67
 msgid "Fast, cost-effective Gemini model for high-volume lightweight tasks."
 msgstr ""
 
-#: includes/ai/gemini/class-epkb-gemini-model-catalog.php:83
+#: includes/ai/gemini/class-epkb-gemini-model-catalog.php:84
 msgid "Latest balanced Gemini model for chat and search."
 msgstr ""
 
@@ -14970,13 +14855,13 @@ msgid "Invalid API key format for"
 msgstr ""
 
 #. translators: %s is the error message
-#: includes/ai/rest/class-epkb-ai-rest-admin-controller.php:205
-#: includes/ai/rest/class-epkb-ai-rest-admin-controller.php:225
+#: includes/ai/rest/class-epkb-ai-rest-admin-controller.php:197
+#: includes/ai/rest/class-epkb-ai-rest-admin-controller.php:217
 #, php-format
 msgid "Error saving settings: %s"
 msgstr ""
 
-#: includes/ai/rest/class-epkb-ai-rest-admin-controller.php:276
+#: includes/ai/rest/class-epkb-ai-rest-admin-controller.php:268
 msgid ""
 "Your API key has changed. Please re-sync your training data so AI Chat and "
 "AI Search can access the new data store."
@@ -15365,7 +15250,7 @@ msgid "No published items were found for the selected content types."
 msgstr ""
 
 #: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:1025
-#: includes/ai/support/class-epkb-ai-content-processor.php:224
+#: includes/ai/support/class-epkb-ai-content-processor.php:230
 msgid "Untitled"
 msgstr ""
 
@@ -15505,18 +15390,18 @@ msgstr ""
 msgid "Was this answer helpful?"
 msgstr ""
 
-#: includes/ai/search-results/class-epkb-ai-search-results-handler.php:204
+#: includes/ai/search-results/class-epkb-ai-search-results-handler.php:205
 #: includes/system/scripts-registration-public.php:94
 #: includes/system/scripts-registration-public.php:265
 msgid "Sources"
 msgstr ""
 
-#: includes/ai/search-results/class-epkb-ai-search-results-handler.php:256
+#: includes/ai/search-results/class-epkb-ai-search-results-handler.php:257
 msgid "Copy to clipboard"
 msgstr ""
 
-#: includes/ai/search-results/class-epkb-ai-search-results-handler.php:270
-#: includes/ai/search-results/class-epkb-ai-search-results-handler.php:272
+#: includes/ai/search-results/class-epkb-ai-search-results-handler.php:271
+#: includes/ai/search-results/class-epkb-ai-search-results-handler.php:273
 #: includes/system/scripts-registration-public.php:96
 msgid "Open in AI Chat"
 msgstr ""
@@ -15552,67 +15437,67 @@ msgstr ""
 msgid "AI was unable to extract text from this PDF."
 msgstr ""
 
-#: includes/ai/services/class-epkb-ai-provider.php:165
+#: includes/ai/services/class-epkb-ai-provider.php:166
 msgid "Fastest"
 msgstr ""
 
-#: includes/ai/services/class-epkb-ai-provider.php:166
+#: includes/ai/services/class-epkb-ai-provider.php:167
 msgid "Fastest responses for lightweight questions."
 msgstr ""
 
-#: includes/ai/services/class-epkb-ai-provider.php:169
+#: includes/ai/services/class-epkb-ai-provider.php:170
 msgid "Balanced"
 msgstr ""
 
-#: includes/ai/services/class-epkb-ai-provider.php:170
+#: includes/ai/services/class-epkb-ai-provider.php:171
 msgid "Best default for most sites."
 msgstr ""
 
-#: includes/ai/services/class-epkb-ai-provider.php:173
+#: includes/ai/services/class-epkb-ai-provider.php:174
 msgid "Smartest"
 msgstr ""
 
-#: includes/ai/services/class-epkb-ai-provider.php:174
+#: includes/ai/services/class-epkb-ai-provider.php:175
 msgid ""
 "Smarter than Balanced for harder questions while keeping response times "
 "practical."
 msgstr ""
 
-#: includes/ai/services/class-epkb-ai-provider.php:827
-#: includes/ai/services/class-epkb-ai-provider.php:833
-#: includes/ai/services/class-epkb-ai-provider.php:840
+#: includes/ai/services/class-epkb-ai-provider.php:845
+#: includes/ai/services/class-epkb-ai-provider.php:851
+#: includes/ai/services/class-epkb-ai-provider.php:858
 msgid "Low"
 msgstr ""
 
-#: includes/ai/services/class-epkb-ai-provider.php:829
-#: includes/ai/services/class-epkb-ai-provider.php:835
-#: includes/ai/services/class-epkb-ai-provider.php:842
+#: includes/ai/services/class-epkb-ai-provider.php:847
+#: includes/ai/services/class-epkb-ai-provider.php:853
+#: includes/ai/services/class-epkb-ai-provider.php:860
 msgid "High"
 msgstr ""
 
-#: includes/ai/services/class-epkb-ai-provider.php:836
+#: includes/ai/services/class-epkb-ai-provider.php:854
 msgid "Extra High"
 msgstr ""
 
-#: includes/ai/services/class-epkb-ai-provider.php:839
+#: includes/ai/services/class-epkb-ai-provider.php:857
 msgid "Minimal"
 msgstr ""
 
-#: includes/ai/services/class-epkb-ai-provider.php:881
+#: includes/ai/services/class-epkb-ai-provider.php:899
 msgid "File content is empty."
 msgstr ""
 
-#: includes/ai/services/class-epkb-ai-provider.php:962
-#: includes/ai/services/class-epkb-ai-provider.php:996
-#: includes/ai/services/class-epkb-ai-provider.php:1018
+#: includes/ai/services/class-epkb-ai-provider.php:980
+#: includes/ai/services/class-epkb-ai-provider.php:1014
+#: includes/ai/services/class-epkb-ai-provider.php:1036
 msgid "Failed to upload file to AI storage."
 msgstr ""
 
-#: includes/ai/services/class-epkb-ai-provider.php:1282
+#: includes/ai/services/class-epkb-ai-provider.php:1300
 msgid "(default)"
 msgstr ""
 
-#: includes/ai/services/class-epkb-ai-provider.php:1311
+#: includes/ai/services/class-epkb-ai-provider.php:1329
 #, php-format
 msgid "Applied \"%s\" preset"
 msgstr ""
@@ -15637,74 +15522,78 @@ msgstr ""
 msgid "Post content is empty after processing"
 msgstr ""
 
-#: includes/ai/support/class-epkb-ai-content-processor.php:74
-msgid "Failed to process WordPress block comments"
+#: includes/ai/support/class-epkb-ai-content-processor.php:71
+msgid "Failed to process Divi blocks"
 msgstr ""
 
 #: includes/ai/support/class-epkb-ai-content-processor.php:80
+msgid "Failed to process WordPress block comments"
+msgstr ""
+
+#: includes/ai/support/class-epkb-ai-content-processor.php:86
 msgid "Failed to process shortcodes"
 msgstr ""
 
 #. translators: %s is the error message
-#: includes/ai/support/class-epkb-ai-content-processor.php:136
+#: includes/ai/support/class-epkb-ai-content-processor.php:142
 #, php-format
 msgid "HTML to Markdown conversion failed: %s"
 msgstr ""
 
-#: includes/ai/support/class-epkb-ai-content-processor.php:141
+#: includes/ai/support/class-epkb-ai-content-processor.php:147
 msgid "Markdown conversion produced empty content"
 msgstr ""
 
-#: includes/ai/support/class-epkb-ai-content-processor.php:148
+#: includes/ai/support/class-epkb-ai-content-processor.php:154
 msgid "Failed to normalize heading line breaks"
 msgstr ""
 
-#: includes/ai/support/class-epkb-ai-content-processor.php:154
+#: includes/ai/support/class-epkb-ai-content-processor.php:160
 msgid "Failed to add newlines after headings"
 msgstr ""
 
-#: includes/ai/support/class-epkb-ai-content-processor.php:160
+#: includes/ai/support/class-epkb-ai-content-processor.php:166
 msgid "Failed to normalize punctuation spacing"
 msgstr ""
 
-#: includes/ai/support/class-epkb-ai-content-processor.php:170
+#: includes/ai/support/class-epkb-ai-content-processor.php:176
 msgid "Failed to remove control characters"
 msgstr ""
 
-#: includes/ai/support/class-epkb-ai-content-processor.php:393
+#: includes/ai/support/class-epkb-ai-content-processor.php:447
 msgid "Invalid attachment"
 msgstr ""
 
-#: includes/ai/support/class-epkb-ai-content-processor.php:401
+#: includes/ai/support/class-epkb-ai-content-processor.php:455
 msgid "Attachment file not found"
 msgstr ""
 
 #. translators: %s is the maximum file size
-#: includes/ai/support/class-epkb-ai-content-processor.php:410
+#: includes/ai/support/class-epkb-ai-content-processor.php:464
 #, php-format
 msgid "Attachment exceeds size limit (%s)"
 msgstr ""
 
 #. translators: %s is the image alt text
-#: includes/ai/support/class-epkb-ai-content-processor.php:555
+#: includes/ai/support/class-epkb-ai-content-processor.php:609
 #, php-format
 msgid "Alt text: %s"
 msgstr ""
 
 #. translators: %s is the image caption
-#: includes/ai/support/class-epkb-ai-content-processor.php:561
+#: includes/ai/support/class-epkb-ai-content-processor.php:615
 #, php-format
 msgid "Caption: %s"
 msgstr ""
 
 #. translators: %s is the image description
-#: includes/ai/support/class-epkb-ai-content-processor.php:567
+#: includes/ai/support/class-epkb-ai-content-processor.php:621
 #, php-format
 msgid "Description: %s"
 msgstr ""
 
 #. translators: %s is the image title
-#: includes/ai/support/class-epkb-ai-content-processor.php:573
+#: includes/ai/support/class-epkb-ai-content-processor.php:627
 #, php-format
 msgid "Title: %s"
 msgstr ""
@@ -15866,18 +15755,18 @@ msgid "Invalid row ID"
 msgstr ""
 
 #: includes/ai/support/class-epkb-ai-table-operations.php:132
-#: includes/ai/support/class-epkb-ai-table-operations.php:207
-#: includes/ai/support/class-epkb-ai-table-operations.php:242
+#: includes/ai/support/class-epkb-ai-table-operations.php:210
+#: includes/ai/support/class-epkb-ai-table-operations.php:245
 msgid "No rows selected"
 msgstr ""
 
 #: includes/ai/support/class-epkb-ai-table-operations.php:144
-#: includes/ai/support/class-epkb-ai-table-operations.php:213
-#: includes/ai/support/class-epkb-ai-table-operations.php:248
+#: includes/ai/support/class-epkb-ai-table-operations.php:216
+#: includes/ai/support/class-epkb-ai-table-operations.php:251
 msgid "Invalid row IDs"
 msgstr ""
 
-#: includes/ai/support/class-epkb-ai-table-operations.php:286
+#: includes/ai/support/class-epkb-ai-table-operations.php:289
 msgid "Guest"
 msgstr ""
 
@@ -15961,7 +15850,7 @@ msgid "Additional Notes"
 msgstr ""
 
 #: includes/ai/support/class-epkb-ai-utilities.php:589
-#: includes/ai/sync/class-epkb-ai-sync-manager.php:398
+#: includes/ai/sync/class-epkb-ai-sync-manager.php:399
 msgid "Post not found. It may have been deleted."
 msgstr ""
 
@@ -16105,7 +15994,7 @@ msgid ""
 msgstr ""
 
 #: includes/ai/sync/class-epkb-ai-sync-job-manager.php:71
-#: includes/ai/sync/class-epkb-ai-sync-job-manager.php:865
+#: includes/ai/sync/class-epkb-ai-sync-job-manager.php:869
 msgid "Invalid post IDs provided"
 msgstr ""
 
@@ -16119,20 +16008,20 @@ msgstr ""
 msgid "Failed to save sync job: %s"
 msgstr ""
 
-#: includes/ai/sync/class-epkb-ai-sync-job-manager.php:210
-#: includes/ai/sync/class-epkb-ai-sync-job-manager.php:217
+#: includes/ai/sync/class-epkb-ai-sync-job-manager.php:220
+#: includes/ai/sync/class-epkb-ai-sync-job-manager.php:227
 msgid "Sync stopped after 5 consecutive errors"
 msgstr ""
 
-#: includes/ai/sync/class-epkb-ai-sync-job-manager.php:375
+#: includes/ai/sync/class-epkb-ai-sync-job-manager.php:379
 msgid "No AI store found for this collection"
 msgstr ""
 
-#: includes/ai/sync/class-epkb-ai-sync-job-manager.php:574
+#: includes/ai/sync/class-epkb-ai-sync-job-manager.php:578
 msgid "A verify job is already running."
 msgstr ""
 
-#: includes/ai/sync/class-epkb-ai-sync-job-manager.php:606
+#: includes/ai/sync/class-epkb-ai-sync-job-manager.php:610
 #: js/ai/admin-ai-sync.js:217
 msgid "No synced items found to verify"
 msgstr ""
@@ -16169,7 +16058,7 @@ msgstr ""
 msgid "File missing from vector store"
 msgstr ""
 
-#: includes/ai/sync/class-epkb-ai-sync-manager.php:411
+#: includes/ai/sync/class-epkb-ai-sync-manager.php:412
 msgid "Content is empty after processing"
 msgstr ""
 
@@ -17798,7 +17687,11 @@ msgstr ""
 msgid "Article Sequence"
 msgstr ""
 
-#: includes/system/class-epkb-reset.php:188
+#: includes/system/class-epkb-reset.php:179
+msgid "missing from the articles sequence"
+msgstr ""
+
+#: includes/system/class-epkb-reset.php:193
 msgid "No Articles"
 msgstr ""
 
@@ -17850,7 +17743,7 @@ msgstr ""
 msgid "Comment:"
 msgstr ""
 
-#: includes/system/class-epkb-upgrades.php:450
+#: includes/system/class-epkb-upgrades.php:427
 #, php-format
 msgid ""
 "Avoid answering questions unrelated to your knowledge. DO NOT mention, "
@@ -17859,7 +17752,7 @@ msgid ""
 "content. If no relevant information is found, reply exactly with: \"%s\""
 msgstr ""
 
-#: includes/system/class-epkb-upgrades.php:456
+#: includes/system/class-epkb-upgrades.php:433
 #, php-format
 msgid ""
 "You may ONLY answer using information from the vector store. Do not mention "
@@ -17871,19 +17764,19 @@ msgid ""
 "supports; when unsure, leave it out."
 msgstr ""
 
-#: includes/system/class-epkb-upgrades.php:818
+#: includes/system/class-epkb-upgrades.php:794
 msgid ""
 "We highly recommend you back up your site before upgrading. Next, run the "
 "update in a staging environment."
 msgstr ""
 
-#: includes/system/class-epkb-upgrades.php:819
+#: includes/system/class-epkb-upgrades.php:795
 msgid ""
 "After you run the update, clear your browser cache, hosting cache, and "
 "caching plugins."
 msgstr ""
 
-#: includes/system/class-epkb-upgrades.php:820
+#: includes/system/class-epkb-upgrades.php:796
 msgid ""
 "The latest update includes some substantial changes across different areas "
 "of the plugin"
@@ -18649,7 +18542,7 @@ msgstr ""
 msgid "Failed to load conversations"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:2244 js/ai/admin-ai-general-settings.js:614
+#: js/ai/admin-ai-chat.js:2244 js/ai/admin-ai-general-settings.js:618
 #: js/ai/admin-ai-search.js:2022
 msgid "Failed to save settings"
 msgstr ""
@@ -19442,60 +19335,60 @@ msgid ""
 "the correct key."
 msgstr ""
 
-#: js/ai/admin-ai-general-settings.js:288
+#: js/ai/admin-ai-general-settings.js:292
 msgid "Sending..."
 msgstr ""
 
-#: js/ai/admin-ai-general-settings.js:310
+#: js/ai/admin-ai-general-settings.js:314
 msgid "Test email sent successfully"
 msgstr ""
 
-#: js/ai/admin-ai-general-settings.js:312
-#: js/ai/admin-ai-general-settings.js:315
+#: js/ai/admin-ai-general-settings.js:316
+#: js/ai/admin-ai-general-settings.js:319
 msgid "Failed to send test email"
 msgstr ""
 
-#: js/ai/admin-ai-general-settings.js:320
+#: js/ai/admin-ai-general-settings.js:324
 msgid "Failed to send test email. Please check your connection."
 msgstr ""
 
-#: js/ai/admin-ai-general-settings.js:634
+#: js/ai/admin-ai-general-settings.js:638
 msgid "Change AI Provider?"
 msgstr ""
 
-#: js/ai/admin-ai-general-settings.js:643
+#: js/ai/admin-ai-general-settings.js:647
 msgid "Before you switch:"
 msgstr ""
 
-#: js/ai/admin-ai-general-settings.js:649
+#: js/ai/admin-ai-general-settings.js:653
 msgid "Read the Switching AI Providers guide →"
 msgstr ""
 
-#: js/ai/admin-ai-general-settings.js:651
+#: js/ai/admin-ai-general-settings.js:655
 msgid "Switching AI providers will affect your AI Search and AI Chat settings:"
 msgstr ""
 
-#: js/ai/admin-ai-general-settings.js:653
+#: js/ai/admin-ai-general-settings.js:657
 msgid ""
 "Training Data Collections are provider-specific and do not transfer between "
 "providers."
 msgstr ""
 
-#: js/ai/admin-ai-general-settings.js:654
+#: js/ai/admin-ai-general-settings.js:658
 msgid "You will need to create and train new collections for the new provider."
 msgstr ""
 
-#: js/ai/admin-ai-general-settings.js:655
+#: js/ai/admin-ai-general-settings.js:659
 msgid ""
 "AI Search and AI Chat will only show collections for the selected provider."
 msgstr ""
 
-#: js/ai/admin-ai-general-settings.js:656
+#: js/ai/admin-ai-general-settings.js:660
 msgid ""
 "Your existing collections will be preserved and available if you switch back."
 msgstr ""
 
-#: js/ai/admin-ai-general-settings.js:667
+#: js/ai/admin-ai-general-settings.js:671
 msgid "Change Provider"
 msgstr ""
 

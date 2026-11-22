@@ -145,13 +145,16 @@ class EPKB_AI_Table_Operations {
 		}
 
 		$ai_messages_db = new EPKB_AI_Messages_DB();
+
+		// each history list shows several modes so delete the same modes the list shows
+		$modes = $mode === 'search' ? array( 'search', 'smart_search', 'advanced_search' ) : ( $mode === 'chat' ? array( 'chat', 'support' ) : array( $mode ) );
 		
 		// Delete the rows
 		$deleted_count = 0;
 		foreach ( $valid_ids as $id ) {
 			// Verify each row exists and is of the correct mode
 			$conversation_row = $ai_messages_db->get_by_primary_key( $id );
-			if ( $conversation_row && $conversation_row->mode === $mode ) {
+			if ( $conversation_row && in_array( $conversation_row->mode, $modes, true ) ) {
 				$result = $ai_messages_db->delete_conversation( $id );
 				if ( ! is_wp_error( $result ) && $result ) {
 					$deleted_count++;

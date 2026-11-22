@@ -258,8 +258,8 @@ jQuery(document).ready(function($) {
 
 		let list_key = $( this ).attr( 'data-target' );
 
-		// Refresh Glossary Terms tab when coming from AI Generate tab
-		if ( list_key === 'glossary-terms' && $( '.epkb-admin__top-panel__item--active' ).attr( 'data-target' ) === 'glossary-ai-generate' ) {
+		// Reload Glossary Terms tab after AI-generated terms were added so the server-rendered table shows them
+		if ( list_key === 'glossary-terms' && $( '.epkb-glossary-terms-table--stale' ).length ) {
 			window.location.hash = '#glossary-terms';
 			window.location.reload();
 			return;

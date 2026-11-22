@@ -155,6 +155,12 @@ class EPKB_AI_Sync_Job_Manager {
 			return array( 'status' => 'failed', 'processed' => 0, 'errors' => 1, 'message' => $error->get_error_message(), 'updated_posts' => $updated_posts );
 		}
 
+		// record the synced item; if that fails then the item is handled as an error below so that the job moves on to the next item
+		if ( ! is_wp_error( $sync_data ) ) {
+			$new_status = $training_data_db->mark_as_synced( $sync_data['training_data_id'], $sync_data['sync_data'] );
+			$sync_data = is_wp_error( $new_status ) ? $new_status : $sync_data;
+		}
+
 		if ( is_wp_error( $sync_data ) ) {
 			$error_type = self::handle_sync_error( $training_data_db, $training_data_id, $sync_data );
 
@@ -174,14 +180,18 @@ class EPKB_AI_Sync_Job_Manager {
 				'message' => $sync_data->get_error_message()
 			);
 
-			// Check for fatal errors that should stop sync immediately (e.g., invalid API key, billing issues)
+			// only a provider failure that persists after retries (outage, rate limit) counts towards stopping the job; an error specific to one item does not
 			$error_code = $sync_data->get_error_code();
+			$consecutive_errors = $error_code === 'max_retries_exceeded' ? $consecutive_errors + 1 : 0;
+			$job['errors']++;
+
+			// Check for fatal errors that should stop sync immediately (e.g., invalid API key, billing issues)
 			if ( in_array( $error_code, array( 'authentication_failed', 'invalid_api_key', 'missing_api_key', 'insufficient_quota' ), true ) ) {
 				EPKB_AI_Log::add_log( 'Sync stopped due to fatal error: ' . $sync_data->get_error_message(), array( 'error_code' => $error_code, 'item_id' => $post_id ) );
 				self::update_sync_job( array(
 					'status' => 'failed',
 					'processed' => $job['processed'],
-					'errors' => $job['errors'] + 1,
+					'errors' => $job['errors'],
 					'percent' => round( ( $job['processed'] / $job['total'] ) * 100 ),
 					'error_message' => $sync_data->get_error_message()
 				) );
@@ -222,12 +232,6 @@ class EPKB_AI_Sync_Job_Manager {
 			} // end real error handling
 
 		} else {
-
-			$new_status = $training_data_db->mark_as_synced( $sync_data['training_data_id'], $sync_data['sync_data'] );
-			if ( is_wp_error( $new_status ) ) {
-				EPKB_AI_Log::add_log( $new_status, array( 'item_id' => $post_id, 'message' => 'Failed to mark item as synced' ) );
-				return $new_status;
-			}
 
 			// Reset consecutive errors on success
 			$consecutive_errors = 0;

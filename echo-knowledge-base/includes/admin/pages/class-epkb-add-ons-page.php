@@ -132,6 +132,26 @@ class EPKB_Add_Ons_Page {
 
 			self::add_on_product( array(
 				'id'                => '',
+				'title'             => esc_html__( 'Access Manager', 'echo-knowledge-base' ),
+				'special_note'      => esc_html__( 'Protect your KB content', 'echo-knowledge-base' ),
+				'img'               => 'https://www.echoknowledgebase.com/wp-content/uploads/2020/07/featured-image-AM'.'GR-1.jpg',
+				'desc'              => esc_html__( 'Restrict your Articles to certain Groups using KB Categories. Assign users to specific KB Roles within Groups.', 'echo-knowledge-base' ) .
+											'<br><br><a class="epkb-kbnh__feature-link" href="https://www.echoknowledgebase.com/documentation/access-manager-and-add-ons/" target="_blank"><strong>' .
+										esc_html__( 'Try Access Manager Demo', 'echo-knowledge-base' ) . '</strong></a>',
+				'learn_more_url'    => 'https://www.echoknowledgebase.com/wordpress-plugin/access-manager/?utm_source=plugin&utm_medium=addons&utm_content=home&utm_campaign=access-manager'
+			) );
+
+			self::add_on_product( array(
+				'id'                => '',
+				'title'             => esc_html__( 'Migrate, Copy, Import and Export', 'echo-knowledge-base' ),
+				'special_note'      => esc_html__( 'Import, export and copy Articles, images and more', 'echo-knowledge-base' ),
+				'img'               => 'https://www.echoknowledgebase.com/wp-content/uploads/edd/2022/01/KB-Import-Export-Banner-v2.jpg',
+				'desc'              => esc_html__( "Powerful import and export plugin to migrate, create and copy articles and images from your Knowledge Base. You can also import articles from CSV and other sources.", 'echo-knowledge-base' ),
+				'learn_more_url'    => 'https://www.echoknowledgebase.com/wordpress-plugin/kb-import-export//?utm_source=plugin&utm_medium=addons&utm_content=home&utm_campaign=kb-import-export/',
+			) );
+
+			self::add_on_product( array(
+				'id'                => '',
 				'title'             => esc_html__( 'Advanced Search', 'echo-knowledge-base' ),
 				'special_note'      => esc_html__( 'Enhance and analyze user searches', 'echo-knowledge-base' ),
 				'img'               => 'https://www.echoknowledgebase.com/wp-content/uploads/2020/07/featured-image-AS'.'EA-1.jpg',
@@ -175,26 +195,6 @@ class EPKB_Add_Ons_Page {
 				'img'               => 'https://www.echoknowledgebase.com/wp-content/uploads/2019/11/EP'.'RF-featured-image.jpg',
 				'desc'              => esc_html__( 'Let your readers rate the quality of your articles and submit insightful feedback. Collect analytics on the most and least rated articles.', 'echo-knowledge-base' ),
 				'learn_more_url'    => 'https://www.echoknowledgebase.com/wordpress-plugin/article-rating-and-feedback/?utm_source=plugin&utm_medium=addons&utm_content=home&utm_campaign=article-rating'
-			) );
-
-			self::add_on_product( array(
-				'id'                => '',
-				'title'             => esc_html__( 'Access Manager', 'echo-knowledge-base' ),
-				'special_note'      => esc_html__( 'Protect your KB content', 'echo-knowledge-base' ),
-				'img'               => 'https://www.echoknowledgebase.com/wp-content/uploads/2020/07/featured-image-AM'.'GR-1.jpg',
-				'desc'              => esc_html__( 'Restrict your Articles to certain Groups using KB Categories. Assign users to specific KB Roles within Groups.', 'echo-knowledge-base' ) .
-											'<br><br><a class="epkb-kbnh__feature-link" href="https://www.echoknowledgebase.com/documentation/access-manager-and-add-ons/" target="_blank"><strong>' .
-										esc_html__( 'Try Access Manager Demo', 'echo-knowledge-base' ) . '</strong></a>',
-				'learn_more_url'    => 'https://www.echoknowledgebase.com/wordpress-plugin/access-manager/?utm_source=plugin&utm_medium=addons&utm_content=home&utm_campaign=access-manager'
-			) );
-
-			self::add_on_product( array(
-				'id'                => '',
-				'title'             => esc_html__( 'Migrate, Copy, Import and Export', 'echo-knowledge-base' ),
-				'special_note'      => esc_html__( 'Import, export and copy Articles, images and more', 'echo-knowledge-base' ),
-				'img'               => 'https://www.echoknowledgebase.com/wp-content/uploads/edd/2022/01/KB-Import-Export-Banner-v2.jpg',
-				'desc'              => esc_html__( "Powerful import and export plugin to migrate, create and copy articles and images from your Knowledge Base. You can also import articles from CSV and other sources.", 'echo-knowledge-base' ),
-				'learn_more_url'    => 'https://www.echoknowledgebase.com/wordpress-plugin/kb-import-export//?utm_source=plugin&utm_medium=addons&utm_content=home&utm_campaign=kb-import-export/',
 			) );   ?>
 
 		</div>      <?php

@@ -65,6 +65,12 @@ class EPKB_AI_Content_Processor {
 			$content = apply_filters( 'epkb_pre_clean_post_content', $content, $post_id );
 		}
 
+		// Divi 5 keeps module content inside block comment attributes, so turn it into HTML before the length limit and before block comments are removed
+		$content = $this->convert_divi_blocks_to_html( $content );
+		if ( $content === null ) {
+			return new WP_Error( 'regex_failed', __( 'Failed to process Divi blocks', 'echo-knowledge-base' ) );
+		}
+
 		// Apply initial length limit to prevent processing timeouts on very large content
 		$content = $this->apply_length_limit( $content, $post_id );
 
@@ -225,6 +231,54 @@ class EPKB_AI_Content_Processor {
 		}
 
 		return $title;
+	}
+
+	/**
+	 * Divi 5 stores module content (text, image, button) in block comment attributes instead of HTML.
+	 * Replace each Divi block comment with the HTML it holds so the content is not lost when block comments are removed.
+	 *
+	 * @param string $content
+	 * @return string|null null on regex failure
+	 */
+	private function convert_divi_blocks_to_html( $content ) {
+		return preg_replace_callback( '/<!--\s*wp:divi\/\S+\s+(\{[^>]+\})\s*\/?-->/', function ( $matches ) {
+
+			$html = '';
+			$attrs = json_decode( $matches[1], true );
+			foreach ( is_array( $attrs ) ? $attrs : array() as $name => $element ) {
+
+				$value = isset( $element['innerContent']['desktop']['value'] ) ? $element['innerContent']['desktop']['value'] : null;
+				if ( is_string( $value ) ) {
+					// drop Divi dynamic content placeholders, e.g. $variable({"type":"content",...})$, which are tokens and not article text
+					$html .= '<div>' . preg_replace( '/\$variable\(.*?\)\$/s', '', $value ) . '</div>';
+				} else if ( $name === 'image' && ! empty( $value['src'] ) ) {
+					$html .= '<div><img src="' . esc_url( $value['src'] ) . '" alt="' . esc_attr( empty( $value['alt'] ) ? '' : $value['alt'] ) . '"></div>';
+				} else if ( ! empty( $value['text'] ) && is_string( $value['text'] ) ) {
+					$html .= '<div>' . ( empty( $value['linkUrl'] ) ? esc_html( $value['text'] ) : '<a href="' . esc_url( $value['linkUrl'] ) . '">' . esc_html( $value['text'] ) . '</a>' ) . '</div>';
+				}
+			}
+
+			return $html;
+
+		}, $content );
+	}
+
+	/**
+	 * Plain article text for search result excerpts, without page builder markup (Divi 4 shortcodes, Divi 5 blocks)
+	 *
+	 * @param string $content
+	 * @return string
+	 */
+	public function get_plain_text( $content ) {
+		$content = $this->convert_divi_blocks_to_html( $content );
+		if ( $content === null ) {
+			return '';
+		}
+
+		// separate words of adjacent block elements, e.g. heading and paragraph or table cells, before tags are stripped
+		$content = preg_replace( '/<\/?(p|div|br|li|td|th|tr|h[1-6])\b[^>]*>/i', ' ', $this->strip_shortcodes_keep_content( $content ) );
+
+		return wp_strip_all_tags( $content );
 	}
 
 	/**
