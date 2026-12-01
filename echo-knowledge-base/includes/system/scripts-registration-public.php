@@ -715,7 +715,7 @@ function epkb_enqueue_the_content_scripts() {
 	}
 
 	$suffix = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ? '' : '.min';
-	wp_enqueue_script( 'epkb-public-the-content-scripts', Echo_Knowledge_Base::$plugin_url . 'js/public-the-content' . $suffix . '.js', [], Echo_Knowledge_Base::$version );
+	wp_enqueue_script( 'epkb-public-the-content-scripts', Echo_Knowledge_Base::$plugin_url . 'js/public-the-content' . $suffix . '.js', array( 'jquery' ), Echo_Knowledge_Base::$version );
 	wp_localize_script( 'epkb-public-the-content-scripts', 'epkb_the_content_i18n', array(
 		'nonce'         => wp_create_nonce( "_wpnonce_epkb_ajax_action" ),
 		'ajaxurl' => admin_url( 'admin-ajax.php', 'relative' ),

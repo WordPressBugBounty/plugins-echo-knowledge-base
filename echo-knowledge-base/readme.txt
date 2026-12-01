@@ -5,9 +5,9 @@ Contributors: echoplugins
 Donate link: https://www.echoknowledgebase.com
 Tags: knowledge base, documentation, ai, chat, faq
 Requires at least: 5.3
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 5.6
-Stable tag: 17.400.0
+Stable tag: 17.400.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -349,6 +349,11 @@ For a full comparison and pricing, visit our [Pricing Page](https://www.echoknow
 18. Glossary 
 
 == Changelog ==
+
+= 17.400.1 =
+Release Date: Nov 30, 2026
+* Update: compatibility with WordPress 7.2 and preparation for jQuery 4
+* Fix: duplicate article content fix for theme templates no longer relies on jQuery Migrate
 
 = 17.400.0 =
 Release Date: Nov 22, 2026

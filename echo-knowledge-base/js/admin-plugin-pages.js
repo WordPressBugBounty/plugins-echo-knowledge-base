@@ -4759,8 +4759,8 @@ jQuery(document).ready(function($) {
 		let isStepThreeVisible = $form.find( '.epkb-pdf-import-step--3:visible' ).length > 0;
 		let counts = epkb_pdf_get_counts();
 		let hasSelectedReadyItems = counts.selectedReady > 0;
-		let saveAllLabel = $saveAllBtn.data( 'default-label' ) || $.trim( $saveAllBtn.text() ) || epkb_vars.pdf_save_all || 'Save All Selected';
-		let cancelLabel = $cancelBtn.data( 'default-label' ) || $.trim( $cancelBtn.text() ) || epkb_vars.cancel_text || 'Cancel';
+		let saveAllLabel = $saveAllBtn.data( 'default-label' ) || $saveAllBtn.text().trim() || epkb_vars.pdf_save_all || 'Save All Selected';
+		let cancelLabel = $cancelBtn.data( 'default-label' ) || $cancelBtn.text().trim() || epkb_vars.cancel_text || 'Cancel';
 
 		$saveAllBtn.data( 'default-label', saveAllLabel );
 		$cancelBtn.data( 'default-label', cancelLabel );

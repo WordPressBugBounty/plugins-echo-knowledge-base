@@ -32,7 +32,7 @@ jQuery(document).ready(function($) {
 		}
 
 		// replace content with the single body
-		$.get( location.href ).success(function(data){
+		$.get( location.href ).done(function(data){
 			document.open();
 			document.write(data);
 			document.close();
