@@ -414,13 +414,6 @@ class EPKB_AI_Config_Specs extends EPKB_AI_Config_Base {
 				'max'         => 1000
 			),
 
-			/***  AI Sync Custom Settings ***/
-			'ai_auto_sync_enabled' => array(
-				'name'        => 'ai_auto_sync_enabled',
-				'type'        => EPKB_Input_Filter::CHECKBOX,
-				'default'     => 'off'
-			),
-
 			/***  AI Search Settings ***/
 			'ai_search_enabled' => array(
 				'name'        => 'ai_search_enabled',
@@ -714,6 +707,14 @@ class EPKB_AI_Config_Specs extends EPKB_AI_Config_Base {
 			'default'     => 'off'
 		)
 		);
+
+		// AI Chat - optional per-location overrides of the global instructions, widget header title and welcome message; empty means use the global value
+		for ( $slot = 1; $slot <= 5; $slot++ ) {
+			$suffix = $slot === 1 ? '' : "_{$slot}";
+			$ai_specs["ai_chat_location_instructions{$suffix}"] = array( 'name' => "ai_chat_location_instructions{$suffix}", 'type' => EPKB_Input_Filter::AI_PROMPT, 'default' => '', 'min' => 0, 'max' => 10000 );
+			$ai_specs["ai_chat_location_header_title{$suffix}"] = array( 'name' => "ai_chat_location_header_title{$suffix}", 'type' => EPKB_Input_Filter::TEXT, 'default' => '', 'min' => 0, 'max' => 100 );
+			$ai_specs["ai_chat_location_welcome_message{$suffix}"] = array( 'name' => "ai_chat_location_welcome_message{$suffix}", 'type' => EPKB_Input_Filter::WP_EDITOR, 'default' => '', 'min' => 0, 'max' => 1000 );
+		}
 
 		return $ai_specs;
 	}

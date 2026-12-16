@@ -178,6 +178,11 @@ class EPKB_AI_Training_Data_DB extends EPKB_DB {
 		
 		$result = $this->insert_record( $data );
 		$this->handle_db_error( $result, 'insert_training_data' );
+
+		// a row waiting for its first sync is sent in the background when its collection has auto-sync on
+		if ( isset( $data['status'] ) && $data['status'] === 'pending' ) {
+			EPKB_AI_Sync_Hooks::schedule_auto_sync();
+		}
 		
 		return $result;
 	}
@@ -405,7 +410,7 @@ class EPKB_AI_Training_Data_DB extends EPKB_DB {
 	 *
 	 * @param int $id
 	 * @param array $sync_data Contains file_id, store_id, content_hash, etc.
-	 * @return bool|WP_Error
+	 * @return string|WP_Error New row status: 'added' for a first upload, otherwise 'updated'
 	 */
 	public function mark_as_synced( $id, $sync_data ) {
 
@@ -414,7 +419,8 @@ class EPKB_AI_Training_Data_DB extends EPKB_DB {
 			return new WP_Error( 'training_data_not_found', __( 'Training data not found', 'echo-knowledge-base' ) . 'ID: ' . $id );
 		}
 
-		$new_status = $current_data->status === 'adding' ? 'added' : 'updated';
+		// a row never synced before is a first upload, whichever sync sent it
+		$new_status = empty( $current_data->last_synced ) ? 'added' : 'updated';
 		$data = array(
 			'status'        => $new_status,
 			'last_synced'   => gmdate( 'Y-m-d H:i:s' ),
@@ -504,16 +510,20 @@ class EPKB_AI_Training_Data_DB extends EPKB_DB {
 	}
 
 	/**
-	 * Queue all synced rows of a trashed or deleted post for provider file removal by the cron worker
+	 * Queue the synced rows of a trashed, deleted or no longer public post for provider file removal by the cron worker
 	 *
 	 * @param int $post_id
+	 * @param array $collection_ids Limit to these collections; all collections when empty
 	 * @return int|false Number of affected rows
 	 */
-	public function mark_post_as_removing( $post_id ) {
+	public function mark_post_as_removing( $post_id, $collection_ids = array() ) {
 		global $wpdb;
 
+		$collection_where = empty( $collection_ids ) ? '' : ' AND collection_id IN ( ' . implode( ',', array_map( 'absint', $collection_ids ) ) . ' )';
+
 		// uploaded PDF/HTML rows are not post-backed, so their item_id must not be matched against a post ID
-		$result = $wpdb->query( $wpdb->prepare( "UPDATE {$this->table_name} SET status = 'removing', retry_count = 0, updated = %s WHERE item_id = %s AND type NOT IN ( 'PDF', 'HTML' ) AND file_id <> ''",
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- collection IDs are integers
+		$result = $wpdb->query( $wpdb->prepare( "UPDATE {$this->table_name} SET status = 'removing', retry_count = 0, updated = %s WHERE item_id = %s AND type NOT IN ( 'PDF', 'HTML' ) AND file_id <> ''{$collection_where}",
 			gmdate( 'Y-m-d H:i:s' ), (string) $post_id ) );
 		$this->handle_db_error( $result, 'mark_post_as_removing' );
 
@@ -534,6 +544,99 @@ class EPKB_AI_Training_Data_DB extends EPKB_DB {
 		$this->handle_db_error( $rows, 'get_rows_pending_removal' );
 
 		return is_array( $rows ) ? $rows : array();
+	}
+
+	/**
+	 * Get the rows of a post in the given collections
+	 *
+	 * @param int $post_id
+	 * @param array $collection_ids
+	 * @return array
+	 */
+	public function get_rows_by_post_id( $post_id, $collection_ids ) {
+		global $wpdb;
+
+		$collection_ids = implode( ',', array_map( 'absint', $collection_ids ) );
+		// uploaded PDF/HTML rows are not post-backed, so their item_id must not be matched against a post ID
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- collection IDs are integers
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$this->table_name} WHERE collection_id IN ( {$collection_ids} ) AND item_id = %s AND type NOT IN ( 'PDF', 'HTML' )", (string) $post_id ) );
+		$this->handle_db_error( $rows, 'get_rows_by_post_id' );
+
+		return is_array( $rows ) ? $rows : array();
+	}
+
+	/**
+	 * Get the post-backed rows waiting for sync in the given collections, oldest first. These are the statuses of the Pending tab
+	 * except 'adding', which marks a row that is being uploaded (or was, when its sync got cut off - see requeue_interrupted_rows()).
+	 *
+	 * @param array $collection_ids
+	 * @param int $limit
+	 * @return array
+	 */
+	public function get_rows_pending_sync( $collection_ids, $limit ) {
+		global $wpdb;
+
+		$collection_ids = implode( ',', array_map( 'absint', $collection_ids ) );
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- collection IDs are integers
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$this->table_name} WHERE collection_id IN ( {$collection_ids} ) AND status IN ( 'pending', 'outdated' ) AND type NOT IN ( 'PDF', 'HTML' ) ORDER BY id LIMIT %d", $limit ) );
+		$this->handle_db_error( $rows, 'get_rows_pending_sync' );
+
+		return is_array( $rows ) ? $rows : array();
+	}
+
+	/**
+	 * Put rows whose upload was cut off (still 'adding') back in line for sync; a row that keeps cutting its sync off ends as an error instead.
+	 * Only the auto-sync worker sets 'adding' and it calls this before its own uploads, so every 'adding' row is a leftover.
+	 *
+	 * @param array $collection_ids
+	 * @param int $max_retries
+	 */
+	public function requeue_interrupted_rows( $collection_ids, $max_retries ) {
+		global $wpdb;
+
+		$collection_ids = implode( ',', array_map( 'absint', $collection_ids ) );
+		// status and error_message are set from the old retry_count, which is incremented last
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- collection IDs are integers
+		$result = $wpdb->query( $wpdb->prepare( "UPDATE {$this->table_name} SET status = IF( retry_count + 1 < %d, 'outdated', 'error' ), error_message = IF( retry_count + 1 < %d, error_message, %s ),
+			retry_count = retry_count + 1, updated = %s WHERE collection_id IN ( {$collection_ids} ) AND status = 'adding' AND type NOT IN ( 'PDF', 'HTML' )",
+			$max_retries, $max_retries, __( 'Sync was interrupted', 'echo-knowledge-base' ), gmdate( 'Y-m-d H:i:s' ) ) );
+		$this->handle_db_error( $result, 'requeue_interrupted_rows' );
+	}
+
+	/**
+	 * Get IDs of the collections that already hold rows of the given post type
+	 *
+	 * @param string $post_type
+	 * @return array
+	 */
+	public function get_collection_ids_by_type( $post_type ) {
+		global $wpdb;
+
+		$collection_ids = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT collection_id FROM {$this->table_name} WHERE type = %s", $post_type ) );
+		$this->handle_db_error( $collection_ids, 'get_collection_ids_by_type' );
+
+		return is_array( $collection_ids ) ? array_map( 'absint', $collection_ids ) : array();
+	}
+
+	/**
+	 * Add a post to a collection as a row waiting for its first sync
+	 *
+	 * @param int $collection_id
+	 * @param WP_Post $post
+	 * @return int|WP_Error Row ID
+	 */
+	public function insert_pending_post( $collection_id, $post ) {
+		return $this->insert_training_data( array(
+			'collection_id' => $collection_id,
+			'provider'      => EPKB_AI_Provider::get_active_provider(),
+			'item_id'       => (string) $post->ID,
+			'title'         => EPKB_AI_Validation::validate_title( $post->post_title ),
+			'type'          => $post->post_type,
+			'status'        => 'pending',
+			'url'           => get_permalink( $post->ID ),
+			'content_hash'  => md5( $post->post_content ),
+			'user_id'       => get_current_user_id()
+		) );
 	}
 
 	/**

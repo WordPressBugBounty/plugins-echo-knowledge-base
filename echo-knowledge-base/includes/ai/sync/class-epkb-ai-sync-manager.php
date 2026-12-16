@@ -69,6 +69,17 @@ class EPKB_AI_Sync_Manager {
 		// 1. Get file content
 		$content_data = $this->get_content( $post_id );
 		if ( is_wp_error( $content_data ) ) {
+
+			// the post no longer has the text the AI answers from, so the file synced earlier leaves the provider; a failed removal becomes
+			// the sync result, so the row keeps its file and the caller retries or reports it like any other provider failure
+			if ( in_array( $content_data->get_error_code(), array( 'empty_markdown', 'empty_content' ), true ) && ! empty( $existing_record->file_id ) ) {
+				$cleanup_result = EPKB_AI_Utilities::cleanup_training_data_record_from_provider( $existing_record, 'empty_content' );
+				if ( is_wp_error( $cleanup_result ) ) {
+					return $cleanup_result;
+				}
+				$this->training_data_db->update_training_data( $existing_record->id, array( 'file_id' => '', 'store_id' => '' ) );
+			}
+
 			return $content_data;
 		}
 
@@ -83,8 +94,8 @@ class EPKB_AI_Sync_Manager {
 			return new WP_Error( 'content_too_large', sprintf( __( 'Content size (%1$s) > allowed size (%2$s)', 'echo-knowledge-base' ), size_format( $content_size ), size_format( EPKB_AI_Provider::get_max_file_size() ) ) );
 		}
 
-		// 3. Get existing or create a new training data record in DB
-		$training_data_result = $this->get_training_data_record_for_sync( $collection_id, $post_id, $content_title, $content_hash, $item_type, $vector_store_id );
+		// 3. Get the training data record and what its provider file needs
+		$training_data_result = $this->get_training_data_record_for_sync( $collection_id, $post_id, $content_hash, $vector_store_id );
 		if ( is_wp_error( $training_data_result ) ) {
 			return $training_data_result;
 		}
@@ -305,45 +316,21 @@ class EPKB_AI_Sync_Manager {
 	 * Helper functions
 	 **********************************************************************************/
 
-	private function get_training_data_record_for_sync( $collection_id, $post_id, $content_title, $content_hash, $item_type, $vector_store_id ) {
+	private function get_training_data_record_for_sync( $collection_id, $post_id, $content_hash, $vector_store_id ) {
 
 		$existing_record = $this->training_data_db->get_training_data_record_by_item_id( $collection_id, $post_id );
 		if ( is_wp_error( $existing_record ) ) {
 			return $existing_record;
 		}
 
-		$is_new_record = empty( $existing_record );
-		$file_id = $is_new_record ? '' : ( $existing_record->file_id ?? '' );
-
-		// 1. new record - no file id: i.e. not in file system and not in vector store -> add file to file system and vector store
-		if ( $is_new_record ) {
-			// Insert new record
-			$training_data = array(
-				'collection_id' => $collection_id,
-				'provider'      => EPKB_AI_Provider::get_active_provider(),
-				'item_id'       => $post_id,
-				'store_id' 		=> $vector_store_id,
-				'title'         => $content_title,
-				'type'          => $item_type,
-				'status'        => 'adding',
-				'content_hash'  => $content_hash,
-				'url'           => get_permalink( $post_id )
-			);
-
-			$training_data_id = $this->training_data_db->insert_training_data( $training_data );
-			if ( is_wp_error( $training_data_id ) ) {
-				return $training_data_id;
-			}
-
-			$training_record = $this->training_data_db->get_training_data_row_by_id( $training_data_id );
-			if ( is_wp_error( $training_record ) ) {
-				return $training_record;
-			}
-
-			return array( 'training_record' => $training_record, 'training_data_id' => $training_data_id, 'add_to_file_system' => true, 'add_to_vector_store' => true );
+		// every sync starts from a row, so a row missing here was removed by the admin since: it must not come back
+		if ( empty( $existing_record ) ) {
+			return new WP_Error( 'training_data_not_found', __( 'Training data not found', 'echo-knowledge-base' ) );
 		}
 
-		// 2. update record - no file id: i.e. not in file system and not in vector store -> add file to file system and vector store
+		$file_id = $existing_record->file_id ?? '';
+
+		// 1. no file id: i.e. not in file system and not in vector store -> add file to file system and vector store
 		if ( empty( $file_id ) ) {
 			return array( 'training_record' => $existing_record, 'training_data_id' => $existing_record->id, 'add_to_file_system' => true, 'add_to_vector_store' => true );
 		}
@@ -353,7 +340,7 @@ class EPKB_AI_Sync_Manager {
 			return $is_in_file_system;
 		}
 
-		// 3. update record - file id, file storage is missing -> retry cleanup, then upload and re-add the replacement
+		// 2. file id, file storage is missing -> retry cleanup, then upload and re-add the replacement
 		if ( ! $is_in_file_system ) {
 			return array(
 				'training_record'          => $existing_record,
@@ -383,12 +370,12 @@ class EPKB_AI_Sync_Manager {
 			return $is_in_vector_store;
 		}
 
-		// 4. update record - file id, in file system and not in vector store -> add file to vector store
+		// 3. file id, in file system and not in vector store -> add file to vector store
 		if ( ! $is_in_vector_store ) {
 			return array( 'training_record' => $existing_record, 'training_data_id' => $existing_record->id, 'file_id' => $file_id, 'add_to_vector_store' => true );
 		}
 
-		// 5. update record - file id, in file system and in vector store and content hash matches -> no action needed
+		// 4. file id, in file system and in vector store and content hash matches -> no action needed
 		return array( 'training_record' => $existing_record, 'training_data_id' => $existing_record->id );
 	}
 

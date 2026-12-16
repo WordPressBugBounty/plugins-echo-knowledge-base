@@ -7,7 +7,7 @@ Tags: knowledge base, documentation, ai, chat, faq
 Requires at least: 5.3
 Tested up to: 7.2
 Requires PHP: 5.6
-Stable tag: 17.400.1
+Stable tag: 17.410.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -349,6 +349,19 @@ For a full comparison and pricing, visit our [Pricing Page](https://www.echoknow
 18. Glossary 
 
 == Changelog ==
+
+= 17.410.3 =
+Release Date: Dec 16, 2026
+* New: AI Training Data Auto-Sync - new and edited content of a collection is sent to AI automatically in the background (PRO)
+* New: AI Training Data Auto-Sync - newly published content can be added to a collection and sent to AI automatically (PRO)
+* New: AI Chat - each chat Location can have its own widget header title, welcome message and AI instructions (PRO)
+* New: AI Chat - Launcher Position settings move the floating chat button away from other floating elements on the page
+* Update: AI Training Data Auto-Sync - content that is unpublished, made private or password-protected is automatically removed from the AI provider, shown with the "Removing" status (PRO)
+* Update: AI Training Data - each content type has a Select items link to add individual items; counts show items in and not in the collection
+* Update: Stricter hourly usage limits for AI Search and AI Chat, and a new limit on AI contact support requests; administrators are not limited
+* Update: AI search queries are limited to 1000 characters
+* Fix: AI Search Matching Articles excerpts no longer show Divi shortcodes or block markup
+* Fix: color settings accept a pasted HEX value
 
 = 17.400.1 =
 Release Date: Nov 30, 2026

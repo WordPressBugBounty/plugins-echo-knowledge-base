@@ -50,6 +50,18 @@ class EPKB_AI_Training_Data_Config_Specs extends EPKB_AI_Config_Base {
 				'type'        => EPKB_Input_Filter::CHECKBOX,
 				'default'     => 'off'  // Always off - feature disabled
 			),
+			// Auto-sync (AI Features Pro): re-sync posts of this collection when they are saved
+			'ai_training_data_auto_sync' => array(
+				'name'        => 'ai_training_data_auto_sync',
+				'type'        => EPKB_Input_Filter::CHECKBOX,
+				'default'     => 'off'
+			),
+			// Auto-add (requires auto-sync): add newly published posts of the types this collection already holds
+			'ai_training_data_auto_add' => array(
+				'name'        => 'ai_training_data_auto_add',
+				'type'        => EPKB_Input_Filter::CHECKBOX,
+				'default'     => 'off'
+			),
 		);
 
 		return $training_data_specs;
@@ -109,6 +121,22 @@ class EPKB_AI_Training_Data_Config_Specs extends EPKB_AI_Config_Base {
 		}
 
 		return $collections;
+	}
+
+	/**
+	 * Get the active provider's collections that have auto-sync turned on; none while auto-sync is not enabled by AI Features Pro
+	 *
+	 * @return array Collection configurations keyed by collection ID
+	 */
+	public static function get_auto_sync_collections() {
+
+		if ( ! EPKB_AI_Sync_Hooks::is_auto_sync_available() ) {
+			return array();
+		}
+
+		return array_filter( self::get_training_data_collections(), function( $config ) {
+			return isset( $config['ai_training_data_auto_sync'] ) && $config['ai_training_data_auto_sync'] === 'on';
+		} );
 	}
 
 	/**
@@ -255,6 +283,8 @@ class EPKB_AI_Training_Data_Config_Specs extends EPKB_AI_Config_Base {
 				'ai_training_data_provider' => $db_provider,
 				'ai_training_data_store_post_types' => [EPKB_KB_Handler::KB_POST_TYPE_PREFIX . EPKB_KB_Config_DB::DEFAULT_KB_ID],
 				'ai_training_data_use_summary' => 'off',
+				'ai_training_data_auto_sync' => 'off',
+				'ai_training_data_auto_add' => 'off',
 			);
 
 			$updated = true;

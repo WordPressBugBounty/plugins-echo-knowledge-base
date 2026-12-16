@@ -266,11 +266,11 @@ class EPKB_Gemini_Client {
 			return $init_response;
 		}
 
+		// parse_response() maps the failure to the provider-specific error code (rate limit, bad API key, quota) that the sync workers act on
 		$init_status = wp_remote_retrieve_response_code( $init_response );
 		if ( $init_status < 200 || $init_status >= 300 ) {
-			$body = wp_remote_retrieve_body( $init_response );
-			EPKB_AI_Log::add_log( 'Resumable upload initiation failed', array( 'status' => $init_status, 'body' => $body ) );
-			return new WP_Error( 'upload_init_failed', __( 'Failed to initiate file upload', 'echo-knowledge-base' ), array( 'status_code' => $init_status, 'raw_body' => $body ) );
+			EPKB_AI_Log::add_log( 'Resumable upload initiation failed', array( 'status' => $init_status, 'body' => wp_remote_retrieve_body( $init_response ) ) );
+			return $this->parse_response( $init_response );
 		}
 
 		$headers = wp_remote_retrieve_headers( $init_response );

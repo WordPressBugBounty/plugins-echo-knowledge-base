@@ -145,6 +145,12 @@ class EPKB_AI_REST_Training_Data_Controller extends EPKB_AI_REST_Base_Controller
 				'post_types' => array(
 					'type' => 'array',
 					'items' => array( 'type' => 'string' )
+				),
+				'auto_sync' => array(
+					'type' => 'boolean'
+				),
+				'auto_add' => array(
+					'type' => 'boolean'
 				)
 			)
 		) );
@@ -598,7 +604,12 @@ class EPKB_AI_REST_Training_Data_Controller extends EPKB_AI_REST_Base_Controller
 		$collection_id = $request->get_param( 'collection_id' );
 		$name = $request->get_param( 'name' );
 		$post_types = $request->get_param( 'post_types' );
-		
+		$auto_sync = $request->get_param( 'auto_sync' );
+
+		if ( $auto_sync !== null && ! EPKB_AI_Sync_Hooks::is_auto_sync_available() ) {
+			return $this->create_rest_response( [], 400, new WP_Error( 'ai_pro_required', __( 'AI Features Pro is required for auto-sync', 'echo-knowledge-base' ) ) );
+		}
+
 		// Get existing collection
 		$collection_config = EPKB_AI_Training_Data_Config_Specs::get_training_data_collection( $collection_id );
 		if ( is_wp_error( $collection_config ) ) {
@@ -615,6 +626,11 @@ class EPKB_AI_REST_Training_Data_Controller extends EPKB_AI_REST_Base_Controller
 		if ( $post_types !== null ) {
 			$collection_config['ai_training_data_store_post_types'] = $post_types;
 		}
+		// auto-add only makes sense for a collection that also keeps its posts up to date
+		if ( $auto_sync !== null ) {
+			$collection_config['ai_training_data_auto_sync'] = $auto_sync ? 'on' : 'off';
+			$collection_config['ai_training_data_auto_add'] = $auto_sync && $request->get_param( 'auto_add' ) ? 'on' : 'off';
+		}
 		
 		// Save the collection
 		$saved = EPKB_AI_Training_Data_Config_Specs::update_training_data_collection( $collection_id, $collection_config );
@@ -627,6 +643,11 @@ class EPKB_AI_REST_Training_Data_Controller extends EPKB_AI_REST_Base_Controller
 			return $this->create_rest_response( [], 400, new WP_Error( 'save_failed', __( 'Failed to update training data collection', 'echo-knowledge-base' ) ) );
 		}
 		
+		// auto-sync just turned on (or saved again): send what already waits for sync in this collection
+		if ( $auto_sync ) {
+			EPKB_AI_Sync_Hooks::schedule_auto_sync();
+		}
+
 		// If the name changed and there's a vector store, update its name too
 		if ( $name !== null && $name !== $old_name && ! empty( $collection_config['ai_training_data_store_id'] ) ) {
 
@@ -725,11 +746,10 @@ class EPKB_AI_REST_Training_Data_Controller extends EPKB_AI_REST_Base_Controller
 		$post_id = intval( $training_data->item_id );
 		$post = get_post( $post_id );
 		if ( ! $post ) {
-			$training_data_db->mark_as_skipped( $id, 404, 'post_not_found' );
 			return $this->create_rest_response( [], 404, new WP_Error( 'post_not_found', __( 'Original post not found. It may have been deleted.', 'echo-knowledge-base' ), array( 'training_data_id' => $id, 'post_id' => $post_id ) ) );
 		}
 
-		// Process the content for display
+		// Process the content for display; the row is left as it is, because its status tells the sync and removal workers what is still to be done
 		$content_processor = new EPKB_AI_Content_Processor();
 		$prepared_content = $content_processor->prepare_post( $post );
 		if ( is_wp_error( $prepared_content ) ) {
@@ -737,7 +757,6 @@ class EPKB_AI_REST_Training_Data_Controller extends EPKB_AI_REST_Base_Controller
 
 			// For empty content errors, return original HTML so admin can inspect it
 			if ( in_array( $error_code, array( 'empty_markdown', 'empty_content' ), true ) ) {
-				$training_data_db->mark_as_skipped( $id, 500, $error_code );
 				return $this->create_rest_response( array(
 					'success' => true,
 					'data' => array(
@@ -755,7 +774,6 @@ class EPKB_AI_REST_Training_Data_Controller extends EPKB_AI_REST_Base_Controller
 				) );
 			}
 
-			$training_data_db->mark_as_error( $id, $error_code === 'post_not_published' ? 404 : 500, $prepared_content->get_error_message() );
 			return $this->create_rest_response( [], 500, $prepared_content );
 		}
 
@@ -1210,19 +1228,7 @@ class EPKB_AI_REST_Training_Data_Controller extends EPKB_AI_REST_Base_Controller
 
 		foreach ( $batches as $batch ) {
 			foreach ( $batch as $post ) {
-				$training_data = array(
-					'collection_id' => $collection_id,
-					'provider'               => EPKB_AI_Provider::get_active_provider(),
-					'item_id'                => (string) $post->ID,
-					'title'                  => EPKB_AI_Validation::validate_title( $post->post_title ),
-					'type'                   => $post->post_type,
-					'status'                 => 'pending',
-					'url'                    => get_permalink( $post->ID ),
-					'content_hash'           => md5( $post->post_content ),
-					'user_id'                => get_current_user_id()
-				);
-
-				$result = $training_data_db->insert_training_data( $training_data );
+				$result = $training_data_db->insert_pending_post( $collection_id, $post );
 				if ( is_wp_error( $result ) ) {
 					return $result;
 				}
@@ -1741,7 +1747,7 @@ class EPKB_AI_REST_Training_Data_Controller extends EPKB_AI_REST_Base_Controller
 		if ( is_wp_error( $result ) ) {
 			return $this->create_rest_response( [], 500, $result );
 		}
-		
+
 		return $this->create_rest_response( array( 'success' => true, 'message' => __( 'Note created successfully', 'echo-knowledge-base' ), 'note_id' => $note_id ) );
 	}
 	
@@ -1781,14 +1787,11 @@ class EPKB_AI_REST_Training_Data_Controller extends EPKB_AI_REST_Base_Controller
 			return $this->create_rest_response( [], 500, $result );
 		}
 		
-		// Update training data table entry to keep it in sync
+		// Update training data table entry to keep it in sync; content_hash keeps the hash of the content last sent to AI, which is how sync detects the change
 		if ( $training_id ) {
 			$training_update = array( 'status' => 'pending' );
 			if ( $title !== null ) {
 				$training_update['title'] = $title;
-			}
-			if ( isset( $update_data['content'] ) ) {
-				$training_update['content_hash'] = md5( EPKB_PDF_Utilities::strip_html_for_ai( $update_data['content'] ) );
 			}
 
 			$training_data_db = new EPKB_AI_Training_Data_DB();

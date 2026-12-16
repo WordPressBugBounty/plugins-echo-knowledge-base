@@ -493,4 +493,64 @@ class EPKB_AI_Chat_Frontend {
 
 		return $slots;
 	}
+
+	/**
+	 * Get a location's override of a global chat text setting. Empty means the location uses the global value.
+	 *
+	 * @param string $name 'instructions', 'header_title' or 'welcome_message'
+	 * @param int $slot Location number (1-5)
+	 * @return string
+	 */
+	public static function get_location_override( $name, $slot ) {
+
+		$ai_config = EPKB_AI_Config_Specs::get_ai_config();
+		if ( empty( $slot ) || $ai_config['ai_chat_display_mode'] === 'all_pages' || ! EPKB_Utilities::is_ai_features_pro_enabled() ) {
+			return '';
+		}
+
+		$suffix = $slot === 1 ? '' : "_{$slot}";
+
+		return $ai_config["ai_chat_location_{$name}{$suffix}"];
+	}
+
+	/**
+	 * Check that the location is active, uses the given collection and is open to the current user; the location number comes from the public chat request.
+	 *
+	 * @param int $slot
+	 * @param int $collection_id
+	 * @return bool
+	 */
+	public static function is_location_using_collection( $slot, $collection_id ) {
+
+		$ai_config = EPKB_AI_Config_Specs::get_ai_config();
+		if ( ! in_array( $slot, self::get_active_chat_slots( $ai_config ), true ) ) {
+			return false;
+		}
+
+		$suffix = $slot === 1 ? '' : "_{$slot}";
+
+		if ( absint( $ai_config["ai_chat_display_collection{$suffix}"] ) !== absint( $collection_id ) ) {
+			return false;
+		}
+
+		// Another location with the same collection may admit this user, so check this location's own access rules
+		return self::is_user_allowed_to_access_chat( array( 'slot' => $slot ) );
+	}
+
+	/**
+	 * Replace the widget header title and welcome message with the overrides of the location matched for the current page.
+	 *
+	 * @param array $widget_config
+	 * @return array
+	 */
+	public static function apply_location_overrides( $widget_config ) {
+
+		$header_title = self::get_location_override( 'header_title', self::$active_collection['slot'] );
+		$welcome_message = self::get_location_override( 'welcome_message', self::$active_collection['slot'] );
+
+		$widget_config['widget_header_title'] = $header_title === '' ? $widget_config['widget_header_title'] : $header_title;
+		$widget_config['welcome_message'] = $welcome_message === '' ? $widget_config['welcome_message'] : $welcome_message;
+
+		return $widget_config;
+	}
 }

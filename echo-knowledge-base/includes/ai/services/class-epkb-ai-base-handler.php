@@ -21,6 +21,12 @@ abstract class EPKB_AI_Base_Handler {
 	protected $messages_db;
 
 	/**
+	 * Chat location (1-5) whose instructions apply, or 0 for the global instructions
+	 * @var int
+	 */
+	protected $chat_location = 0;
+
+	/**
 	 * Constructor
 	 */
 	public function __construct() {
@@ -215,7 +221,8 @@ abstract class EPKB_AI_Base_Handler {
 			$instructions = empty( $instructions ) ? EPKB_AI_Config_Specs::get_default_value( 'ai_search_instructions' ) : $instructions;
 			return apply_filters( 'epkb_ai_search_instructions', $instructions );
 		} else {
-			$instructions = EPKB_AI_Config_Specs::get_ai_config_value( 'ai_chat_instructions' );
+			$instructions = EPKB_AI_Chat_Frontend::get_location_override( 'instructions', $this->chat_location );
+			$instructions = $instructions === '' ? EPKB_AI_Config_Specs::get_ai_config_value( 'ai_chat_instructions' ) : $instructions;
 			return apply_filters( 'epkb_ai_chat_instructions', $instructions );
 		}
 	}

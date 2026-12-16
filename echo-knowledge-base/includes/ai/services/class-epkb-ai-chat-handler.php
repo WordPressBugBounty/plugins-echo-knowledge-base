@@ -28,9 +28,12 @@ class EPKB_AI_Chat_Handler extends EPKB_AI_Base_Handler {
 	 * @param string $user_message User's message
 	 * @param EPKB_AI_Conversation_Model $conversation_obj Conversation object
 	 * @param int $collection_id Collection ID to use for the chat
+	 * @param int $location Chat location (1-5) whose instructions apply, or 0 for the global instructions
 	 * @return array|WP_Error Result array or error
 	 */
-	public function process_message( $user_message, $conversation_obj, $collection_id ) {
+	public function process_message( $user_message, $conversation_obj, $collection_id, $location ) {
+
+		$this->chat_location = $location;
 
 		// Idempotent retry: the JS client reuses the idempotency key on timeouts/5xx. Replay the stored answer or skip re-appending the user turn.
 		$idempotent_retry = $this->handle_idempotent_retry( $conversation_obj );

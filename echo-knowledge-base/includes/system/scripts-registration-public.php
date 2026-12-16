@@ -187,7 +187,7 @@ function epkb_load_public_resources() {
 			'page_object_id'                  => get_the_ID() ) );
 
 		// Get widget configuration
-		$widget_config = EPKB_AI_Chat_Widget_Config_Specs::get_widget_config( EPKB_AI_Chat_Widget_Config_Specs::DEFAULT_WIDGET_ID );
+		$widget_config = EPKB_AI_Chat_Frontend::apply_location_overrides( EPKB_AI_Chat_Widget_Config_Specs::get_widget_config( EPKB_AI_Chat_Widget_Config_Specs::DEFAULT_WIDGET_ID ) );
 	$handoff_enabled = EPKB_AI_Config_Specs::get_ai_config_value( 'ai_chat_handoff_enabled', 'off' );
 	$handoff_phone_enabled = EPKB_AI_Config_Specs::get_ai_config_value( 'ai_chat_handoff_phone_enabled', 'off' );
 	$feedback_enabled = EPKB_AI_Config_Specs::get_ai_config_value( 'ai_chat_feedback_enabled', 'off' );
@@ -217,6 +217,8 @@ function epkb_load_public_resources() {
 			'new_button_background_color'     => $widget_config['new_button_background_color'],
 			'user_message_background_color'   => $widget_config['user_message_background_color'],
 			'ai_message_background_color'     => $widget_config['ai_message_background_color'],
+			'launcher_horizontal_offset'      => $widget_config['launcher_horizontal_offset'] . 'px',
+			'launcher_vertical_offset'        => $widget_config['launcher_vertical_offset'] . 'px',
 			'error_generic_message'           => esc_html( $widget_config['error_generic_message'] ),
 			'error_network_message'           => esc_html( $widget_config['error_network_message'] ),
 			'error_timeout_message'           => esc_html( $widget_config['error_timeout_message'] ),

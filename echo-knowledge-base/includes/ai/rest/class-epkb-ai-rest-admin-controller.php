@@ -93,6 +93,16 @@ class EPKB_AI_REST_Admin_Controller extends EPKB_AI_REST_Base_Controller {
 		$tab_context = $request->get_param( 'tab_context' );
 		$is_chat_settings_context = isset( $settings['ai_chat_enabled'] ) || isset( $settings['ai_chat_display_mode'] ) || isset( $settings['ai_chat_display_collection'] );
 
+		// Validate widget settings before anything is tested or written so a rejected save is not partially applied
+		$has_widget_settings = ! empty( $widget_settings ) && is_array( $widget_settings );
+		if ( $has_widget_settings ) {
+			$widget_id = empty( $widget_id ) ? EPKB_AI_Chat_Widget_Config_Specs::DEFAULT_WIDGET_ID : absint( $widget_id );
+			$widget_result = EPKB_AI_Chat_Widget_Config_Specs::validate_widget_config( $widget_id, $widget_settings );
+			if ( is_wp_error( $widget_result ) ) {
+				return $this->create_save_error_response( $widget_result );
+			}
+		}
+
 		// Prepare and sanitize settings based on specifications
 		$specs = EPKB_AI_Config_Specs::get_config_fields_specifications();
 
@@ -188,34 +198,18 @@ class EPKB_AI_REST_Admin_Controller extends EPKB_AI_REST_Base_Controller {
 		// Update only the provided fields (partial update)
 		$result = EPKB_AI_Config_Specs::update_ai_config( $orig_config, $new_config );
 		if ( is_wp_error( $result ) ) {
-			$status_code = $result->get_error_code() == 'validation_failed' ? 400 : 500;
-			// For settings save errors, use simple error message format without technical details
-			return $this->create_rest_response( array(
-				'success' => false,
-				'error' => $result->get_error_code(),
-				// translators: %s is the error message
-				'message' => sprintf( __( 'Error saving settings: %s', 'echo-knowledge-base' ), $result->get_error_message() )
-			), $status_code );
+			return $this->create_save_error_response( $result );
 		}
 
 
 		// Handle widget settings if provided
 		$widget_config = null;
-		if ( ! empty( $widget_settings ) && is_array( $widget_settings ) ) {
-			$widget_id = empty( $widget_id ) ? EPKB_AI_Chat_Widget_Config_Specs::DEFAULT_WIDGET_ID : absint( $widget_id );
+		if ( $has_widget_settings ) {
 
 			// Update widget configuration
 			$widget_result = EPKB_AI_Chat_Widget_Config_Specs::update_widget_config( $widget_id, $widget_settings );
 			if ( is_wp_error( $widget_result ) ) {
-				$error_code = $widget_result->get_error_code();
-				$status_code = $error_code == 'validation_failed' ? 400 : 500;
-
-				return $this->create_rest_response( array(
-					'success' => false,
-					'error' => $error_code,
-					// translators: %s is the error message
-					'message' => sprintf( __( 'Error saving settings: %s', 'echo-knowledge-base' ), $widget_result->get_error_message() )
-				), $status_code );
+				return $this->create_save_error_response( $widget_result );
 			}
 
 			$widget_config = EPKB_AI_Chat_Widget_Config_Specs::get_widget_config( $widget_id );
@@ -269,5 +263,20 @@ class EPKB_AI_REST_Admin_Controller extends EPKB_AI_REST_Base_Controller {
 		}
 
 		return $this->create_rest_response( $response_data );
+	}
+
+	/**
+	 * Response for a rejected or failed settings save - simple message format without technical details
+	 *
+	 * @param WP_Error $wp_error
+	 * @return WP_REST_Response
+	 */
+	private function create_save_error_response( $wp_error ) {
+		return $this->create_rest_response( array(
+			'success' => false,
+			'error' => $wp_error->get_error_code(),
+			// translators: %s is the error message
+			'message' => sprintf( __( 'Error saving settings: %s', 'echo-knowledge-base' ), $wp_error->get_error_message() )
+		), $wp_error->get_error_code() == 'validation_failed' ? 400 : 500 );
 	}
 }

@@ -73,6 +73,22 @@ class EPKB_AI_Chat_Widget_Config_Specs extends EPKB_AI_Config_Base {
 				'default'     => '#F3F4F6'
 			),
 
+			// Launcher position - distance in pixels between the floating chat button and the screen edges
+			'launcher_horizontal_offset' => array(
+				'name'        => 'launcher_horizontal_offset',
+				'type'        => EPKB_Input_Filter::NUMBER,
+				'default'     => 20,
+				'min'         => 0,
+				'max'         => 500
+			),
+			'launcher_vertical_offset' => array(
+				'name'        => 'launcher_vertical_offset',
+				'type'        => EPKB_Input_Filter::NUMBER,
+				'default'     => 20,
+				'min'         => 0,
+				'max'         => 300
+			),
+
 			// Text customization
 			'widget_header_title' => array(
 				'name'        => 'widget_header_title',
@@ -195,12 +211,7 @@ class EPKB_AI_Chat_Widget_Config_Specs extends EPKB_AI_Config_Base {
 			$widget_id = self::DEFAULT_WIDGET_ID;
 		}
 
-		// Get current widget configuration
-		$current_config = self::get_widget_config( $widget_id );
-
-		// Validate and sanitize new configuration
-		$specs = self::get_config_fields_specifications();
-		$validated_config = self::sanitize_config( $new_config, $current_config, $specs );
+		$validated_config = self::validate_widget_config( $widget_id, $new_config );
 		if ( is_wp_error( $validated_config ) ) {
 			return $validated_config;
 		}
@@ -219,6 +230,17 @@ class EPKB_AI_Chat_Widget_Config_Specs extends EPKB_AI_Config_Base {
 		self::update_widget_list( $widget_id );
 
 		return $validated_config;
+	}
+
+	/**
+	 * Validate and sanitize new widget configuration without saving it, so callers can reject bad input before writing anything
+	 *
+	 * @param int $widget_id Widget ID
+	 * @param array $new_config New configuration values
+	 * @return array|WP_Error Validated configuration merged with the current one, or error
+	 */
+	public static function validate_widget_config( $widget_id, $new_config ) {
+		return self::sanitize_config( $new_config, self::get_widget_config( $widget_id ), self::get_config_fields_specifications() );
 	}
 
 	/**

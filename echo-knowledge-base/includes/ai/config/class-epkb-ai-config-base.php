@@ -330,6 +330,10 @@ abstract class EPKB_AI_Config_Base {
 				// Strip HTML tags but preserve whitespace formatting (newlines, tabs, spaces)
 				return wp_strip_all_tags( $value );
 
+			case EPKB_Input_Filter::WP_EDITOR:
+				// Keep safe HTML and line breaks; whitespace alone counts as empty
+				return trim( wp_kses_post( $value ) );
+
 			default:
 				return sanitize_text_field( $value );
 		}

@@ -21,7 +21,7 @@ class EPKB_AI_General_Settings_Tab {
 			'settings_sections' => self::get_settings_sections( $ai_config ),
 			'ai_config' => $ai_config,
 			'has_kb_ai_collection' => self::any_kb_has_ai_collection(),
-			'permissions_box' => self::get_permissions_box_config(),
+			'info_box' => self::get_info_box_config(),
 			'setup_steps' => EPKB_AI_Admin_Page::get_setup_steps_for_tab( 'general-settings' )
 		);
 	}
@@ -42,7 +42,47 @@ class EPKB_AI_General_Settings_Tab {
 	}
 
 	/**
-	 * Get AI permissions box configuration. Shows in KB Core only; AMGR keeps its own role model.
+	 * Get the box for AI features that are set up outside General Settings: Auto-Sync first, then AI permissions
+	 *
+	 * @return array
+	 */
+	private static function get_info_box_config() {
+		$items = array_values( array_filter( array( self::get_auto_sync_box_config(), self::get_permissions_box_config() ) ) );
+
+		return array(
+			'title' => count( $items ) > 1 ? __( 'Auto-Sync and AI Permissions', 'echo-knowledge-base' ) : __( 'Auto-Sync', 'echo-knowledge-base' ),
+			'icon'  => 'epkbfa epkbfa-info-circle',
+			'items' => $items,
+		);
+	}
+
+	/**
+	 * Get Auto-Sync configuration: Auto-Sync is a setting of each Data Collection, so this only explains it and points to where it is switched on.
+	 *
+	 * @return array
+	 */
+	private static function get_auto_sync_box_config() {
+		return array(
+			'id'          => 'ai_auto_sync',
+			'icon'        => 'epkbfa epkbfa-refresh',
+			'title'       => __( 'Training Data Auto-Sync', 'echo-knowledge-base' ),
+			'description' => __( 'Auto-Sync keeps AI up to date without manual syncing, so AI Chat and AI Search answer from your current content.', 'echo-knowledge-base' ),
+			'points'      => array(
+				__( 'Turned on separately for each Data Collection: open a collection in Training Data and choose Send Data to AI', 'echo-knowledge-base' ),
+				__( 'New and edited content is sent to AI automatically in the background', 'echo-knowledge-base' ),
+				__( 'Newly published content can be added to the collection automatically', 'echo-knowledge-base' ),
+				__( 'Unpublished, private and password-protected content is removed from AI automatically', 'echo-knowledge-base' ),
+				__( 'Runs in the background, so the site needs WP Cron or an external cron job', 'echo-knowledge-base' ),
+				// translators: %s is the AI Features PRO version number
+				sprintf( __( 'Requires AI Features PRO version %s or later', 'echo-knowledge-base' ), '6.3.0' ),
+			),
+			'button_text' => __( 'Open Training Data', 'echo-knowledge-base' ),
+			'url'         => esc_url_raw( admin_url( 'edit.php?post_type=' . EPKB_KB_Handler::get_post_type( EPKB_KB_Config_DB::DEFAULT_KB_ID ) . '&page=epkb-kb-ai-features&active_tab=training-data' ) ),
+		);
+	}
+
+	/**
+	 * Get AI permissions configuration. Shows in KB Core only; AMGR keeps its own role model.
 	 *
 	 * @return array|null
 	 */
@@ -57,6 +97,8 @@ class EPKB_AI_General_Settings_Tab {
 		$permissions_url = admin_url( 'edit.php?post_type=' . EPKB_KB_Handler::get_post_type( $kb_id ) . '&page=epkb-kb-configuration#tools__access-control' );
 
 		return array(
+			'id'          => 'ai_permissions',
+			'icon'        => 'epkbfa epkbfa-lock',
 			'title'       => __( 'AI Permissions in KB Core', 'echo-knowledge-base' ),
 			'description' => __( 'In KB Core, WP Editors can be granted limited AI access from Tools > Menu Access Control. Editor access is limited to Content Analysis; Training Data, PDF and Notes screens, and all other AI admin endpoints remain administrator-only.', 'echo-knowledge-base' ),
 			'button_text' => __( 'Open Admin UI Permissions', 'echo-knowledge-base' ),

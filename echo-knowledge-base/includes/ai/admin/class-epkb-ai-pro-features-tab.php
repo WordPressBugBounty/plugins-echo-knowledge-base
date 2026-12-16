@@ -143,6 +143,19 @@ class EPKB_AI_PRO_Features_Tab {
 				'image' => esc_url( Echo_Knowledge_Base::$plugin_url . 'img/ad/ai-pro-features-training-data.png' )
 			),
 			array(
+				'id' => 'training-data-auto-sync',
+				'title' => __( 'AI Training Data Auto-Sync', 'echo-knowledge-base' ),
+				'description' => __( 'Keep AI up to date without manual syncing. Turn on Auto-Sync for each Data Collection under Send Data to AI.', 'echo-knowledge-base' ),
+				'icon' => 'epkbfa epkbfa-refresh',
+				'icon_color' => '#8B5CF6',
+				'benefits' => array(
+					__( 'New and edited content is sent to AI automatically in the background', 'echo-knowledge-base' ),
+					__( 'Newly published content can be added to the collection automatically', 'echo-knowledge-base' ),
+					__( 'Unpublished, private and password-protected content is removed from AI automatically', 'echo-knowledge-base' )
+				),
+				'image' => esc_url( Echo_Knowledge_Base::$plugin_url . 'img/ad/ai-pro-features-auto-sync.png' )
+			),
+			array(
 				'id' => 'agent-handoff',
 				'title' => __( 'AI Chat Feedback and Agent Handoff', 'echo-knowledge-base' ),
 				'description' => __( 'Collect user feedback on AI responses and seamlessly route conversations to human agents when customers need personal support.', 'echo-knowledge-base' ),
@@ -196,6 +209,7 @@ class EPKB_AI_PRO_Features_Tab {
 					__( 'Convert PDFs into AI training notes or full KB articles', 'echo-knowledge-base' ),
 					__( 'Include existing documentation and manuals in AI responses', 'echo-knowledge-base' ),
 				),
+				'image' => esc_url( Echo_Knowledge_Base::$plugin_url . 'img/ad/ai-pro-features-pdf-to-notes.png' )
 			),
 			array(
 				'id' => 'upload-pdfs',
@@ -208,6 +222,7 @@ class EPKB_AI_PRO_Features_Tab {
 					__( 'AI automatically extracts and indexes PDF content', 'echo-knowledge-base' ),
 					__( 'Use PDF content alongside articles and notes for AI responses', 'echo-knowledge-base' ),
 				),
+				'image' => esc_url( Echo_Knowledge_Base::$plugin_url . 'img/ad/ai-pro-features-upload-pdfs.png' )
 			),
 			array(
 				'id' => 'ai-generated-quizzes',
@@ -220,6 +235,7 @@ class EPKB_AI_PRO_Features_Tab {
 					__( 'Custom questions, answers, and explanations', 'echo-knowledge-base' ),
 					__( 'Show quizzes below article content', 'echo-knowledge-base' )
 				),
+				'image' => esc_url( Echo_Knowledge_Base::$plugin_url . 'img/ad/ai-pro-features-quizzes.png' ),
 				'link_url' => EPKB_Quizzes_Utilities::get_demo_quiz_url(),
 				'link_label' => __( 'See Demo Quiz', 'echo-knowledge-base' ),
 			),
@@ -234,6 +250,7 @@ class EPKB_AI_PRO_Features_Tab {
 					__( 'Review, edit, and approve suggested terms before adding', 'echo-knowledge-base' ),
 					__( 'Customize AI guidance with optional prompts', 'echo-knowledge-base' )
 				),
+				'image' => esc_url( Echo_Knowledge_Base::$plugin_url . 'img/ad/ai-pro-features-glossary.jpg' )
 			),
 			array(
 				'id' => 'content-gaps-analysis',

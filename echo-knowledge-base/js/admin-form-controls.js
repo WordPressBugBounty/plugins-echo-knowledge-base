@@ -274,6 +274,31 @@ jQuery(document).ready(function($) {
 		},
 	});
 
+	// Keep the color picker open when a drag started inside it (selecting the HEX value, moving a color handle) is released outside it:
+	// the browser fires that click on an ancestor outside the picker, which WordPress treats as a click-away and hides the HEX field
+	let is_color_picker_mousedown = false;
+	document.addEventListener( 'mousedown', function( e ) {
+		is_color_picker_mousedown = $( e.target ).closest( '.wp-picker-container' ).length > 0;
+	}, true );
+	document.addEventListener( 'click', function( e ) {
+
+		// e.detail is 0 for keyboard and programmatic clicks, which never follow a drag
+		if ( is_color_picker_mousedown && e.detail && ! $( e.target ).closest( '.wp-picker-container' ).length ) {
+			e.stopPropagation();
+		}
+		is_color_picker_mousedown = false;
+	}, true );
+
+	// A pasted HEX color replaces the whole value, so a leftover '#' (double-click selects only the digits) or invisible characters copied from a document do not make it invalid
+	$( document ).on( 'paste', '.wp-picker-container input.wp-color-picker', function( e ) {
+		let hex_match = e.originalEvent.clipboardData.getData( 'text' ).match( /^[^0-9a-f]*([0-9a-f]{6})[^0-9a-f]*$/i );
+		if ( ! hex_match ) {
+			return;
+		}
+		e.preventDefault();
+		$( this ).val( '#' + hex_match[1] ).trigger( 'change' );
+	} );
+
 	// Conditional setting input
 	$( document ).on( 'click', '.eckb-conditional-setting-input', function() {
 

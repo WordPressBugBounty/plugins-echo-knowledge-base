@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Knowledge Base for Documents and FAQs\n"
-"POT-Creation-Date: 2026-11-22 09:15-0700\n"
+"POT-Creation-Date: 2026-12-16 07:39-0700\n"
 "PO-Revision-Date: 2025-06-08 08:46-0700\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -43,8 +43,8 @@ msgstr ""
 #: includes/admin/admin-functions.php:197
 #: includes/admin/settings/class-epkb-setup-steps.php:2111
 #: includes/system/scripts-registration-admin.php:276
-#: js/ai/admin-ai-chat.js:491 js/ai/admin-ai-chat.js:762
-#: js/ai/admin-ai-chat.js:763 js/ai/admin-ai-chat.js:1065
+#: js/ai/admin-ai-chat.js:477 js/ai/admin-ai-chat.js:748
+#: js/ai/admin-ai-chat.js:749 js/ai/admin-ai-chat.js:1051
 msgid "Restore"
 msgstr ""
 
@@ -130,7 +130,7 @@ msgid "Configuration"
 msgstr ""
 
 #: includes/admin/admin-menu.php:34
-#: includes/system/scripts-registration-public.php:238
+#: includes/system/scripts-registration-public.php:240
 msgid "AI"
 msgstr ""
 
@@ -342,7 +342,7 @@ msgstr ""
 #: includes/admin/kb-configuration/class-epkb-kb-config-specs.php:4784
 #: includes/admin/pages/class-epkb-config-settings-page.php:1819
 #: js/ai/admin-ai-content-analysis-table.js:2323
-#: js/ai/admin-ai-training-data-table.js:1503
+#: js/ai/admin-ai-training-data-table.js:1571
 msgid "Title"
 msgstr ""
 
@@ -358,7 +358,7 @@ msgid "Description"
 msgstr ""
 
 #: includes/admin/blocks/class-epkb-advanced-search-block.php:314
-#: js/ai/admin-ai-training-data-table.js:1532
+#: js/ai/admin-ai-training-data-table.js:1600
 msgid "Filter"
 msgstr ""
 
@@ -1140,7 +1140,7 @@ msgstr ""
 #: includes/admin/settings/class-epkb-setup-steps.php:2153
 #: includes/admin/wizard/class-epkb-kb-wizard-setup.php:728
 #: includes/admin/wizard/class-epkb-kb-wizard-setup.php:754
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:585
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:628
 #: includes/ai/admin/class-epkb-ai-search-tab.php:650
 #: includes/class-epkb-html-admin.php:767
 #: includes/class-epkb-html-admin.php:793
@@ -1148,7 +1148,7 @@ msgstr ""
 #: includes/class-epkb-html-forms.php:1043 js/ai/admin-ai-dashboard.js:269
 #: js/ai/admin-ai-dashboard.js:364 js/ai/admin-ai-pro-features.js:185
 #: js/ai/admin-ai-training-data-notes.js:370
-#: js/ai/admin-ai-training-data.js:1551
+#: js/ai/admin-ai-training-data.js:1584
 msgid "Learn More"
 msgstr ""
 
@@ -1771,7 +1771,7 @@ msgstr ""
 #: includes/admin/glossary/class-epkb-glossary-page.php:271
 #: includes/admin/glossary/class-epkb-glossary-page.php:322
 #: js/ai/admin-ai-content-analysis-table.js:2343
-#: js/ai/admin-ai-training-data-table.js:1495
+#: js/ai/admin-ai-training-data-table.js:1563
 msgid "Status"
 msgstr ""
 
@@ -1799,7 +1799,7 @@ msgstr ""
 
 #: includes/admin/convert/class-epkb-convert.php:77
 #: includes/admin/pages/class-epkb-analytics-page.php:177
-#: js/ai/admin-ai-training-data.js:455 js/ai/admin-ai-training-data.js:1052
+#: js/ai/admin-ai-training-data.js:466 js/ai/admin-ai-training-data.js:1098
 msgid "to"
 msgstr ""
 
@@ -1843,9 +1843,9 @@ msgstr ""
 
 #: includes/admin/convert/class-epkb-convert.php:210
 #: includes/admin/glossary/class-epkb-glossary-page.php:305
-#: js/ai/admin-ai-chat.js:577 js/ai/admin-ai-content-analysis-table.js:2174
+#: js/ai/admin-ai-chat.js:563 js/ai/admin-ai-content-analysis-table.js:2174
 #: js/ai/admin-ai-tools.js:676 js/ai/admin-ai-tools.js:720
-#: js/ai/admin-ai-training-data-table.js:1341
+#: js/ai/admin-ai-training-data-table.js:1413
 msgid "All"
 msgstr ""
 
@@ -1869,7 +1869,7 @@ msgstr ""
 #: includes/admin/convert/class-epkb-pdf-import-ctrl.php:54
 #: includes/admin/convert/class-epkb-pdf-import-ctrl.php:128
 #: includes/admin/convert/class-epkb-pdf-import-ctrl.php:208
-#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:1434
+#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:1440
 #: includes/class-epkb-pdf-utilities.php:247
 msgid "PDF text content is empty."
 msgstr ""
@@ -1951,9 +1951,9 @@ msgstr ""
 #: includes/admin/editor/class-epkb-frontend-editor.php:164
 #: includes/admin/editor/class-epkb-frontend-editor.php:235
 #: includes/class-epkb-utilities.php:2395
-#: includes/system/class-epkb-ui-table.php:165 js/ai/admin-ai-chat.js:891
-#: js/ai/admin-ai-chat.js:1088 js/ai/admin-ai-content-analysis-table.js:2778
-#: js/ai/admin-ai-search.js:500 js/ai/admin-ai-training-data-table.js:1731
+#: includes/system/class-epkb-ui-table.php:165 js/ai/admin-ai-chat.js:877
+#: js/ai/admin-ai-chat.js:1074 js/ai/admin-ai-content-analysis-table.js:2778
+#: js/ai/admin-ai-search.js:500 js/ai/admin-ai-training-data-table.js:1799
 #: templates/archive-categories.php:508
 msgid "Page"
 msgstr ""
@@ -1982,7 +1982,7 @@ msgstr ""
 #: includes/admin/pages/class-epkb-config-tools-page.php:147
 #: includes/admin/pages/class-epkb-config-tools-page.php:1058
 #: includes/admin/pages/class-epkb-config-tools-page.php:1129
-#: js/ai/admin-ai-training-data.js:1338
+#: js/ai/admin-ai-training-data.js:1387
 msgid "Back"
 msgstr ""
 
@@ -1997,7 +1997,7 @@ msgstr ""
 #: includes/admin/pages/class-epkb-config-tools-page.php:2268
 #: includes/ai/admin/class-epkb-ai-admin-page.php:257
 #: includes/ai/admin/class-epkb-ai-content-analysis-page.php:295
-#: js/ai/admin-ai-training-data.js:1815
+#: js/ai/admin-ai-training-data.js:1884
 msgid "Save"
 msgstr ""
 
@@ -2024,7 +2024,7 @@ msgstr ""
 #: includes/admin/editor/class-epkb-frontend-editor.php:943
 #: includes/admin/editor/class-epkb-frontend-editor.php:1000
 #: includes/admin/editor/class-epkb-frontend-editor.php:1058
-#: js/ai/admin-ai-chat.js:2202 js/ai/admin-ai-general-settings.js:588
+#: js/ai/admin-ai-chat.js:2202 js/ai/admin-ai-general-settings.js:575
 #: js/ai/admin-ai-search.js:1993
 msgid "Settings saved successfully"
 msgstr ""
@@ -2207,12 +2207,12 @@ msgstr ""
 #: includes/admin/settings/class-epkb-setup-steps.php:1913
 #: includes/ai/search-results/class-epkb-ai-search-results-display.php:129
 #: includes/system/scripts-registration-admin.php:263
-#: includes/system/scripts-registration-public.php:248
+#: includes/system/scripts-registration-public.php:250
 #: js/ai/admin-ai-content-analysis-table.js:2907
-#: js/ai/admin-ai-general-settings.js:642
-#: js/ai/admin-ai-training-data-table.js:2059
-#: js/ai/admin-ai-training-data.js:490 js/ai/admin-ai-util.js:128
-#: js/ai/admin-ai-util.js:902 js/ai/admin-ai-util.js:1191
+#: js/ai/admin-ai-general-settings.js:629
+#: js/ai/admin-ai-training-data-table.js:2127
+#: js/ai/admin-ai-training-data.js:501 js/ai/admin-ai-util.js:128
+#: js/ai/admin-ai-util.js:916 js/ai/admin-ai-util.js:1205
 msgid "Close"
 msgstr ""
 
@@ -2256,7 +2256,7 @@ msgstr ""
 #: includes/admin/faqs/class-epkb-faqs-page.php:655
 #: includes/ai/admin/class-epkb-ai-search-tab.php:519
 #: includes/ai/admin/class-epkb-ai-search-tab.php:539
-#: includes/ai/config/class-epkb-ai-config-specs.php:547
+#: includes/ai/config/class-epkb-ai-config-specs.php:540
 msgid "Answer"
 msgstr ""
 
@@ -2267,18 +2267,18 @@ msgstr ""
 #: includes/ai/admin/class-epkb-ai-content-analysis-page.php:304
 #: includes/class-epkb-html-forms.php:375
 #: includes/system/class-epkb-deactivate-feedback.php:49
-#: includes/system/scripts-registration-admin.php:96 js/ai/admin-ai-chat.js:406
-#: js/ai/admin-ai-chat.js:468 js/ai/admin-ai-chat.js:492
-#: js/ai/admin-ai-chat.js:1469 js/ai/admin-ai-content-analysis-sync.js:854
+#: includes/system/scripts-registration-admin.php:96 js/ai/admin-ai-chat.js:392
+#: js/ai/admin-ai-chat.js:454 js/ai/admin-ai-chat.js:478
+#: js/ai/admin-ai-chat.js:1457 js/ai/admin-ai-content-analysis-sync.js:854
 #: js/ai/admin-ai-content-analysis-table.js:1270
-#: js/ai/admin-ai-general-settings.js:667 js/ai/admin-ai-search.js:218
+#: js/ai/admin-ai-general-settings.js:654 js/ai/admin-ai-search.js:218
 #: js/ai/admin-ai-search.js:1083 js/ai/admin-ai-search.js:1535
 #: js/ai/admin-ai-training-data-notes.js:163
 #: js/ai/admin-ai-training-data-notes.js:316
-#: js/ai/admin-ai-training-data-table.js:723
-#: js/ai/admin-ai-training-data-table.js:1969
-#: js/ai/admin-ai-training-data.js:608 js/ai/admin-ai-training-data.js:991
-#: js/ai/admin-ai-util.js:671
+#: js/ai/admin-ai-training-data-table.js:767
+#: js/ai/admin-ai-training-data-table.js:2037
+#: js/ai/admin-ai-training-data.js:619 js/ai/admin-ai-training-data.js:1037
+#: js/ai/admin-ai-util.js:685
 msgid "Cancel"
 msgstr ""
 
@@ -2337,8 +2337,8 @@ msgstr ""
 
 #: includes/admin/faqs/class-epkb-faqs-page.php:967
 #: js/ai/admin-ai-content-analysis-table.js:2241
-#: js/ai/admin-ai-training-data-table.js:1459
-#: js/ai/admin-ai-training-data.js:534
+#: js/ai/admin-ai-training-data-table.js:1527
+#: js/ai/admin-ai-training-data.js:545
 msgid "selected"
 msgstr ""
 
@@ -2500,7 +2500,6 @@ msgstr ""
 #: includes/admin/kb-configuration/class-epkb-kb-config-specs.php:4580
 #: includes/admin/pages/class-epkb-dashboard-page.php:609
 #: includes/admin/pages/class-epkb-dashboard-page.php:697
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:984
 msgid "Glossary"
 msgstr ""
 
@@ -2513,7 +2512,7 @@ msgstr ""
 #: includes/admin/settings/class-epkb-setup-steps.php:1681
 #: includes/ai/admin/class-epkb-ai-search-tab.php:520
 #: includes/ai/admin/class-epkb-ai-search-tab.php:542
-#: includes/ai/config/class-epkb-ai-config-specs.php:554
+#: includes/ai/config/class-epkb-ai-config-specs.php:547
 msgid "Glossary Terms"
 msgstr ""
 
@@ -2708,9 +2707,9 @@ msgstr ""
 #: includes/admin/quizzes/class-epkb-quizzes-page.php:446
 #: includes/ai/admin/class-epkb-ai-admin-page.php:521
 #: includes/ai/admin/class-epkb-ai-admin-page.php:581
-#: includes/class-epkb-html-admin.php:323 js/ai/admin-ai-chat.js:1801
-#: js/ai/admin-ai-chat.js:2628 js/ai/admin-ai-general-settings.js:471
-#: js/ai/admin-ai-general-settings.js:489 js/ai/admin-ai-search.js:1668
+#: includes/class-epkb-html-admin.php:323 js/ai/admin-ai-chat.js:1791
+#: js/ai/admin-ai-chat.js:2628 js/ai/admin-ai-general-settings.js:458
+#: js/ai/admin-ai-general-settings.js:476 js/ai/admin-ai-search.js:1668
 #: js/ai/admin-ai-search.js:2296
 msgid "Save Settings"
 msgstr ""
@@ -2750,29 +2749,29 @@ msgid "Tooltip Background"
 msgstr ""
 
 #: includes/admin/glossary/class-epkb-glossary-page.php:425
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:228
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:244
 msgid "AI Glossary Term Generator"
 msgstr ""
 
 #: includes/admin/glossary/class-epkb-glossary-page.php:426
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:229
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:245
 msgid ""
 "Let AI scan your Knowledge Base articles and automatically suggest glossary "
 "terms with definitions."
 msgstr ""
 
 #: includes/admin/glossary/class-epkb-glossary-page.php:428
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:233
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:249
 msgid "AI discovers glossary-worthy terms from your articles"
 msgstr ""
 
 #: includes/admin/glossary/class-epkb-glossary-page.php:429
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:234
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:250
 msgid "Review, edit, and approve suggested terms before adding"
 msgstr ""
 
 #: includes/admin/glossary/class-epkb-glossary-page.php:430
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:235
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:251
 msgid "Customize AI guidance with optional prompts"
 msgstr ""
 
@@ -2805,14 +2804,14 @@ msgstr ""
 #: includes/admin/glossary/class-epkb-glossary-page.php:486
 #: includes/admin/quizzes/class-epkb-quizzes-page.php:317
 #: includes/system/class-epkb-ui-table.php:139
-#: includes/system/class-epkb-ui-table.php:212 js/ai/admin-ai-chat.js:405
-#: js/ai/admin-ai-chat.js:777 js/ai/admin-ai-chat.js:778
-#: js/ai/admin-ai-chat.js:1074 js/ai/admin-ai-content-analysis-table.js:1269
+#: includes/system/class-epkb-ui-table.php:212 js/ai/admin-ai-chat.js:391
+#: js/ai/admin-ai-chat.js:763 js/ai/admin-ai-chat.js:764
+#: js/ai/admin-ai-chat.js:1060 js/ai/admin-ai-content-analysis-table.js:1269
 #: js/ai/admin-ai-search.js:217 js/ai/admin-ai-search.js:458
 #: js/ai/admin-ai-training-data-notes.js:162
-#: js/ai/admin-ai-training-data-table.js:722
-#: js/ai/admin-ai-training-data-table.js:1968
-#: js/ai/admin-ai-training-data.js:990
+#: js/ai/admin-ai-training-data-table.js:766
+#: js/ai/admin-ai-training-data-table.js:2036
+#: js/ai/admin-ai-training-data.js:1036
 msgid "Delete"
 msgstr ""
 
@@ -3264,7 +3263,7 @@ msgstr ""
 #: includes/admin/kb-configuration/class-epkb-kb-config-specs.php:3189
 #: includes/admin/wizard/class-epkb-kb-wizard-setup.php:982
 #: includes/ai/admin/class-epkb-ai-search-tab.php:224
-#: includes/ai/config/class-epkb-ai-config-specs.php:485
+#: includes/ai/config/class-epkb-ai-config-specs.php:478
 #: includes/ai/services/class-epkb-ai-provider.php:850
 msgid "None"
 msgstr ""
@@ -3634,7 +3633,7 @@ msgstr ""
 #: includes/admin/kb-configuration/class-epkb-kb-config-specs.php:1116
 #: includes/admin/kb-configuration/class-epkb-kb-config-specs.php:1610
 #: includes/admin/pages/class-epkb-config-tools-page.php:978
-#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:1072
+#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:1090
 msgid "Category"
 msgstr ""
 
@@ -3666,7 +3665,7 @@ msgid "Content Preview"
 msgstr ""
 
 #: includes/admin/kb-configuration/class-epkb-kb-config-specs.php:1266
-#: js/ai/admin-ai-training-data-table.js:1684
+#: js/ai/admin-ai-training-data-table.js:1752
 msgid "Article"
 msgstr ""
 
@@ -3976,10 +3975,10 @@ msgid "Posted"
 msgstr ""
 
 #: includes/admin/kb-configuration/class-epkb-kb-config-specs.php:2274
-#: js/ai/admin-ai-sync.js:1021 js/ai/admin-ai-training-data-table.js:1104
-#: js/ai/admin-ai-training-data-table.js:1349
-#: js/ai/admin-ai-training-data-table.js:1559
-#: js/ai/admin-ai-training-data.js:1280
+#: js/ai/admin-ai-sync.js:1021 js/ai/admin-ai-training-data-table.js:1176
+#: js/ai/admin-ai-training-data-table.js:1421
+#: js/ai/admin-ai-training-data-table.js:1627
+#: js/ai/admin-ai-training-data.js:1329
 msgid "Updated"
 msgstr ""
 
@@ -4041,9 +4040,9 @@ msgstr ""
 #: includes/admin/pages/class-epkb-dashboard-page.php:453
 #: includes/admin/settings/class-epkb-setup-pointers.php:270
 #: includes/features/articles/class-epkb-articles-setup.php:648
-#: includes/system/class-epkb-ui-table.php:166 js/ai/admin-ai-chat.js:900
+#: includes/system/class-epkb-ui-table.php:166 js/ai/admin-ai-chat.js:886
 #: js/ai/admin-ai-content-analysis-table.js:2787 js/ai/admin-ai-search.js:509
-#: js/ai/admin-ai-training-data-table.js:1740 js/ai/admin-ai-util.js:912
+#: js/ai/admin-ai-training-data-table.js:1808 js/ai/admin-ai-util.js:926
 #: templates/archive-categories.php:507
 msgid "Next"
 msgstr ""
@@ -4051,9 +4050,9 @@ msgstr ""
 #: includes/admin/kb-configuration/class-epkb-kb-config-specs.php:2699
 #: includes/admin/pages/class-epkb-dashboard-page.php:444
 #: includes/features/articles/class-epkb-articles-setup.php:647
-#: includes/system/class-epkb-ui-table.php:164 js/ai/admin-ai-chat.js:888
+#: includes/system/class-epkb-ui-table.php:164 js/ai/admin-ai-chat.js:874
 #: js/ai/admin-ai-content-analysis-table.js:2775 js/ai/admin-ai-search.js:497
-#: js/ai/admin-ai-training-data-table.js:1728
+#: js/ai/admin-ai-training-data-table.js:1796
 #: templates/archive-categories.php:506
 msgid "Previous"
 msgstr ""
@@ -5064,7 +5063,7 @@ msgstr ""
 #: includes/admin/pages/class-epkb-dashboard-page.php:976
 #: includes/admin/pages/class-epkb-dashboard-page.php:1042
 #: includes/ai/admin/class-epkb-ai-tools-tab.php:219 js/ai/admin-ai-app.js:307
-#: js/ai/admin-ai-dashboard.js:378 js/ai/admin-ai-util.js:1132
+#: js/ai/admin-ai-dashboard.js:378 js/ai/admin-ai-util.js:1146
 msgid "AI Features"
 msgstr ""
 
@@ -5959,16 +5958,17 @@ msgstr ""
 
 #: includes/admin/pages/class-epkb-add-ons-page.php:77
 #: includes/admin/pages/class-epkb-dashboard-page.php:1044
-#: includes/class-epkb-html-forms.php:742 js/ai/admin-ai-chat.js:21
+#: includes/class-epkb-html-forms.php:742
 #: js/ai/admin-ai-content-analysis-details.js:1926
-#: js/ai/admin-ai-training-data.js:1545 js/ai/admin-ai-util.js:1145
+#: js/ai/admin-ai-training-data.js:1578 js/ai/admin-ai-util.js:512
+#: js/ai/admin-ai-util.js:1159
 msgid "OFF"
 msgstr ""
 
 #: includes/admin/pages/class-epkb-add-ons-page.php:79
 #: includes/admin/pages/class-epkb-dashboard-page.php:1045
 #: includes/class-epkb-html-forms.php:743
-#: js/ai/admin-ai-content-analysis-details.js:1928 js/ai/admin-ai-util.js:1147
+#: js/ai/admin-ai-content-analysis-details.js:1928 js/ai/admin-ai-util.js:1161
 msgid "Use code:"
 msgstr ""
 
@@ -5978,7 +5978,7 @@ msgstr ""
 #: includes/class-epkb-html-elements.php:1018
 #: includes/class-epkb-html-forms.php:744
 #: js/ai/admin-ai-content-analysis-details.js:1944
-#: js/ai/admin-ai-pro-features.js:307 js/ai/admin-ai-util.js:1167
+#: js/ai/admin-ai-pro-features.js:307 js/ai/admin-ai-util.js:1181
 msgid "Copy"
 msgstr ""
 
@@ -6197,7 +6197,7 @@ msgstr ""
 #. translators: %s: Human-readable time difference.
 #. translators: %s is a human-readable time difference (e.g., "2 hours")
 #: includes/admin/pages/class-epkb-add-ons-page.php:532
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:849
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:848
 #, php-format
 msgid "%s ago"
 msgstr ""
@@ -7019,7 +7019,7 @@ msgid "Show a list of the most popular articles based on article views."
 msgstr ""
 
 #: includes/admin/pages/class-epkb-config-page.php:631
-#: includes/system/scripts-registration-public.php:810
+#: includes/system/scripts-registration-public.php:812
 msgid "KB Sidebar"
 msgstr ""
 
@@ -7113,7 +7113,7 @@ msgid "Shortcode example:"
 msgstr ""
 
 #: includes/admin/pages/class-epkb-config-page.php:748
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:161
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:174
 #: includes/ai/admin/class-epkb-ai-search-tab.php:637
 msgid "AI Smart Search"
 msgstr ""
@@ -7173,7 +7173,7 @@ msgstr ""
 
 #: includes/admin/pages/class-epkb-config-page.php:970
 #: includes/system/scripts-registration-admin.php:170
-#: js/ai/admin-ai-chat.js:1100
+#: js/ai/admin-ai-chat.js:1086
 msgid "Errors"
 msgstr ""
 
@@ -7668,7 +7668,7 @@ msgstr ""
 
 #: includes/admin/pages/class-epkb-config-settings-page.php:1962
 #: includes/ai/admin/class-epkb-ai-search-tab.php:528
-#: includes/ai/config/class-epkb-ai-config-specs.php:610
+#: includes/ai/config/class-epkb-ai-config-specs.php:603
 msgid "Contact Us"
 msgstr ""
 
@@ -8856,7 +8856,7 @@ msgid "Show published quizzes below article content"
 msgstr ""
 
 #: includes/admin/pages/class-epkb-dashboard-page.php:639
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1066
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1139
 msgid "Enable Quizzes"
 msgstr ""
 
@@ -8873,16 +8873,17 @@ msgstr ""
 
 #: includes/admin/pages/class-epkb-dashboard-page.php:642
 #: includes/admin/pages/class-epkb-dashboard-page.php:670
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:956
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:992
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1007
 msgid "Open Quizzes"
 msgstr ""
 
 #: includes/admin/pages/class-epkb-dashboard-page.php:645
 #: includes/admin/pages/class-epkb-dashboard-page.php:671
 #: includes/admin/quizzes/class-epkb-quizzes-page.php:683
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:958
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1058
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:224
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1009
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1131
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:240
 #: js/ai/admin-ai-dashboard.js:226 js/ai/admin-ai-dashboard.js:366
 #: js/ai/admin-ai-pro-features.js:99
 msgid "See Demo Quiz"
@@ -8923,7 +8924,7 @@ msgid "March 9, 2026"
 msgstr ""
 
 #: includes/admin/pages/class-epkb-dashboard-page.php:679
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1085
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1111
 msgid "PDF to Articles"
 msgstr ""
 
@@ -8968,7 +8969,7 @@ msgstr ""
 #: includes/admin/pages/class-epkb-dashboard-page.php:734
 #: includes/admin/settings/class-epkb-setup-steps.php:1927
 #: includes/class-epkb-html-admin.php:822
-#: includes/class-epkb-html-forms.php:1025 js/ai/admin-ai-util.js:1073
+#: includes/class-epkb-html-forms.php:1025 js/ai/admin-ai-util.js:1087
 msgid "Documentation"
 msgstr ""
 
@@ -9133,7 +9134,7 @@ msgstr ""
 #: includes/system/scripts-registration-admin.php:97
 #: includes/system/scripts-registration-admin.php:131
 #: js/ai/admin-ai-content-analysis-details.js:1937
-#: js/ai/admin-ai-pro-features.js:233 js/ai/admin-ai-util.js:1157
+#: js/ai/admin-ai-pro-features.js:233 js/ai/admin-ai-util.js:1171
 msgid "Copied!"
 msgstr ""
 
@@ -9385,6 +9386,7 @@ msgstr ""
 
 #: includes/admin/quizzes/class-epkb-quizzes-page.php:79
 #: includes/admin/quizzes/class-epkb-quizzes-page.php:345
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:989
 msgid "Quiz Results"
 msgstr ""
 
@@ -9546,8 +9548,8 @@ msgid "Quiz"
 msgstr ""
 
 #: includes/admin/quizzes/class-epkb-quizzes-page.php:360
-#: includes/system/scripts-registration-public.php:237
-#: js/ai/admin-ai-chat.js:689 js/ai/admin-ai-chat.js:1161
+#: includes/system/scripts-registration-public.php:239
+#: js/ai/admin-ai-chat.js:675 js/ai/admin-ai-chat.js:1147
 #: js/ai/admin-ai-search.js:371 js/ai/admin-ai-search.js:637
 msgid "User"
 msgstr ""
@@ -9656,7 +9658,7 @@ msgid "You do not have permission to export AI config"
 msgstr ""
 
 #: includes/admin/settings/class-epkb-help-resources-page.php:80
-#: js/ai/admin-ai-training-data.js:1297
+#: js/ai/admin-ai-training-data.js:1346
 msgid "View Full Documentation"
 msgstr ""
 
@@ -9712,7 +9714,7 @@ msgstr ""
 
 #: includes/admin/settings/class-epkb-setup-pointers.php:270
 #: includes/system/scripts-registration-admin.php:280
-#: js/ai/admin-ai-util.js:902
+#: js/ai/admin-ai-util.js:916
 msgid "Got it!"
 msgstr ""
 
@@ -10763,7 +10765,7 @@ msgstr ""
 
 #: includes/admin/settings/class-epkb-setup-steps.php:1896
 #: includes/system/scripts-registration-admin.php:195
-#: js/ai/admin-ai-chat.js:1468 js/ai/admin-ai-search.js:1082
+#: js/ai/admin-ai-chat.js:1456 js/ai/admin-ai-search.js:1082
 #: js/ai/admin-ai-search.js:1534
 msgid "Reset"
 msgstr ""
@@ -10789,7 +10791,7 @@ msgstr ""
 
 #: includes/admin/settings/class-epkb-setup-steps.php:2121
 #: includes/admin/settings/class-epkb-setup-steps.php:2126
-#: js/ai/admin-ai-util.js:1040
+#: js/ai/admin-ai-util.js:1054
 msgid "Show Me"
 msgstr ""
 
@@ -11081,7 +11083,7 @@ msgstr ""
 #: includes/system/scripts-registration-admin.php:524
 #: js/ai/admin-ai-content-analysis-app.js:51
 #: js/ai/admin-ai-content-analysis-table.js:2401
-#: js/ai/admin-ai-training-data-table.js:1889 js/ai/admin-ai-util.js:1209
+#: js/ai/admin-ai-training-data-table.js:1957 js/ai/admin-ai-util.js:1223
 msgid "Loading..."
 msgstr ""
 
@@ -11686,11 +11688,11 @@ msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-admin-page.php:258
 #: includes/ai/admin/class-epkb-ai-content-analysis-page.php:296
-#: js/ai/admin-ai-chat.js:1801 js/ai/admin-ai-chat.js:2628
-#: js/ai/admin-ai-general-settings.js:471
-#: js/ai/admin-ai-general-settings.js:489 js/ai/admin-ai-search.js:1668
+#: js/ai/admin-ai-chat.js:1791 js/ai/admin-ai-chat.js:2628
+#: js/ai/admin-ai-general-settings.js:458
+#: js/ai/admin-ai-general-settings.js:476 js/ai/admin-ai-search.js:1668
 #: js/ai/admin-ai-search.js:2296 js/ai/admin-ai-training-data-notes.js:325
-#: js/ai/admin-ai-training-data.js:1815
+#: js/ai/admin-ai-training-data.js:1884
 msgid "Saving..."
 msgstr ""
 
@@ -11702,10 +11704,10 @@ msgstr ""
 #: includes/ai/admin/class-epkb-ai-admin-page.php:260
 #: includes/ai/admin/class-epkb-ai-content-analysis-page.php:298
 #: includes/system/scripts-registration-admin.php:176
-#: js/ai/admin-ai-chat.js:1100 js/ai/admin-ai-content-analysis.js:625
-#: js/ai/admin-ai-sync.js:1017 js/ai/admin-ai-training-data-table.js:1106
-#: js/ai/admin-ai-training-data-table.js:1343
-#: js/ai/admin-ai-training-data.js:1283
+#: js/ai/admin-ai-chat.js:1086 js/ai/admin-ai-content-analysis.js:625
+#: js/ai/admin-ai-sync.js:1017 js/ai/admin-ai-training-data-table.js:1178
+#: js/ai/admin-ai-training-data-table.js:1415
+#: js/ai/admin-ai-training-data.js:1332
 msgid "Error"
 msgstr ""
 
@@ -11737,7 +11739,7 @@ msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-admin-page.php:267
 #: includes/ai/admin/class-epkb-ai-content-analysis-page.php:305
-#: js/ai/admin-ai-training-data.js:1116
+#: js/ai/admin-ai-training-data.js:1162
 msgid "OK"
 msgstr ""
 
@@ -11750,7 +11752,7 @@ msgid "AI logs have been reset successfully."
 msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-admin-page.php:271
-#: includes/ai/rest/class-epkb-ai-rest-admin-controller.php:254
+#: includes/ai/rest/class-epkb-ai-rest-admin-controller.php:248
 msgid "Settings saved successfully."
 msgstr ""
 
@@ -11769,7 +11771,7 @@ msgid ""
 msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-admin-page.php:275 js/ai/admin-ai-app.js:291
-#: js/ai/admin-ai-chat.js:2522 js/ai/admin-ai-util.js:1116
+#: js/ai/admin-ai-chat.js:2522 js/ai/admin-ai-util.js:1130
 msgid "Go to General Settings"
 msgstr ""
 
@@ -11864,7 +11866,7 @@ msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-admin-page.php:480
 #: includes/ai/admin/class-epkb-ai-admin-page.php:542
-#: js/ai/admin-ai-training-data.js:1249 js/ai/admin-ai-training-data.js:1308
+#: js/ai/admin-ai-training-data.js:1295 js/ai/admin-ai-training-data.js:1357
 msgid "Add Training Data"
 msgstr ""
 
@@ -11882,12 +11884,12 @@ msgid "Set up display mode, select training data, and enable AI Chat."
 msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-admin-page.php:498
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:405
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:448
 msgid "Display Mode"
 msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-admin-page.php:500
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:408
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:451
 #: includes/ai/config/class-epkb-ai-config-specs.php:143
 msgid "Show Everywhere"
 msgstr ""
@@ -11897,7 +11899,7 @@ msgid "Chat widget appears on all pages"
 msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-admin-page.php:501
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:409
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:452
 #: includes/ai/config/class-epkb-ai-config-specs.php:144
 msgid "Only Show On"
 msgstr ""
@@ -11907,7 +11909,7 @@ msgid "Chat widget only appears on selected pages"
 msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-admin-page.php:502
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:410
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:453
 #: includes/ai/config/class-epkb-ai-config-specs.php:145
 msgid "Don't Show On"
 msgstr ""
@@ -11917,8 +11919,8 @@ msgid "Chat widget appears everywhere except selected pages"
 msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-admin-page.php:507
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:329
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:419
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:347
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:462
 msgid "Training Data Collection"
 msgstr ""
 
@@ -12006,7 +12008,7 @@ msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-admin-page.php:575
 #: includes/ai/admin/class-epkb-ai-search-tab.php:74
-#: includes/ai/config/class-epkb-ai-config-specs.php:446
+#: includes/ai/config/class-epkb-ai-config-specs.php:439
 msgid "Simple Search"
 msgstr ""
 
@@ -12016,7 +12018,7 @@ msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-admin-page.php:576
 #: includes/ai/admin/class-epkb-ai-search-tab.php:78
-#: includes/ai/config/class-epkb-ai-config-specs.php:447
+#: includes/ai/config/class-epkb-ai-config-specs.php:440
 msgid "Smart Search"
 msgstr ""
 
@@ -12106,8 +12108,8 @@ msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-admin-page.php:654
 #: includes/ai/admin/class-epkb-ai-admin-page.php:660
-#: js/ai/admin-ai-training-data-table.js:1270
-#: js/ai/admin-ai-training-data.js:1181
+#: js/ai/admin-ai-training-data-table.js:1343
+#: js/ai/admin-ai-training-data.js:1227
 msgid "Choose Training Data"
 msgstr ""
 
@@ -12123,9 +12125,9 @@ msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-admin-page.php:665
 #: includes/ai/admin/class-epkb-ai-admin-page.php:671
-#: js/ai/admin-ai-training-data-table.js:1278
-#: js/ai/admin-ai-training-data.js:1194 js/ai/admin-ai-training-data.js:1260
-#: js/ai/admin-ai-training-data.js:1310
+#: js/ai/admin-ai-training-data-table.js:1351
+#: js/ai/admin-ai-training-data.js:1240 js/ai/admin-ai-training-data.js:1306
+#: js/ai/admin-ai-training-data.js:1359
 msgid "Send Data to AI"
 msgstr ""
 
@@ -12146,14 +12148,14 @@ msgstr ""
 #: includes/ai/admin/class-epkb-ai-chat-tab.php:90
 #: includes/ai/admin/class-epkb-ai-search-tab.php:103
 #: includes/ai/config/class-epkb-ai-config-specs.php:108
-#: includes/ai/config/class-epkb-ai-config-specs.php:430
+#: includes/ai/config/class-epkb-ai-config-specs.php:423
 msgid "Preview (Admins only)"
 msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-chat-tab.php:91
 #: includes/ai/admin/class-epkb-ai-search-tab.php:104
 #: includes/ai/config/class-epkb-ai-config-specs.php:109
-#: includes/ai/config/class-epkb-ai-config-specs.php:431
+#: includes/ai/config/class-epkb-ai-config-specs.php:424
 msgid "On (Public)"
 msgstr ""
 
@@ -12164,6 +12166,7 @@ msgid ""
 msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-chat-tab.php:98
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:429
 msgid "AI Chat Instructions"
 msgstr ""
 
@@ -12219,6 +12222,7 @@ msgid "Customize widget text and messages"
 msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-chat-tab.php:230
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:414
 msgid "Widget Header Title"
 msgstr ""
 
@@ -12235,6 +12239,7 @@ msgid "Placeholder text in the message input field"
 msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-chat-tab.php:242
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:421
 msgid "Welcome Message"
 msgstr ""
 
@@ -12291,193 +12296,225 @@ msgid "Background color of AI response message bubbles"
 msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-chat-tab.php:289
+msgid "Launcher Horizontal Offset (px)"
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:293
+msgid ""
+"Distance between the floating chat button and the side of the screen. "
+"Increase it to keep the button clear of other floating elements."
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:297
+msgid "Launcher Vertical Offset (px)"
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:301
+msgid "Distance between the floating chat button and the bottom of the screen."
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:307
 msgid "Reset Widget Settings"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:290
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:308
 msgid "Reset to Defaults"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:292
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:310
 msgid ""
 "Are you sure you want to reset all widget settings to their default values?"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:293
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:311
 msgid "Reset all chat widget appearance and text settings to default values"
 msgstr ""
 
 #. translators: %d is the location number
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:322
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:340
 #, php-format
 msgid "Location %d"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:332
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:350
 msgid ""
 "Select which Training Data Collection to use for pages matching the rules "
 "below."
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:339
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:357
 msgid "Page Types"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:342
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:360
 msgid "All Posts"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:343
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:361
 msgid "All Pages"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:353
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:371
 msgid "Knowledge Bases"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:363
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:381
 msgid "URL Patterns"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:365
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:383
 msgid "sample-page"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:365
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:383
 msgid "docs"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:365
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:383
 msgid "help"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:366
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:384
 msgid "Enter one URL pattern per line. Use * as wildcard"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:374
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:429
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:392
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:472
 msgid "Access Control"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:377
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:432
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:395
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:475
 msgid "Everyone"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:378
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:433
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:396
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:476
 msgid "Logged-in Users Only"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:379
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:434
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:397
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:477
 msgid "Specific WordPress Roles"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:386
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:442
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:404
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:485
 msgid "Allowed Roles"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:412
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:416
+msgid "Leave empty to use the Widget Header Title from Chat Widget Appearance."
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:423
+msgid "Leave empty to use the Welcome Message from Chat Widget Appearance."
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:431
+msgid ""
+"These instructions replace the global AI Chat Instructions for this "
+"location. Leave empty to use the global instructions."
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:455
 msgid ""
 "Choose one mode to control where the AI chat widget appears on your site. "
 "Then configure which Training Data Collection to use for each location below."
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:422
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:465
 msgid "Select which Training Data Collection to use for the AI chat widget."
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:453
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:496
 msgid ""
 "Configure up to 5 different Training Data Collections for different pages. "
 "Location 1 has the highest priority and is checked first. If no match is "
 "found, Location 2 is checked, and so on."
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:459
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:502
 msgid "Display Settings"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:479
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:493
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1073
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:522
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:536
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1077
 msgid "Human Handoff"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:499
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:542
 msgid "Enable Feedback Buttons"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:501
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:544
 msgid "Show thumbs up/down feedback options below AI responses."
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:505
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:548
 msgid "Enable Negative Feedback Actions"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:507
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:550
 msgid ""
 "Show follow-up actions (Try a different approach, Talk to a human) after a "
 "thumbs-down response."
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:511
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:554
 msgid "Enable Human Handoff"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:513
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:556
 msgid "Allow visitors to request a human agent from the AI chat widget."
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:517
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:560
 msgid "Enable Phone Field"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:519
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:562
 msgid "Show an optional phone field on the handoff form."
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:523
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:566
 msgid "Human Handoff Triggers"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:525
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:568
 msgid "Keywords or phrases that trigger an agent handoff."
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:530
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:573
 msgid "Human Handoff Button Visibility"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:533
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:576
 #: includes/ai/config/class-epkb-ai-config-specs.php:375
 msgid "Always show"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:534
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:577
 #: includes/ai/config/class-epkb-ai-config-specs.php:376
 msgid "After first response"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:535
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:578
 #: includes/ai/config/class-epkb-ai-config-specs.php:377
 msgid "After keyword trigger"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:537
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:580
 msgid "Control when the Contact an Agent button appears in the chat window."
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:541
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:584
 msgid "Human Handoff Button Text"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:542
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:554
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:585
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:597
 #: includes/ai/config/class-epkb-ai-config-specs.php:384
 #: includes/ai/config/class-epkb-ai-config-specs.php:391
 #: includes/system/scripts-registration-public.php:197
@@ -12485,67 +12522,67 @@ msgstr ""
 msgid "Contact an Agent"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:543
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:586
 msgid "Text displayed on the handoff button in the chat UI."
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:547
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:590
 msgid "Destination Email"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:549
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:592
 msgid "Leave blank to use the site admin email address."
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:553
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:596
 msgid "Human Handoff Form Heading"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:555
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:598
 msgid "Heading displayed above the handoff form."
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:559
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:602
 msgid "Consent Text"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:561
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:604
 msgid "Displayed below the handoff form before submission."
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:577
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:620
 msgid "AI Chat Human Handoff"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:578
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:621
 msgid ""
 "Let visitors request a human agent and hand off complex questions to your "
 "team."
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:580
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:623
 msgid "Offer a Contact an Agent button in the chat window"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:581
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:624
 msgid "Trigger handoff on keywords or thumbs-down feedback"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:582
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:625
 msgid "Collect name, email, and message with the chat transcript"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:583
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:626
 msgid "Send handoff requests to your support team"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:587
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:630
 msgid "Try AI Chat with Agent Handoff"
 msgstr ""
 
 #. translators: %d is the Knowledge Base ID number
 #. translators: %d is the Knowledge Base ID
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:629
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:672
 #: includes/ai/admin/class-epkb-ai-search-tab.php:683
 #: includes/ai/admin/class-epkb-ai-search-tab.php:812
 #: includes/ai/support/class-epkb-ai-utilities.php:461
@@ -12553,7 +12590,7 @@ msgstr ""
 msgid "Knowledge Base %d"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-chat-tab.php:644
+#: includes/ai/admin/class-epkb-ai-chat-tab.php:687
 #: includes/ai/admin/class-epkb-ai-search-tab.php:434
 msgid "Invalid preset selected"
 msgstr ""
@@ -12577,7 +12614,7 @@ msgid "Failed to submit report. Please try again."
 msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-dashboard-tab.php:138
-#: js/ai/admin-ai-training-data-table.js:1793
+#: js/ai/admin-ai-training-data-table.js:1861
 msgid "Thank you! Your report has been submitted successfully."
 msgstr ""
 
@@ -12760,91 +12797,91 @@ msgstr ""
 msgid "Current limit: %s"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:598
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:597
 msgid "WP Cron is disabled"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:599
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:598
 msgid "Auto-sync requires WP Cron or external cron"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:600
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:599
 msgid "Set up external cron or enable WP Cron"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:611
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:610
 msgid "Potentially conflicting plugins detected"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:612
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:611
 msgid "Test AI features with these plugins disabled"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:674
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:673
 msgid "AI sync appears to be stuck"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:675
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:674
 msgid "Clear sync lock in Tools tab"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:691
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:690
 #, php-format
 msgid "Last sync was %d days ago"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:694
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:693
 msgid "Consider syncing your training data"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:719
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:718
 #, php-format
 msgid "OpenAI rate limit active for %d more minutes"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:722
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:721
 msgid "Wait for rate limit to expire"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:723
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:722
 msgid "Too many requests were sent to AI"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:802
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:894
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:801
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:893
 msgid "AI Activity"
 msgstr ""
 
 #. translators: %1$d is number of chats, %2$d is number of searches
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:808
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:807
 #, php-format
 msgid "%1$d chats, %2$d searches"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:816
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:905
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1011
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:815
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:904
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1027
 #: includes/ai/admin/class-epkb-ai-tools-tab.php:227
 #: js/ai/admin-ai-tools.js:490
 msgid "AI Chat"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:820
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:834
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:909
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:920
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:819
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:833
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:908
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:919
 msgid "Today's Activity"
 msgstr ""
 
 #. translators: %d is the total number of conversations
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:822
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:821
 #, php-format
 msgid "%d total conversations"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:830
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:916
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1024
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:829
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:915
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1040
 #: includes/ai/admin/class-epkb-ai-tools-tab.php:235
 #: includes/features/kbs/class-epkb-kb-demo-data.php:840
 #: includes/features/shortcodes/class-epkb-ai-smart-search-shortcode.php:59
@@ -12853,263 +12890,369 @@ msgid "AI Search"
 msgstr ""
 
 #. translators: %d is the total number of searches
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:836
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:835
 #, php-format
 msgid "%d total searches"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:851
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:928
-#: js/ai/admin-ai-training-data-table.js:1688
-#: js/ai/admin-ai-training-data-table.js:1689
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:850
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:927
+#: js/ai/admin-ai-training-data-table.js:1756
+#: js/ai/admin-ai-training-data-table.js:1757
 msgid "Never"
 msgstr ""
 
 #. translators: %d is the number of items pending sync
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:857
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:856
 #, php-format
 msgid "%d items need syncing"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:859
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:858
 msgid "All items synced"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:861
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:933
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:860
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:932
 msgid "No sync completed yet"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:867
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:927
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:866
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:926
 msgid "Last Sync"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:874
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:873
 msgid "Auto-sync enabled"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:874
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:873
 msgid "Manual sync only"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:899
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:898
 msgid "0 chats, 0 searches"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:910
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:909
 msgid "0 total conversations"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:921
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:920
 msgid "0 total searches"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:934
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:933
 msgid "Enable AI to sync data"
 msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-dashboard-tab.php:953
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1049
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:214
-msgid "AI-Generated Quizzes"
+msgid "Training Data Auto-Sync (PRO)"
 msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-dashboard-tab.php:954
+msgid ""
+"New and edited content is sent to AI automatically in the background, and "
+"content that is no longer public is removed from AI. Turn on Auto-Sync for "
+"each Data Collection under Send Data to AI."
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:956
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:79
+msgid "Open Training Data"
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:961
+msgid "AI Chat Location Settings (PRO)"
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:962
+msgid ""
+"Each chat Location can have its own widget header title, welcome message and "
+"AI instructions."
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:968
+msgid "AI Chat Launcher Position"
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:969
+msgid ""
+"Move the floating chat button away from other floating elements on the page."
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:975
+msgid "Divi 5 Content in AI Training Data"
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:976
+msgid "AI Training Data now includes content from articles built with Divi 5."
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:982
+msgid "New GPT and Gemini Models"
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:983
+msgid ""
+"The latest GPT and Gemini models are available for AI Chat and AI Search."
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:990
+msgid "Submitted quiz results are saved and shown in the Quiz Results tab."
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:997
+msgid "Continue in AI Chat"
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:998
+msgid ""
+"AI Search answers can show a button that continues the conversation in AI "
+"Chat."
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1004
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1122
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:229
+msgid "AI-Generated Quizzes"
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1005
 msgid ""
 "Generate quizzes from KB articles with AI and publish them below article "
 "content."
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:963
-msgid "PDF to Articles (PRO)"
-msgstr ""
-
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:964
-msgid ""
-"Upload PDF files and convert them into KB articles with AI-powered "
-"formatting. Import documentation, manuals, and guides directly into your "
-"knowledge base."
-msgstr ""
-
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:970
-msgid "PDF Uploads for AI Data Collections (PRO)"
-msgstr ""
-
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:971
-msgid ""
-"Upload PDF documents directly into AI Data Collections. Your AI Chat and "
-"Search will use the PDF content to provide accurate answers."
-msgstr ""
-
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:977
-msgid "AI Chat Access Control (PRO)"
-msgstr ""
-
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:978
-msgid ""
-"Control who can use AI Chat: allow everyone, logged-in users only, or "
-"specific WordPress roles. Set different access rules for each chat location."
-msgstr ""
-
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:985
-msgid ""
-"Add glossary terms with definitions that are automatically highlighted in "
-"articles with interactive tooltips."
-msgstr ""
-
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:991
-msgid "PDF to Notes (PRO)"
-msgstr ""
-
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:992
-msgid ""
-"Upload PDF files and convert them into AI training notes to expand your AI "
-"knowledge beyond KB articles."
-msgstr ""
-
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1015
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1031
 msgid "Answer visitor questions instantly"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1016
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1029
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1032
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1045
 msgid "Use synced KB articles as training data"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1017
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1033
 msgid "Preview chat before enabling it publicly"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1018
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1034
 msgid "Customize widget display and behavior"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1028
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1044
 msgid "Show AI-powered answers from KB content"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1030
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1046
 msgid "Preview search before enabling it publicly"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1031
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1047
 msgid "Configure search mode and result display"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1037
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1053
 msgid "AI Tag Suggestions"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1041
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1057
 msgid "AI-powered tag recommendations"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1042
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1058
 msgid "Broad and specific tag categories"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1043
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1059
 msgid "SEO-aware suggestions"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1052
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:219
-msgid "Generate quizzes from KB articles"
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1065
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:68
+msgid "Training Data Auto-Sync"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1053
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:220
-msgid "Custom questions, answers, and explanations"
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1068
+msgid "Send new and edited content to AI automatically"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1054
-msgid "Step-by-step tutorials"
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1069
+#: js/ai/admin-ai-training-data.js:1731
+msgid "Add newly published content automatically"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1055
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:221
-msgid "Show quizzes below article content"
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1070
+msgid "Remove content that is no longer public from AI"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1076
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1071
+msgid "Turn on for each Data Collection"
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1080
 msgid "Seamless AI-to-human escalation"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1077
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1081
 msgid "Conversation context preserved"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1078
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1082
 msgid "Email and ticket integration"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1079
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1083
 msgid "Keyword-triggered handoff"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1088
-msgid "Convert PDFs to KB articles"
-msgstr ""
-
 #: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1089
-msgid "AI-powered formatting"
-msgstr ""
-
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1090
-msgid "Preserve document structure"
-msgstr ""
-
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1096
 msgid "PDF Upload for AI Training"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1099
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1092
 msgid "Upload PDFs as AI training data"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1100
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1093
 msgid "AI-powered text extraction"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1101
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1094
 msgid "Multiple data collections"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1107
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1100
+msgid "AI Chat Location Settings"
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1103
+msgid "Widget header title and welcome message per location"
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1104
+msgid "AI instructions per location"
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1105
+msgid "Access by login status or user role"
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1114
+msgid "Convert PDFs to KB articles"
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1115
+msgid "AI-powered formatting"
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1116
+msgid "Preserve document structure"
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1125
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:234
+msgid "Generate quizzes from KB articles"
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1126
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:235
+msgid "Custom questions, answers, and explanations"
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1127
+msgid "Step-by-step tutorials"
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1128
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:236
+msgid "Show quizzes below article content"
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1146
 msgid "AI Glossary Generation"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1110
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1149
 msgid "Auto-scan articles for terms"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1111
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1150
 msgid "AI-generated definitions"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1112
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1151
 msgid "Review and approve workflow"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1113
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1152
 msgid "Tooltip auto-highlighting"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1197
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1236
 msgid "Advanced Tools & Debug"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1198
+#: includes/ai/admin/class-epkb-ai-dashboard-tab.php:1237
 msgid ""
 "Access debug information, sync status, and advanced AI management tools."
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:60
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:53
+msgid "Auto-Sync and AI Permissions"
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:53
+#: js/ai/admin-ai-training-data.js:1706
+msgid "Auto-Sync"
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:69
+msgid ""
+"Auto-Sync keeps AI up to date without manual syncing, so AI Chat and AI "
+"Search answer from your current content."
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:71
+msgid ""
+"Turned on separately for each Data Collection: open a collection in Training "
+"Data and choose Send Data to AI"
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:72
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:152
+msgid "New and edited content is sent to AI automatically in the background"
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:73
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:153
+msgid "Newly published content can be added to the collection automatically"
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:74
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:154
+msgid ""
+"Unpublished, private and password-protected content is removed from AI "
+"automatically"
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:75
+msgid ""
+"Runs in the background, so the site needs WP Cron or an external cron job"
+msgstr ""
+
+#. translators: %s is the AI Features PRO version number
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:77
+#, php-format
+msgid "Requires AI Features PRO version %s or later"
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:102
 msgid "AI Permissions in KB Core"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:61
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:103
 msgid ""
 "In KB Core, WP Editors can be granted limited AI access from Tools > Menu "
 "Access Control. Editor access is limited to Content Analysis; Training Data, "
@@ -13117,115 +13260,114 @@ msgid ""
 "only."
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:62
-#: js/ai/admin-ai-general-settings.js:43
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:104
 msgid "Open Admin UI Permissions"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:80
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:122
 #: js/ai/admin-ai-chat.js:2566
 msgid "API Configuration"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:85
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:127
 msgid "AI Provider"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:88
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:130
 msgid "Choose which provider to use for chat, search, and training data."
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:92
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:134
 msgid "Google Gemini API Key"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:94
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:136
 msgid "Enter your Google Gemini API key."
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:104
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:146
 msgid "OpenAI ChatGPT API Key"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:106
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:148
 msgid "Enter your OpenAI ChatGPT API key."
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:116
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:158
 msgid "OpenAI Organization ID"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:118
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:160
 msgid ""
 "Optional: Enter your OpenAI Organization ID if you belong to multiple "
 "organizations"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:129
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:171
 msgid "Data Privacy & Disclaimer"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:134
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:176
 msgid "Data Privacy Acknowledgment"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:145
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:187
 msgid "Email Notifications"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:150
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:192
 msgid "Enable Daily Email Summary"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:152
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:194
 msgid "Send a daily email summary of AI Chat and Search queries"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:156
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:198
 msgid "Recipient Email"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:158
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:200
 msgid "Leave empty to send to admin email"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:163
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:205
 msgid "Send Time"
 msgstr ""
 
 #. translators: %s is the site timezone string
-#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:166
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:208
 #, php-format
 msgid "Time in site timezone (%s)"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:171
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:213
 msgid "Email Subject"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:173
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:215
 msgid "Available tags: {site_name}"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:179
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:221
 msgid "Send Test Email"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:181
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:223
 msgid "Send a test email with current settings"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:217
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:259
 msgid ""
 "Please read our AI features privacy and security disclaimer before enabling "
 "AI features."
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:220
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:262
 msgid "View Privacy & Security Disclaimer"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:225
+#: includes/ai/admin/class-epkb-ai-general-settings-tab.php:267
 msgid "I have read and accept the privacy & security disclaimer"
 msgstr ""
 
@@ -13346,180 +13488,190 @@ msgid ""
 msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-pro-features-tab.php:147
-msgid "AI Chat Feedback and Agent Handoff"
+msgid "AI Training Data Auto-Sync"
 msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-pro-features-tab.php:148
+msgid ""
+"Keep AI up to date without manual syncing. Turn on Auto-Sync for each Data "
+"Collection under Send Data to AI."
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:160
+msgid "AI Chat Feedback and Agent Handoff"
+msgstr ""
+
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:161
 msgid ""
 "Collect user feedback on AI responses and seamlessly route conversations to "
 "human agents when customers need personal support."
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:152
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:165
 msgid "Gather thumbs up/down feedback on AI responses to improve quality."
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:153
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:166
 msgid "Escalate to live support with one click or automation rules."
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:154
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:167
 msgid "Share full chat context so agents can help without repeat questions."
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:155
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:168
 msgid "Collect contact details and preferred channel during handoff."
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:162
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:175
 msgid ""
 "Display comprehensive AI search results in an organized, multi-section "
 "layout that can be embedded anywhere via shortcode."
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:166
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:179
 msgid "AI-generated answer with relevant source citations"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:167
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:180
 msgid "Recommended articles organized in column layouts"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:168
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:181
 msgid "Related topics and categories for deeper exploration"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:169
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:182
 msgid "Flexible shortcode to embed the search results page anywhere"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:175
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:188
 msgid "Smart Email Notifications"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:176
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:189
 msgid ""
 "Stay informed with automated daily summaries of AI Chat and Search activity, "
 "delivered straight to your inbox."
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:180
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:193
 msgid "Daily email reports at your chosen time"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:181
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:194
 msgid "Customizable recipient and subject line"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:182
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:195
 msgid "Includes AI Chat and Search query titles"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:190
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:203
 msgid "PDF to Notes & Articles"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:191
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:204
 msgid ""
 "Upload PDF files and convert them into AI training notes or KB articles. "
 "Expand your AI knowledge beyond existing content by importing documentation, "
 "manuals, and guides."
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:195
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:208
 msgid "Upload PDF files directly from the Training Data tab"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:196
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:209
 msgid "Convert PDFs into AI training notes or full KB articles"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:197
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:210
 msgid "Include existing documentation and manuals in AI responses"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:202
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:216
 msgid "Upload PDFs for AI Data Collections"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:203
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:217
 msgid ""
 "Upload PDF documents directly into your AI Data Collections. Your AI chatbot "
 "and search will use the PDF content to provide accurate, relevant answers."
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:207
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:221
 msgid "Upload PDFs to any AI Data Collection"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:208
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:222
 msgid "AI automatically extracts and indexes PDF content"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:209
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:223
 msgid "Use PDF content alongside articles and notes for AI responses"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:215
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:230
 msgid ""
 "Generate quizzes from KB articles with AI and turn article content into "
 "interactive learning experiences."
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:240
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:257
 #: js/ai/admin-ai-content-analysis-details.js:1790
 #: js/ai/admin-ai-content-analysis-details.js:1913
 #: js/ai/admin-ai-content-analysis-details.js:1969
 msgid "Content Gaps Analysis"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:241
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:258
 msgid ""
 "AI identifies missing information and unanswered questions in your articles. "
 "Discover what topics need more coverage and what questions your users might "
 "ask that aren't addressed."
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:245
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:262
 #: js/ai/admin-ai-content-analysis-details.js:1919
 msgid "Identifies unanswered user questions"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:246
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:263
 #: js/ai/admin-ai-content-analysis-details.js:1920
 msgid "Detects missing or underdeveloped topics"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:247
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:264
 #: js/ai/admin-ai-content-analysis-details.js:1921
 msgid "Provides actionable recommendations for improvement"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:253
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:270
 #: js/ai/admin-ai-content-analysis-details.js:2544
 msgid "AI-Powered Tag Suggestions"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:254
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:271
 msgid ""
 "AI analyzes your articles and intelligently suggests both broad and specific "
 "tags, helping you organize content more effectively and improve "
 "discoverability."
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:258
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:275
 msgid "Automatic tag analysis for each article"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:259
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:276
 msgid "Broad category tags for general topics"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:260
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:277
 msgid "Specific tags for detailed content areas"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:344
+#: includes/ai/admin/class-epkb-ai-pro-features-tab.php:361
 msgid "PRO Active"
 msgstr ""
 
@@ -13569,7 +13721,7 @@ msgid "Text displayed on the AI search button"
 msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-search-tab.php:141
-#: includes/ai/config/class-epkb-ai-config-specs.php:468
+#: includes/ai/config/class-epkb-ai-config-specs.php:461
 #: includes/features/kbs/class-epkb-kb-search.php:230
 msgid "Ask AI?"
 msgstr ""
@@ -13643,12 +13795,12 @@ msgid "Section Separator"
 msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-search-tab.php:225
-#: includes/ai/config/class-epkb-ai-config-specs.php:486
+#: includes/ai/config/class-epkb-ai-config-specs.php:479
 msgid "Shaded Box"
 msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-search-tab.php:226
-#: includes/ai/config/class-epkb-ai-config-specs.php:487
+#: includes/ai/config/class-epkb-ai-config-specs.php:480
 msgid "Line Separator"
 msgstr ""
 
@@ -13657,17 +13809,17 @@ msgid "Visual separator between sections"
 msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-search-tab.php:236
-#: includes/ai/config/class-epkb-ai-config-specs.php:495
+#: includes/ai/config/class-epkb-ai-config-specs.php:488
 msgid "1 Column"
 msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-search-tab.php:237
-#: includes/ai/config/class-epkb-ai-config-specs.php:496
+#: includes/ai/config/class-epkb-ai-config-specs.php:489
 msgid "2 Columns"
 msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-search-tab.php:238
-#: includes/ai/config/class-epkb-ai-config-specs.php:497
+#: includes/ai/config/class-epkb-ai-config-specs.php:490
 msgid "3 Columns"
 msgstr ""
 
@@ -13786,7 +13938,7 @@ msgid "Text to display on the contact support button"
 msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-search-tab.php:375
-#: includes/ai/config/class-epkb-ai-config-specs.php:670
+#: includes/ai/config/class-epkb-ai-config-specs.php:663
 #: includes/class-epkb-html-admin.php:836
 msgid "Contact Support"
 msgstr ""
@@ -13842,43 +13994,43 @@ msgid "Column %d"
 msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-search-tab.php:518
-#: includes/ai/config/class-epkb-ai-config-specs.php:540
+#: includes/ai/config/class-epkb-ai-config-specs.php:533
 msgid "Matching Articles"
 msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-search-tab.php:521
 #: includes/ai/admin/class-epkb-ai-search-tab.php:540
-#: includes/ai/config/class-epkb-ai-config-specs.php:561
+#: includes/ai/config/class-epkb-ai-config-specs.php:554
 msgid "Helpful Tips"
 msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-search-tab.php:522
 #: includes/ai/admin/class-epkb-ai-search-tab.php:541
-#: includes/ai/config/class-epkb-ai-config-specs.php:568
+#: includes/ai/config/class-epkb-ai-config-specs.php:561
 msgid "Step-by-Step Instructions"
 msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-search-tab.php:523
 #: includes/ai/admin/class-epkb-ai-search-tab.php:544
-#: includes/ai/config/class-epkb-ai-config-specs.php:575
+#: includes/ai/config/class-epkb-ai-config-specs.php:568
 msgid "Tasks List"
 msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-search-tab.php:524
 #: includes/ai/admin/class-epkb-ai-search-tab.php:543
-#: includes/ai/config/class-epkb-ai-config-specs.php:582
+#: includes/ai/config/class-epkb-ai-config-specs.php:575
 msgid "Related Questions"
 msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-search-tab.php:525
 #: includes/ai/admin/class-epkb-ai-search-tab.php:545
-#: includes/ai/config/class-epkb-ai-config-specs.php:589
+#: includes/ai/config/class-epkb-ai-config-specs.php:582
 msgid "Related Keywords"
 msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-search-tab.php:527
-#: includes/ai/config/class-epkb-ai-config-specs.php:603
-#: js/ai/admin-ai-chat.js:1094 js/ai/admin-ai-search.js:594
+#: includes/ai/config/class-epkb-ai-config-specs.php:596
+#: js/ai/admin-ai-chat.js:1080 js/ai/admin-ai-search.js:594
 msgid "Feedback"
 msgstr ""
 
@@ -13998,7 +14150,7 @@ msgid "Add AI Smart Search to non-KB Pages"
 msgstr ""
 
 #: includes/ai/admin/class-epkb-ai-search-tab.php:780
-#: js/ai/admin-ai-training-data.js:1205
+#: js/ai/admin-ai-training-data.js:1251
 msgid "Optional"
 msgstr ""
 
@@ -14176,7 +14328,7 @@ msgstr ""
 msgid "You do not have permission to download debug info"
 msgstr ""
 
-#: includes/ai/admin/class-epkb-ai-training-data-tab.php:79
+#: includes/ai/admin/class-epkb-ai-training-data-tab.php:80
 msgid "Unable to retrieve training data collections. Please try again later."
 msgstr ""
 
@@ -14523,48 +14675,48 @@ msgstr ""
 msgid "Default Chat Widget"
 msgstr ""
 
-#: includes/ai/config/class-epkb-ai-chat-widget-config-specs.php:82
-#: js/ai/admin-ai-chat.js:1161 js/ai/admin-ai-search.js:637
+#: includes/ai/config/class-epkb-ai-chat-widget-config-specs.php:98
+#: js/ai/admin-ai-chat.js:1147 js/ai/admin-ai-search.js:637
 msgid "AI Assistant"
 msgstr ""
 
-#: includes/ai/config/class-epkb-ai-chat-widget-config-specs.php:90
+#: includes/ai/config/class-epkb-ai-chat-widget-config-specs.php:106
 msgid "Type your message..."
 msgstr ""
 
-#: includes/ai/config/class-epkb-ai-chat-widget-config-specs.php:97
+#: includes/ai/config/class-epkb-ai-chat-widget-config-specs.php:113
 msgid "Hello! How can I help you today?"
 msgstr ""
 
-#: includes/ai/config/class-epkb-ai-chat-widget-config-specs.php:106
+#: includes/ai/config/class-epkb-ai-chat-widget-config-specs.php:122
 msgid "Sorry, something went wrong. Please try again."
 msgstr ""
 
-#: includes/ai/config/class-epkb-ai-chat-widget-config-specs.php:113
+#: includes/ai/config/class-epkb-ai-chat-widget-config-specs.php:129
 msgid "Connection error. Please check your connection and try again."
 msgstr ""
 
-#: includes/ai/config/class-epkb-ai-chat-widget-config-specs.php:120
+#: includes/ai/config/class-epkb-ai-chat-widget-config-specs.php:136
 msgid "Delayed response. Please try again."
 msgstr ""
 
-#: includes/ai/config/class-epkb-ai-chat-widget-config-specs.php:127
+#: includes/ai/config/class-epkb-ai-chat-widget-config-specs.php:143
 msgid "Too many requests. Please wait a moment and try again later."
 msgstr ""
 
-#: includes/ai/config/class-epkb-ai-chat-widget-config-specs.php:212
+#: includes/ai/config/class-epkb-ai-chat-widget-config-specs.php:223
 msgid "Failed to save widget configuration"
 msgstr ""
 
-#: includes/ai/config/class-epkb-ai-chat-widget-config-specs.php:242
+#: includes/ai/config/class-epkb-ai-chat-widget-config-specs.php:264
 msgid "Failed to reset widget configuration"
 msgstr ""
 
-#: includes/ai/config/class-epkb-ai-chat-widget-config-specs.php:281
+#: includes/ai/config/class-epkb-ai-chat-widget-config-specs.php:303
 msgid "Cannot delete the default widget"
 msgstr ""
 
-#: includes/ai/config/class-epkb-ai-chat-widget-config-specs.php:288
+#: includes/ai/config/class-epkb-ai-chat-widget-config-specs.php:310
 msgid "Failed to delete widget configuration"
 msgstr ""
 
@@ -14632,100 +14784,100 @@ msgid ""
 "transcript will be shared with our support team."
 msgstr ""
 
-#: includes/ai/config/class-epkb-ai-config-specs.php:596
+#: includes/ai/config/class-epkb-ai-config-specs.php:589
 msgid "Custom Section"
 msgstr ""
 
-#: includes/ai/config/class-epkb-ai-config-specs.php:705
+#: includes/ai/config/class-epkb-ai-config-specs.php:698
 msgid "Daily AI Activity Summary - {site_name}"
 msgstr ""
 
-#: includes/ai/config/class-epkb-ai-config-specs.php:789
+#: includes/ai/config/class-epkb-ai-config-specs.php:790
 msgid "Smart Search requires AI Features PRO."
 msgstr ""
 
-#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:69
+#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:81
 msgid "Failed to read training data collections from database"
 msgstr ""
 
-#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:73
+#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:85
 msgid "Training data collections is corrupted"
 msgstr ""
 
 #. translators: %d is the collection ID
-#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:130
-#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:369
+#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:158
+#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:399
 #, php-format
 msgid "Collection %d does not exist"
 msgstr ""
 
-#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:145
 #: includes/ai/config/class-epkb-ai-training-data-config-specs.php:173
-#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:357
+#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:201
+#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:387
 msgid "Invalid collection ID"
 msgstr ""
 
-#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:156
+#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:184
 #, php-format
 msgid "Collection %d has no vector store. Please sync the collection first."
 msgstr ""
 
-#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:181
+#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:209
 #, php-format
 msgid "Selected AI data collection uses %1$s but the active provider is %2$s."
 msgstr ""
 
-#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:267
+#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:297
 msgid "Failed to save synchronized collections"
 msgstr ""
 
-#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:374
+#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:404
 msgid "Cannot delete collection with existing training data"
 msgstr ""
 
-#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:449
+#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:479
 msgid "Collection name is required"
 msgstr ""
 
-#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:460
-#: js/ai/admin-ai-training-data.js:890
+#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:490
+#: js/ai/admin-ai-training-data.js:905
 msgid "Collection name cannot be empty"
 msgstr ""
 
-#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:469
+#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:499
 msgid "Provider is required"
 msgstr ""
 
-#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:501
+#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:531
 #: includes/ai/support/class-epkb-ai-validation.php:327
 msgid "Collection ID must be a positive number"
 msgstr ""
 
-#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:506
+#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:536
 msgid "Collection configuration must be an array"
 msgstr ""
 
 #. translators: %s is the field name
-#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:526
+#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:556
 #, php-format
 msgid "Cannot modify %s for collection with existing data"
 msgstr ""
 
-#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:549
+#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:579
 msgid "Collection IDs must be positive integers"
 msgstr ""
 
-#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:552
+#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:582
 msgid "Each collection must be an array"
 msgstr ""
 
-#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:560
-#: js/ai/admin-ai-app.js:497 js/ai/admin-ai-training-data.js:2435
+#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:590
+#: js/ai/admin-ai-app.js:497 js/ai/admin-ai-training-data.js:2508
 msgid "Data Collection"
 msgstr ""
 
-#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:570
-#: includes/ai/support/class-epkb-ai-utilities.php:918
+#: includes/ai/config/class-epkb-ai-training-data-config-specs.php:600
+#: includes/ai/support/class-epkb-ai-utilities.php:915
 msgid "Select Collection"
 msgstr ""
 
@@ -14751,10 +14903,15 @@ msgstr ""
 msgid "Invalid metadata format"
 msgstr ""
 
-#: includes/ai/db/class-epkb-ai-training-data-db.php:414
-#: includes/ai/db/class-epkb-ai-training-data-db.php:460
-#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:694
+#: includes/ai/db/class-epkb-ai-training-data-db.php:419
+#: includes/ai/db/class-epkb-ai-training-data-db.php:466
+#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:715
+#: includes/ai/sync/class-epkb-ai-sync-manager.php:328
 msgid "Training data not found"
+msgstr ""
+
+#: includes/ai/db/class-epkb-ai-training-data-db.php:602
+msgid "Sync was interrupted"
 msgstr ""
 
 #: includes/ai/gemini/class-epkb-ai-gemini-vector-store.php:117
@@ -14814,10 +14971,6 @@ msgstr ""
 msgid "File name is required."
 msgstr ""
 
-#: includes/ai/gemini/class-epkb-gemini-client.php:273
-msgid "Failed to initiate file upload"
-msgstr ""
-
 #: includes/ai/gemini/class-epkb-gemini-client.php:280
 msgid "Upload URL not found in response"
 msgstr ""
@@ -14850,21 +15003,20 @@ msgstr ""
 msgid "Invalid settings data provided."
 msgstr ""
 
-#: includes/ai/rest/class-epkb-ai-rest-admin-controller.php:145
+#: includes/ai/rest/class-epkb-ai-rest-admin-controller.php:155
 msgid "Invalid API key format for"
 msgstr ""
 
-#. translators: %s is the error message
-#: includes/ai/rest/class-epkb-ai-rest-admin-controller.php:197
-#: includes/ai/rest/class-epkb-ai-rest-admin-controller.php:217
-#, php-format
-msgid "Error saving settings: %s"
-msgstr ""
-
-#: includes/ai/rest/class-epkb-ai-rest-admin-controller.php:268
+#: includes/ai/rest/class-epkb-ai-rest-admin-controller.php:262
 msgid ""
 "Your API key has changed. Please re-sync your training data so AI Chat and "
 "AI Search can access the new data store."
+msgstr ""
+
+#. translators: %s is the error message
+#: includes/ai/rest/class-epkb-ai-rest-admin-controller.php:279
+#, php-format
+msgid "Error saving settings: %s"
 msgstr ""
 
 #: includes/ai/rest/class-epkb-ai-rest-base-controller.php:71
@@ -15165,140 +15317,144 @@ msgstr ""
 msgid "Verify canceled"
 msgstr ""
 
-#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:584
+#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:590
 msgid "Failed to save training data collection"
 msgstr ""
 
-#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:587
+#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:593
 msgid "Training data collection created successfully"
 msgstr ""
 
-#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:627
+#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:610
+msgid "AI Features Pro is required for auto-sync"
+msgstr ""
+
+#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:643
 msgid "Failed to update training data collection"
 msgstr ""
 
-#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:642
+#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:663
 msgid "Training data collection updated successfully"
 msgstr ""
 
-#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:656
+#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:677
 msgid "No IDs provided"
 msgstr ""
 
 #. translators: %1$d is the number of deleted items, %2$d is the number of failed items
-#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:663
+#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:684
 #, php-format
 msgid "Deleted %1$d items, %2$d failed"
 msgstr ""
 
-#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:665
+#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:686
 msgid "vector store errors:"
 msgstr ""
 
-#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:721
+#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:742
 msgid "Content preview is not available for this training data source."
 msgstr ""
 
-#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:729
+#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:749
 #: includes/ai/support/class-epkb-ai-utilities.php:505
 msgid "Original post not found. It may have been deleted."
 msgstr ""
 
-#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:838
+#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:856
 msgid "Collection and associated vector store deleted successfully."
 msgstr ""
 
-#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:917
+#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:935
 msgid "Please select one content type before adding individual items."
 msgstr ""
 
-#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:921
-#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:1010
+#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:939
+#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:1028
 msgid "The selected content type is not available for AI training."
 msgstr ""
 
-#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:934
+#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:952
 #, php-format
 msgid "Successfully added %d selected item to the collection"
 msgid_plural "Successfully added %d selected items to the collection"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:941
+#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:959
 msgid ""
 "The selected items are already in the collection or are no longer available."
 msgstr ""
 
-#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:945
+#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:963
 msgid "Please select at least one content type to add."
 msgstr ""
 
 #. translators: %d is the number of items added
-#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:975
+#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:993
 #, php-format
 msgid "Successfully added %d new items to the collection"
 msgstr ""
 
-#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:986
+#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:1004
 msgid ""
 "All selected content types are already in the collection. No new items were "
 "found to add."
 msgstr ""
 
-#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:989
+#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:1007
 msgid "No published items were found for the selected content types."
 msgstr ""
 
-#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:1025
+#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:1043
 #: includes/ai/support/class-epkb-ai-content-processor.php:230
 msgid "Untitled"
 msgstr ""
 
-#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:1458
+#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:1464
 msgid "Failed to upload PDF to AI storage."
 msgstr ""
 
-#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:1503
+#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:1509
 msgid "PDF text extracted and uploaded successfully."
 msgstr ""
 
-#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:1504
+#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:1510
 msgid "PDF uploaded successfully."
 msgstr ""
 
-#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:1528
+#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:1534
 msgid "PDF Document"
 msgstr ""
 
-#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:1654
-#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:1759
-#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:1815
+#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:1660
+#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:1765
+#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:1818
 msgid "AI Features Pro is required for training notes"
 msgstr ""
 
-#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:1693
+#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:1699
 msgid "No content to save."
 msgstr ""
 
-#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:1745
+#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:1751
 msgid "Note created successfully"
 msgstr ""
 
-#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:1775
+#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:1781
 msgid "No changes provided"
 msgstr ""
 
-#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:1801
-#: js/ai/admin-ai-training-data.js:1996
+#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:1804
+#: js/ai/admin-ai-training-data.js:2066
 msgid "Note updated successfully"
 msgstr ""
 
-#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:1846
+#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:1849
 #: js/ai/admin-ai-training-data-notes.js:183
 msgid "Note deleted successfully"
 msgstr ""
 
-#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:1856
+#: includes/ai/rest/class-epkb-ai-rest-training-data-controller.php:1859
 msgid "You do not have permission to manage AI training data."
 msgstr ""
 
@@ -15320,8 +15476,8 @@ msgstr ""
 
 #: includes/ai/search-results/class-epkb-ai-search-results-display.php:71
 #: includes/ai/search-results/class-epkb-ai-search-results-display.php:74
-#: includes/system/scripts-registration-public.php:250
-#: js/ai/admin-ai-training-data-table.js:1812
+#: includes/system/scripts-registration-public.php:252
+#: js/ai/admin-ai-training-data-table.js:1880
 msgid "Submitting..."
 msgstr ""
 
@@ -15331,7 +15487,7 @@ msgid ""
 msgstr ""
 
 #: includes/ai/search-results/class-epkb-ai-search-results-display.php:73
-#: includes/system/scripts-registration-public.php:249
+#: includes/system/scripts-registration-public.php:251
 msgid "Submit"
 msgstr ""
 
@@ -15373,15 +15529,15 @@ msgstr ""
 
 #: includes/ai/search-results/class-epkb-ai-search-results-display.php:163
 #: includes/features/kbs/class-epkb-kb-demo-data.php:1592
-#: js/ai/admin-ai-chat.js:164 js/ai/admin-ai-training-data.js:551
+#: js/ai/admin-ai-chat.js:150 js/ai/admin-ai-training-data.js:562
 msgid "Name"
 msgstr ""
 
 #: includes/ai/search-results/class-epkb-ai-search-results-display.php:167
 #: includes/ai/support/class-epkb-ai-utilities.php:413
 #: includes/features/kbs/class-epkb-kb-demo-data.php:1596
-#: includes/system/scripts-registration-public.php:245
-#: js/ai/admin-ai-chat.js:168
+#: includes/system/scripts-registration-public.php:247
+#: js/ai/admin-ai-chat.js:154
 msgid "Email"
 msgstr ""
 
@@ -15392,7 +15548,7 @@ msgstr ""
 
 #: includes/ai/search-results/class-epkb-ai-search-results-handler.php:205
 #: includes/system/scripts-registration-public.php:94
-#: includes/system/scripts-registration-public.php:265
+#: includes/system/scripts-registration-public.php:267
 msgid "Sources"
 msgstr ""
 
@@ -15406,30 +15562,30 @@ msgstr ""
 msgid "Open in AI Chat"
 msgstr ""
 
-#: includes/ai/services/class-epkb-ai-base-handler.php:81
+#: includes/ai/services/class-epkb-ai-base-handler.php:87
 msgid ""
 "The AI data store is no longer accessible. This usually happens when the API "
 "key is changed. Please re-sync your training data to create a new data store."
 msgstr ""
 
-#: includes/ai/services/class-epkb-ai-base-handler.php:83
+#: includes/ai/services/class-epkb-ai-base-handler.php:89
 msgid ""
 "AI service authentication failed. Please check your API key in the AI "
 "settings."
 msgstr ""
 
-#: includes/ai/services/class-epkb-ai-base-handler.php:102
+#: includes/ai/services/class-epkb-ai-base-handler.php:108
 #: includes/ai/support/class-epkb-ai-log.php:277
 #: includes/class-epkb-pdf-utilities.php:818
 #: includes/class-epkb-pdf-utilities.php:833
 msgid "AI did not return a response. Please try again."
 msgstr ""
 
-#: includes/ai/services/class-epkb-ai-chat-handler.php:200
+#: includes/ai/services/class-epkb-ai-chat-handler.php:203
 msgid "The AI could not generate a response."
 msgstr ""
 
-#: includes/ai/services/class-epkb-ai-chat-handler.php:242
+#: includes/ai/services/class-epkb-ai-chat-handler.php:245
 msgid "Failed to reload conversation"
 msgstr ""
 
@@ -15839,8 +15995,8 @@ msgid "Subject"
 msgstr ""
 
 #: includes/ai/support/class-epkb-ai-utilities.php:427
-#: includes/system/scripts-registration-public.php:247
-#: js/ai/admin-ai-chat.js:176
+#: includes/system/scripts-registration-public.php:249
+#: js/ai/admin-ai-chat.js:162
 msgid "Message"
 msgstr ""
 
@@ -15850,7 +16006,7 @@ msgid "Additional Notes"
 msgstr ""
 
 #: includes/ai/support/class-epkb-ai-utilities.php:589
-#: includes/ai/sync/class-epkb-ai-sync-manager.php:399
+#: includes/ai/sync/class-epkb-ai-sync-manager.php:386
 msgid "Post not found. It may have been deleted."
 msgstr ""
 
@@ -15988,40 +16144,45 @@ msgid ""
 "first."
 msgstr ""
 
-#: includes/ai/sync/class-epkb-ai-sync-job-manager.php:35
+#: includes/ai/sync/class-epkb-ai-sync-job-manager.php:41
 msgid ""
 "A sync job is already running. Do you want to cancel it and start a new sync?"
 msgstr ""
 
-#: includes/ai/sync/class-epkb-ai-sync-job-manager.php:71
-#: includes/ai/sync/class-epkb-ai-sync-job-manager.php:869
+#: includes/ai/sync/class-epkb-ai-sync-job-manager.php:77
+#: includes/ai/sync/class-epkb-ai-sync-job-manager.php:919
 msgid "Invalid post IDs provided"
 msgstr ""
 
-#: includes/ai/sync/class-epkb-ai-sync-job-manager.php:76
+#: includes/ai/sync/class-epkb-ai-sync-job-manager.php:82
 msgid "No syncable items found to sync"
 msgstr ""
 
 #. translators: %s is the failure reason
-#: includes/ai/sync/class-epkb-ai-sync-job-manager.php:92
+#: includes/ai/sync/class-epkb-ai-sync-job-manager.php:98
 #, php-format
 msgid "Failed to save sync job: %s"
 msgstr ""
 
-#: includes/ai/sync/class-epkb-ai-sync-job-manager.php:220
-#: includes/ai/sync/class-epkb-ai-sync-job-manager.php:227
+#: includes/ai/sync/class-epkb-ai-sync-job-manager.php:233
+#: includes/ai/sync/class-epkb-ai-sync-job-manager.php:240
 msgid "Sync stopped after 5 consecutive errors"
 msgstr ""
 
-#: includes/ai/sync/class-epkb-ai-sync-job-manager.php:379
+#: includes/ai/sync/class-epkb-ai-sync-job-manager.php:392
 msgid "No AI store found for this collection"
 msgstr ""
 
-#: includes/ai/sync/class-epkb-ai-sync-job-manager.php:578
+#: includes/ai/sync/class-epkb-ai-sync-job-manager.php:547
+msgid ""
+"Auto-sync is sending content to AI right now. Please try again in a minute."
+msgstr ""
+
+#: includes/ai/sync/class-epkb-ai-sync-job-manager.php:626
 msgid "A verify job is already running."
 msgstr ""
 
-#: includes/ai/sync/class-epkb-ai-sync-job-manager.php:610
+#: includes/ai/sync/class-epkb-ai-sync-job-manager.php:658
 #: js/ai/admin-ai-sync.js:217
 msgid "No synced items found to verify"
 msgstr ""
@@ -16033,32 +16194,32 @@ msgid "Post is no longer eligible for AI training (%s)"
 msgstr ""
 
 #. translators: %1$s is the content size, %2$s is the maximum allowed size
-#: includes/ai/sync/class-epkb-ai-sync-manager.php:83
+#: includes/ai/sync/class-epkb-ai-sync-manager.php:94
 #, php-format
 msgid "Content size (%1$s) > allowed size (%2$s)"
 msgstr ""
 
-#: includes/ai/sync/class-epkb-ai-sync-manager.php:179
+#: includes/ai/sync/class-epkb-ai-sync-manager.php:190
 msgid "Record not found"
 msgstr ""
 
-#: includes/ai/sync/class-epkb-ai-sync-manager.php:190
+#: includes/ai/sync/class-epkb-ai-sync-manager.php:201
 msgid "No file ID"
 msgstr ""
 
-#: includes/ai/sync/class-epkb-ai-sync-manager.php:196
+#: includes/ai/sync/class-epkb-ai-sync-manager.php:207
 msgid "No store ID"
 msgstr ""
 
-#: includes/ai/sync/class-epkb-ai-sync-manager.php:207
+#: includes/ai/sync/class-epkb-ai-sync-manager.php:218
 msgid "File missing from file storage"
 msgstr ""
 
-#: includes/ai/sync/class-epkb-ai-sync-manager.php:218
+#: includes/ai/sync/class-epkb-ai-sync-manager.php:229
 msgid "File missing from vector store"
 msgstr ""
 
-#: includes/ai/sync/class-epkb-ai-sync-manager.php:412
+#: includes/ai/sync/class-epkb-ai-sync-manager.php:399
 msgid "Content is empty after processing"
 msgstr ""
 
@@ -16398,9 +16559,10 @@ msgid ""
 msgstr ""
 
 #: includes/class-epkb-utilities.php:20 js/ai/admin-ai-sync.js:1018
-#: js/ai/admin-ai-training-data-table.js:1109
-#: js/ai/admin-ai-training-data-table.js:1346
-#: js/ai/admin-ai-training-data.js:1278
+#: js/ai/admin-ai-training-data-table.js:1181
+#: js/ai/admin-ai-training-data-table.js:1182
+#: js/ai/admin-ai-training-data-table.js:1418
+#: js/ai/admin-ai-training-data.js:1327
 msgid "Pending"
 msgstr ""
 
@@ -16519,7 +16681,7 @@ msgid "Search Categories"
 msgstr ""
 
 #: includes/features/articles/class-epkb-articles-cpt-setup.php:85
-#: js/ai/admin-ai-training-data.js:544
+#: js/ai/admin-ai-training-data.js:555
 msgid "All Categories"
 msgstr ""
 
@@ -17703,8 +17865,8 @@ msgstr ""
 msgid "Filter..."
 msgstr ""
 
-#: includes/system/class-epkb-ui-table.php:156 js/ai/admin-ai-chat.js:639
-#: js/ai/admin-ai-search.js:321 js/ai/admin-ai-training-data.js:1879
+#: includes/system/class-epkb-ui-table.php:156 js/ai/admin-ai-chat.js:625
+#: js/ai/admin-ai-search.js:321 js/ai/admin-ai-training-data.js:1948
 msgid "Delete Selected"
 msgstr ""
 
@@ -17718,12 +17880,12 @@ msgstr ""
 
 #: includes/system/class-epkb-ui-table.php:165
 #: includes/system/scripts-registration-admin.php:153
-#: js/ai/admin-ai-chat.js:891 js/ai/admin-ai-content-analysis-sync.js:946
+#: js/ai/admin-ai-chat.js:877 js/ai/admin-ai-content-analysis-sync.js:946
 #: js/ai/admin-ai-content-analysis-sync.js:957
 #: js/ai/admin-ai-content-analysis-table.js:2778 js/ai/admin-ai-search.js:500
 #: js/ai/admin-ai-sync.js:1142 js/ai/admin-ai-sync.js:1144
-#: js/ai/admin-ai-sync.js:1152 js/ai/admin-ai-training-data-table.js:1731
-#: js/ai/admin-ai-training-data.js:1112
+#: js/ai/admin-ai-sync.js:1152 js/ai/admin-ai-training-data-table.js:1799
+#: js/ai/admin-ai-training-data.js:1158
 msgid "of"
 msgstr ""
 
@@ -17946,15 +18108,15 @@ msgstr ""
 
 #: includes/system/scripts-registration-admin.php:172
 #: includes/system/scripts-registration-admin.php:179
-#: js/ai/admin-ai-training-data-table.js:1112
+#: js/ai/admin-ai-training-data-table.js:1185
 msgid "Canceled"
 msgstr ""
 
 #: includes/system/scripts-registration-admin.php:173
 #: includes/system/scripts-registration-admin.php:180
-#: js/ai/admin-ai-training-data-table.js:1107
-#: js/ai/admin-ai-training-data-table.js:1344
-#: js/ai/admin-ai-training-data.js:1282
+#: js/ai/admin-ai-training-data-table.js:1179
+#: js/ai/admin-ai-training-data-table.js:1416
+#: js/ai/admin-ai-training-data.js:1331
 msgid "Skipped"
 msgstr ""
 
@@ -18161,82 +18323,82 @@ msgstr ""
 msgid "Unable to connect. Please refresh the page and try again."
 msgstr ""
 
-#: includes/system/scripts-registration-public.php:234
+#: includes/system/scripts-registration-public.php:236
 msgid "Copy chat"
 msgstr ""
 
-#: includes/system/scripts-registration-public.php:235
+#: includes/system/scripts-registration-public.php:237
 msgid "Copied"
 msgstr ""
 
-#: includes/system/scripts-registration-public.php:236
+#: includes/system/scripts-registration-public.php:238
 msgid "Copy failed"
 msgstr ""
 
-#: includes/system/scripts-registration-public.php:239
+#: includes/system/scripts-registration-public.php:241
 msgid ""
 "Connecting you with a human agent now. Please provide your details below."
 msgstr ""
 
-#: includes/system/scripts-registration-public.php:240
+#: includes/system/scripts-registration-public.php:242
 msgid "Thanks! Our team will reach out via email shortly."
 msgstr ""
 
-#: includes/system/scripts-registration-public.php:241
+#: includes/system/scripts-registration-public.php:243
 msgid "Unable to submit your request. Please try again."
 msgstr ""
 
-#: includes/system/scripts-registration-public.php:244
+#: includes/system/scripts-registration-public.php:246
 msgid "First Name"
 msgstr ""
 
-#: includes/system/scripts-registration-public.php:246
-#: js/ai/admin-ai-chat.js:172
+#: includes/system/scripts-registration-public.php:248
+#: js/ai/admin-ai-chat.js:158
 msgid "Phone"
 msgstr ""
 
-#: includes/system/scripts-registration-public.php:251
+#: includes/system/scripts-registration-public.php:253
 msgid "Please enter your first name."
 msgstr ""
 
-#: includes/system/scripts-registration-public.php:252
+#: includes/system/scripts-registration-public.php:254
 msgid "Please enter your email."
 msgstr ""
 
-#: includes/system/scripts-registration-public.php:253
+#: includes/system/scripts-registration-public.php:255
 msgid "Please enter a valid email address."
 msgstr ""
 
-#: includes/system/scripts-registration-public.php:254
+#: includes/system/scripts-registration-public.php:256
 msgid "Please describe your issue."
 msgstr ""
 
-#: includes/system/scripts-registration-public.php:255
+#: includes/system/scripts-registration-public.php:257
 msgid "Helpful"
 msgstr ""
 
-#: includes/system/scripts-registration-public.php:256
+#: includes/system/scripts-registration-public.php:258
 msgid "Not helpful"
 msgstr ""
 
-#: includes/system/scripts-registration-public.php:259
+#: includes/system/scripts-registration-public.php:261
 msgid "Thanks for your feedback!"
 msgstr ""
 
-#: includes/system/scripts-registration-public.php:260
+#: includes/system/scripts-registration-public.php:262
 msgid "Try a different approach"
 msgstr ""
 
-#: includes/system/scripts-registration-public.php:261
+#: includes/system/scripts-registration-public.php:263
 msgid "Talk to a human"
 msgstr ""
 
-#: includes/system/scripts-registration-public.php:262
-#: includes/system/scripts-registration-public.php:263
+#: includes/system/scripts-registration-public.php:264
+#: includes/system/scripts-registration-public.php:265
 msgid "Could you tell me more about what you are looking for?"
 msgstr ""
 
-#: includes/system/scripts-registration-public.php:907
+#: includes/system/scripts-registration-public.php:909
 msgid "Open KB Frontend Editor"
 msgstr ""
 
@@ -18281,7 +18443,7 @@ msgid "New training data collection created"
 msgstr ""
 
 #: js/ai/admin-ai-app.js:515 js/ai/admin-ai-app.js:519
-#: js/ai/admin-ai-training-data.js:2461
+#: js/ai/admin-ai-training-data.js:2534
 msgid "Failed to create collection"
 msgstr ""
 
@@ -18293,256 +18455,248 @@ msgstr ""
 msgid "Reloading page..."
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:21 js/ai/admin-ai-chat.js:25
-msgid "Requires AI Features PRO"
-msgstr ""
-
-#: js/ai/admin-ai-chat.js:21
-msgid "with code"
-msgstr ""
-
-#: js/ai/admin-ai-chat.js:105 js/ai/admin-ai-chat.js:1143
+#: js/ai/admin-ai-chat.js:91 js/ai/admin-ai-chat.js:1129
 #, javascript-format
 msgid "Thumbs up (%d)"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:105 js/ai/admin-ai-chat.js:124
-#: js/ai/admin-ai-chat.js:1144
+#: js/ai/admin-ai-chat.js:91 js/ai/admin-ai-chat.js:110
+#: js/ai/admin-ai-chat.js:1130
 msgid "Thumbs up"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:110 js/ai/admin-ai-chat.js:1146
+#: js/ai/admin-ai-chat.js:96 js/ai/admin-ai-chat.js:1132
 #, javascript-format
 msgid "Thumbs down (%d)"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:110 js/ai/admin-ai-chat.js:124
-#: js/ai/admin-ai-chat.js:1147
+#: js/ai/admin-ai-chat.js:96 js/ai/admin-ai-chat.js:110
+#: js/ai/admin-ai-chat.js:1133
 msgid "Thumbs down"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:142
+#: js/ai/admin-ai-chat.js:128
 msgid "Contact an Agent clicked"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:148
+#: js/ai/admin-ai-chat.js:134
 msgid "Agent handover request submitted"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:180
+#: js/ai/admin-ai-chat.js:166
 msgid "Trigger"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:226
+#: js/ai/admin-ai-chat.js:212
 msgid "AI error recorded in this conversation"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:397 js/ai/admin-ai-chat.js:404
+#: js/ai/admin-ai-chat.js:383 js/ai/admin-ai-chat.js:390
 msgid "Are you sure you want to delete the selected conversations?"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:403
+#: js/ai/admin-ai-chat.js:389
 msgid "Delete Conversations"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:416
+#: js/ai/admin-ai-chat.js:402
 msgid "Deleting conversations..."
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:455
+#: js/ai/admin-ai-chat.js:441
 msgid "Conversations refreshed successfully"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:465
+#: js/ai/admin-ai-chat.js:451
 msgid "Archive Conversations"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:466
+#: js/ai/admin-ai-chat.js:452
 msgid "Are you sure you want to archive the selected conversations?"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:467 js/ai/admin-ai-chat.js:746
-#: js/ai/admin-ai-chat.js:747 js/ai/admin-ai-chat.js:1055
+#: js/ai/admin-ai-chat.js:453 js/ai/admin-ai-chat.js:732
+#: js/ai/admin-ai-chat.js:733 js/ai/admin-ai-chat.js:1041
 msgid "Archive"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:473
+#: js/ai/admin-ai-chat.js:459
 msgid "Archiving conversations..."
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:489
+#: js/ai/admin-ai-chat.js:475
 msgid "Restore Conversations"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:490
+#: js/ai/admin-ai-chat.js:476
 msgid "Are you sure you want to restore the selected conversations?"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:497
+#: js/ai/admin-ai-chat.js:483
 msgid "Restoring conversations..."
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:514
+#: js/ai/admin-ai-chat.js:500
 msgid "Agent handover request"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:550
+#: js/ai/admin-ai-chat.js:536
 msgid "Active"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:563
+#: js/ai/admin-ai-chat.js:549
 msgid "Archived"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:584
+#: js/ai/admin-ai-chat.js:570
 msgid "Search conversations..."
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:605 js/ai/admin-ai-content-analysis-table.js:2231
-#: js/ai/admin-ai-search.js:308 js/ai/admin-ai-training-data-table.js:1311
-#: js/ai/admin-ai-training-data-table.js:1449
+#: js/ai/admin-ai-chat.js:591 js/ai/admin-ai-content-analysis-table.js:2231
+#: js/ai/admin-ai-search.js:308 js/ai/admin-ai-training-data-table.js:1384
+#: js/ai/admin-ai-training-data-table.js:1517
 msgid "Refreshing..."
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:609 js/ai/admin-ai-content-analysis-table.js:2235
+#: js/ai/admin-ai-chat.js:595 js/ai/admin-ai-content-analysis-table.js:2235
 #: js/ai/admin-ai-search.js:312 js/ai/admin-ai-tools.js:667
 #: js/ai/admin-ai-tools.js:711 js/ai/admin-ai-tools.js:754
-#: js/ai/admin-ai-training-data-table.js:1313
-#: js/ai/admin-ai-training-data-table.js:1453
+#: js/ai/admin-ai-training-data-table.js:1386
+#: js/ai/admin-ai-training-data-table.js:1521
 msgid "Refresh"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:620
+#: js/ai/admin-ai-chat.js:606
 msgid "Archive Selected"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:630
+#: js/ai/admin-ai-chat.js:616
 msgid "Restore Selected"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:647
+#: js/ai/admin-ai-chat.js:633
 msgid "Loading conversations..."
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:653
+#: js/ai/admin-ai-chat.js:639
 msgid "No conversations found"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:684 js/ai/admin-ai-search.js:366
+#: js/ai/admin-ai-chat.js:670 js/ai/admin-ai-search.js:366
 msgid "Time"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:690
+#: js/ai/admin-ai-chat.js:676
 msgid "Conversation"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:691
+#: js/ai/admin-ai-chat.js:677
 msgid "Message Count"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:692 js/ai/admin-ai-chat.js:1106
+#: js/ai/admin-ai-chat.js:678 js/ai/admin-ai-chat.js:1092
 msgid "Agent Handover"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:814
+#: js/ai/admin-ai-chat.js:800
 msgid "The most recent AI request failed for this conversation"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:815
+#: js/ai/admin-ai-chat.js:801
 msgid "An earlier AI request failed during this conversation"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:817
+#: js/ai/admin-ai-chat.js:803
 msgid "Failed"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:817
+#: js/ai/admin-ai-chat.js:803
 msgid "Error Logged"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:844
+#: js/ai/admin-ai-chat.js:830
 msgid "Number of messages"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:869 js/ai/admin-ai-search.js:478
-#: js/ai/admin-ai-training-data-table.js:1707
+#: js/ai/admin-ai-chat.js:855 js/ai/admin-ai-search.js:478
+#: js/ai/admin-ai-training-data-table.js:1775
 msgid "Searching server for more results..."
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:918
+#: js/ai/admin-ai-chat.js:904
 msgid "Deleting conversation..."
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:941
+#: js/ai/admin-ai-chat.js:927
 msgid "Archiving conversation..."
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:951
+#: js/ai/admin-ai-chat.js:937
 msgid "Restoring conversation..."
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:968 js/ai/admin-ai-chat.js:1043
+#: js/ai/admin-ai-chat.js:954 js/ai/admin-ai-chat.js:1029
 msgid "Conversation Details"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:976
+#: js/ai/admin-ai-chat.js:962
 msgid "Select a conversation to view details"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:1084
+#: js/ai/admin-ai-chat.js:1070
 msgid "Conversation Summary"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:1129
+#: js/ai/admin-ai-chat.js:1115
 msgid "Full Conversation"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:1199
+#: js/ai/admin-ai-chat.js:1185
 msgid "AI Error"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:1232
+#: js/ai/admin-ai-chat.js:1218
 msgid "No messages in this conversation."
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:1354
+#: js/ai/admin-ai-chat.js:1340
 msgid "Collection"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:1460 js/ai/admin-ai-search.js:1526
+#: js/ai/admin-ai-chat.js:1448 js/ai/admin-ai-search.js:1526
 msgid "Are you sure you want to reset to default instructions?"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:1466 js/ai/admin-ai-search.js:1532
+#: js/ai/admin-ai-chat.js:1454 js/ai/admin-ai-search.js:1532
 msgid "Reset Instructions"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:1467 js/ai/admin-ai-search.js:1533
+#: js/ai/admin-ai-chat.js:1455 js/ai/admin-ai-search.js:1533
 msgid ""
 "Are you sure you want to reset to default instructions? Your custom "
 "instructions will be lost."
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:1480 js/ai/admin-ai-search.js:1136
+#: js/ai/admin-ai-chat.js:1468 js/ai/admin-ai-search.js:1136
 #: js/ai/admin-ai-search.js:1546
 msgid "Reset to Default"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:1652 js/ai/admin-ai-search.js:1612
+#: js/ai/admin-ai-chat.js:1642 js/ai/admin-ai-search.js:1612
 msgid "Training data issues detected"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:1653
+#: js/ai/admin-ai-chat.js:1643
 msgid ""
 "AI Chat cannot use the selected collection until these issues are fixed in "
 "Training Data."
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:2015
+#: js/ai/admin-ai-chat.js:2005
 msgid "Failed to load conversations"
 msgstr ""
 
-#: js/ai/admin-ai-chat.js:2244 js/ai/admin-ai-general-settings.js:618
+#: js/ai/admin-ai-chat.js:2244 js/ai/admin-ai-general-settings.js:605
 #: js/ai/admin-ai-search.js:2022
 msgid "Failed to save settings"
 msgstr ""
@@ -18580,7 +18734,7 @@ msgid "To view chat history, please enable AI Chat in the Settings tab."
 msgstr ""
 
 #: js/ai/admin-ai-chat.js:2478 js/ai/admin-ai-search.js:2195
-#: js/ai/admin-ai-util.js:1051 js/ai/admin-ai-util.js:1062
+#: js/ai/admin-ai-util.js:1065 js/ai/admin-ai-util.js:1076
 msgid "Go to Settings"
 msgstr ""
 
@@ -19022,7 +19176,7 @@ msgid "error"
 msgstr ""
 
 #: js/ai/admin-ai-content-analysis-sync.js:952 js/ai/admin-ai-sync.js:1149
-#: js/ai/admin-ai-training-data.js:1141
+#: js/ai/admin-ai-training-data.js:1187
 msgid "errors"
 msgstr ""
 
@@ -19043,24 +19197,24 @@ msgid "Failed to fetch analysis data"
 msgstr ""
 
 #: js/ai/admin-ai-content-analysis-table.js:1259
-#: js/ai/admin-ai-training-data-table.js:712
+#: js/ai/admin-ai-training-data-table.js:756
 msgid "Data refreshed successfully"
 msgstr ""
 
 #: js/ai/admin-ai-content-analysis-table.js:1267
-#: js/ai/admin-ai-training-data-table.js:720
+#: js/ai/admin-ai-training-data-table.js:764
 msgid "Delete Selected Items"
 msgstr ""
 
 #: js/ai/admin-ai-content-analysis-table.js:1268
-#: js/ai/admin-ai-training-data-table.js:721
-#: js/ai/admin-ai-training-data-table.js:1967
+#: js/ai/admin-ai-training-data-table.js:765
+#: js/ai/admin-ai-training-data-table.js:2035
 msgid "Are you sure you want to delete the selected items?"
 msgstr ""
 
 #: js/ai/admin-ai-content-analysis-table.js:1279
-#: js/ai/admin-ai-training-data-table.js:739
-#: js/ai/admin-ai-training-data-table.js:1987
+#: js/ai/admin-ai-training-data-table.js:783
+#: js/ai/admin-ai-training-data-table.js:2055
 msgid "Items deleted successfully"
 msgstr ""
 
@@ -19095,10 +19249,10 @@ msgstr ""
 #: js/ai/admin-ai-content-analysis-table.js:2309
 #: js/ai/admin-ai-content-analysis-table.js:2329
 #: js/ai/admin-ai-content-analysis-table.js:2349
-#: js/ai/admin-ai-training-data-table.js:1511
-#: js/ai/admin-ai-training-data-table.js:1512
-#: js/ai/admin-ai-training-data-table.js:1567
-#: js/ai/admin-ai-training-data-table.js:1568
+#: js/ai/admin-ai-training-data-table.js:1579
+#: js/ai/admin-ai-training-data-table.js:1580
+#: js/ai/admin-ai-training-data-table.js:1635
+#: js/ai/admin-ai-training-data-table.js:1636
 msgid "Sort"
 msgstr ""
 
@@ -19223,7 +19377,7 @@ msgid "Score below 80%"
 msgstr ""
 
 #: js/ai/admin-ai-content-analysis.js:611
-#: js/ai/admin-ai-training-data-table.js:1111
+#: js/ai/admin-ai-training-data-table.js:1184
 msgid "Completed"
 msgstr ""
 
@@ -19322,73 +19476,73 @@ msgstr ""
 msgid "AI Feature Plugin"
 msgstr ""
 
-#: js/ai/admin-ai-general-settings.js:54
+#: js/ai/admin-ai-general-settings.js:55
 msgid ""
 "This does not look like a typical OpenAI API key (usually starts with \"sk-"
 "\"). You can still save — double-check that you pasted the correct key."
 msgstr ""
 
-#: js/ai/admin-ai-general-settings.js:57
+#: js/ai/admin-ai-general-settings.js:58
 msgid ""
 "This does not look like a typical Google Gemini API key (usually starts with "
 "\"AQ.\" or \"AIzaSy\"). You can still save — double-check that you pasted "
 "the correct key."
 msgstr ""
 
-#: js/ai/admin-ai-general-settings.js:292
+#: js/ai/admin-ai-general-settings.js:293
 msgid "Sending..."
 msgstr ""
 
-#: js/ai/admin-ai-general-settings.js:314
+#: js/ai/admin-ai-general-settings.js:315
 msgid "Test email sent successfully"
 msgstr ""
 
-#: js/ai/admin-ai-general-settings.js:316
-#: js/ai/admin-ai-general-settings.js:319
+#: js/ai/admin-ai-general-settings.js:317
+#: js/ai/admin-ai-general-settings.js:320
 msgid "Failed to send test email"
 msgstr ""
 
-#: js/ai/admin-ai-general-settings.js:324
+#: js/ai/admin-ai-general-settings.js:325
 msgid "Failed to send test email. Please check your connection."
 msgstr ""
 
-#: js/ai/admin-ai-general-settings.js:638
+#: js/ai/admin-ai-general-settings.js:625
 msgid "Change AI Provider?"
 msgstr ""
 
-#: js/ai/admin-ai-general-settings.js:647
+#: js/ai/admin-ai-general-settings.js:634
 msgid "Before you switch:"
 msgstr ""
 
-#: js/ai/admin-ai-general-settings.js:653
+#: js/ai/admin-ai-general-settings.js:640
 msgid "Read the Switching AI Providers guide →"
 msgstr ""
 
-#: js/ai/admin-ai-general-settings.js:655
+#: js/ai/admin-ai-general-settings.js:642
 msgid "Switching AI providers will affect your AI Search and AI Chat settings:"
 msgstr ""
 
-#: js/ai/admin-ai-general-settings.js:657
+#: js/ai/admin-ai-general-settings.js:644
 msgid ""
 "Training Data Collections are provider-specific and do not transfer between "
 "providers."
 msgstr ""
 
-#: js/ai/admin-ai-general-settings.js:658
+#: js/ai/admin-ai-general-settings.js:645
 msgid "You will need to create and train new collections for the new provider."
 msgstr ""
 
-#: js/ai/admin-ai-general-settings.js:659
+#: js/ai/admin-ai-general-settings.js:646
 msgid ""
 "AI Search and AI Chat will only show collections for the selected provider."
 msgstr ""
 
-#: js/ai/admin-ai-general-settings.js:660
+#: js/ai/admin-ai-general-settings.js:647
 msgid ""
 "Your existing collections will be preserved and available if you switch back."
 msgstr ""
 
-#: js/ai/admin-ai-general-settings.js:671
+#: js/ai/admin-ai-general-settings.js:658
 msgid "Change Provider"
 msgstr ""
 
@@ -19639,16 +19793,16 @@ msgid ""
 "API key is required to sync content. Please configure it in General Settings."
 msgstr ""
 
-#: js/ai/admin-ai-sync.js:1019 js/ai/admin-ai-training-data-table.js:1105
-#: js/ai/admin-ai-training-data-table.js:1347
-#: js/ai/admin-ai-training-data.js:1281
+#: js/ai/admin-ai-sync.js:1019 js/ai/admin-ai-training-data-table.js:1177
+#: js/ai/admin-ai-training-data-table.js:1419
+#: js/ai/admin-ai-training-data.js:1330
 msgid "Outdated"
 msgstr ""
 
-#: js/ai/admin-ai-sync.js:1020 js/ai/admin-ai-training-data-table.js:1103
-#: js/ai/admin-ai-training-data-table.js:1348
-#: js/ai/admin-ai-training-data.js:1279
-msgid "Added"
+#: js/ai/admin-ai-sync.js:1020 js/ai/admin-ai-training-data-table.js:1175
+#: js/ai/admin-ai-training-data-table.js:1420
+#: js/ai/admin-ai-training-data.js:1328
+msgid "First Upload"
 msgstr ""
 
 #: js/ai/admin-ai-sync.js:1030
@@ -19845,8 +19999,8 @@ msgstr ""
 msgid "Status:"
 msgstr ""
 
-#: js/ai/admin-ai-tools.js:573 js/ai/admin-ai-training-data-table.js:2201
-msgid "Added:"
+#: js/ai/admin-ai-tools.js:573
+msgid "First Upload:"
 msgstr ""
 
 #: js/ai/admin-ai-tools.js:578
@@ -19991,7 +20145,7 @@ msgid "View and manage notes and PDFs (opens in new tab)"
 msgstr ""
 
 #: js/ai/admin-ai-training-data-notes.js:231
-#: js/ai/admin-ai-training-data-table.js:1430
+#: js/ai/admin-ai-training-data-table.js:1498
 msgid "Manage Notes and PDFs"
 msgstr ""
 
@@ -20016,8 +20170,8 @@ msgid "Enter note content..."
 msgstr ""
 
 #: js/ai/admin-ai-training-data-notes.js:303
-#: js/ai/admin-ai-training-data-table.js:2127
-#: js/ai/admin-ai-training-data.js:1921
+#: js/ai/admin-ai-training-data-table.js:2195
+#: js/ai/admin-ai-training-data.js:1990
 msgid "Deleting..."
 msgstr ""
 
@@ -20031,700 +20185,756 @@ msgid "Add Notes and PDFs"
 msgstr ""
 
 #: js/ai/admin-ai-training-data-notes.js:360
-#: js/ai/admin-ai-training-data.js:1420 js/ai/admin-ai-training-data.js:1471
-msgid "added"
+#: js/ai/admin-ai-training-data.js:1510
+#, javascript-format
+msgid "%s in collection"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:650
+#: js/ai/admin-ai-training-data-table.js:691
 msgid "Failed to load training data"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:757
-#: js/ai/admin-ai-training-data-table.js:1996
+#: js/ai/admin-ai-training-data-table.js:801
+#: js/ai/admin-ai-training-data-table.js:2064
 msgid "Failed to delete items"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:976
+#: js/ai/admin-ai-training-data-table.js:1048
 msgid "Sync failed"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:1108
-#: js/ai/admin-ai-training-data-table.js:1345
+#: js/ai/admin-ai-training-data-table.js:1180
+#: js/ai/admin-ai-training-data-table.js:1417
 msgid "Removing"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:1110
-#: js/ai/admin-ai-training-data-table.js:1397
+#: js/ai/admin-ai-training-data-table.js:1183
+#: js/ai/admin-ai-training-data-table.js:1465
 msgid "Syncing"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:1262
-#: js/ai/admin-ai-training-data.js:1239
+#: js/ai/admin-ai-training-data-table.js:1335
+#: js/ai/admin-ai-training-data.js:1285
 msgid "How to get started"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:1272
+#: js/ai/admin-ai-training-data-table.js:1345
 msgid "Pick the content types to include."
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:1280
+#: js/ai/admin-ai-training-data-table.js:1353
 msgid "Select items in the table, then sync them."
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:1286
-#: js/ai/admin-ai-training-data.js:1222 js/ai/admin-ai-training-data.js:1314
+#: js/ai/admin-ai-training-data-table.js:1359
+#: js/ai/admin-ai-training-data.js:1268 js/ai/admin-ai-training-data.js:1363
 msgid "Other Actions"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:1288
+#: js/ai/admin-ai-training-data-table.js:1361
 msgid "Rename the collection or delete items."
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:1294
+#: js/ai/admin-ai-training-data-table.js:1367
 msgid "Tip: Start with a small set to test the flow."
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:1342
+#: js/ai/admin-ai-training-data-table.js:1414
 msgid "Sync"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:1397
+#: js/ai/admin-ai-training-data-table.js:1465
 msgid "Sync Complete"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:1414
+#: js/ai/admin-ai-training-data-table.js:1482
 msgid "Search by title, type, URL, or ID..."
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:1466
+#: js/ai/admin-ai-training-data-table.js:1534
 msgid "Preparing sync..."
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:1466
+#: js/ai/admin-ai-training-data-table.js:1534
 msgid "Loading training data..."
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:1522
+#: js/ai/admin-ai-training-data-table.js:1590
 msgid "Type"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:1584
+#: js/ai/admin-ai-training-data-table.js:1652
 msgid "No training data found"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:1673
+#: js/ai/admin-ai-training-data-table.js:1741
 msgid "Edit note"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:1674
+#: js/ai/admin-ai-training-data-table.js:1742
 msgid "View Error"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:1675
+#: js/ai/admin-ai-training-data-table.js:1743
 msgid "View Info"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:1675
+#: js/ai/admin-ai-training-data-table.js:1743
 msgid "View content"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:1781
+#: js/ai/admin-ai-training-data-table.js:1849
 msgid "Failed to submit report."
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:1786
+#: js/ai/admin-ai-training-data-table.js:1854
 msgid "An error occurred. Please try again."
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:1798
+#: js/ai/admin-ai-training-data-table.js:1866
 msgid "Submit this issue if you need help:"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:1802
+#: js/ai/admin-ai-training-data-table.js:1870
 msgid "Your email (optional)"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:1812
+#: js/ai/admin-ai-training-data-table.js:1880
 msgid "Submit to Us"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:1877
-#: js/ai/admin-ai-training-data-table.js:1934
-#: js/ai/admin-ai-training-data-table.js:1949
+#: js/ai/admin-ai-training-data-table.js:1945
+#: js/ai/admin-ai-training-data-table.js:2002
+#: js/ai/admin-ai-training-data-table.js:2017
 msgid "Error Details"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:1943
-#: js/ai/admin-ai-training-data-table.js:1951
+#: js/ai/admin-ai-training-data-table.js:2011
+#: js/ai/admin-ai-training-data-table.js:2019
 msgid "Failed to load content"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:1966
+#: js/ai/admin-ai-training-data-table.js:2034
 msgid "Delete Items"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:2050
+#: js/ai/admin-ai-training-data-table.js:2118
 msgid "Post ID:"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:2072
+#: js/ai/admin-ai-training-data-table.js:2140
 msgid "Loading content..."
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:2086
+#: js/ai/admin-ai-training-data-table.js:2154
 msgid "Content Processing Warning"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:2089
+#: js/ai/admin-ai-training-data-table.js:2157
 msgid ""
 "The HTML content of this post produced empty text after processing. This "
 "usually means the post contains only non-text elements (scripts, styles, "
 "embeds, etc.). The original HTML is shown below for inspection."
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:2093
+#: js/ai/admin-ai-training-data-table.js:2161
 msgid "Original HTML Content"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:2097
-#: js/ai/admin-ai-training-data-table.js:2306
+#: js/ai/admin-ai-training-data-table.js:2165
+#: js/ai/admin-ai-training-data-table.js:2374
 msgid "No content available"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:2111
+#: js/ai/admin-ai-training-data-table.js:2179
 msgid "Error Processing Content"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:2127
+#: js/ai/admin-ai-training-data-table.js:2195
 msgid "Delete from Training Data"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:2148
+#: js/ai/admin-ai-training-data-table.js:2216
 msgid "File Name:"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:2150
+#: js/ai/admin-ai-training-data-table.js:2218
 msgid "Unknown file"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:2153
+#: js/ai/admin-ai-training-data-table.js:2221
 msgid "Stored as:"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:2155
+#: js/ai/admin-ai-training-data-table.js:2223
 msgid "HTML"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:2155
+#: js/ai/admin-ai-training-data-table.js:2223
 msgid "PDF"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:2162
+#: js/ai/admin-ai-training-data-table.js:2230
 msgid "Original PDF:"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:2171
+#: js/ai/admin-ai-training-data-table.js:2239
 msgid "Open PDF"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:2177
+#: js/ai/admin-ai-training-data-table.js:2245
 msgid ""
 "If this stored URL no longer works, the original PDF is no longer available "
 "from this training data record."
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:2183
+#: js/ai/admin-ai-training-data-table.js:2251
 msgid ""
 "No original URL is stored for this upload. Only the saved file information "
 "is available here."
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:2187
+#: js/ai/admin-ai-training-data-table.js:2255
 msgid "Provider:"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:2194
+#: js/ai/admin-ai-training-data-table.js:2262
 msgid "AI File ID:"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:2208
+#: js/ai/admin-ai-training-data-table.js:2269
+msgid "Added:"
+msgstr ""
+
+#: js/ai/admin-ai-training-data-table.js:2276
 msgid "Last Synced:"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:2230
+#: js/ai/admin-ai-training-data-table.js:2298
 msgid "AI-Ready Content"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:2239
+#: js/ai/admin-ai-training-data-table.js:2307
 msgid "Original Content"
 msgstr ""
 
-#: js/ai/admin-ai-training-data-table.js:2264
+#: js/ai/admin-ai-training-data-table.js:2332
 msgid "No AI-ready content available"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:376
+#: js/ai/admin-ai-training-data.js:241
+#, javascript-format
+msgid "%s not in collection"
+msgstr ""
+
+#: js/ai/admin-ai-training-data.js:375
 msgid "Failed to load available items"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:433
+#: js/ai/admin-ai-training-data.js:444
 msgid "Please select one content type first"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:438
+#: js/ai/admin-ai-training-data.js:449
 msgid "Please select at least one item to add"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:454 js/ai/admin-ai-training-data.js:1051
+#: js/ai/admin-ai-training-data.js:465 js/ai/admin-ai-training-data.js:1097
 msgid "Data added successfully"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:466
+#: js/ai/admin-ai-training-data.js:477
 msgid "Failed to add selected items"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:477 js/ai/admin-ai-training-data.js:1417
-msgid "available"
-msgstr ""
-
-#: js/ai/admin-ai-training-data.js:486 js/ai/admin-ai-training-data.js:1506
+#: js/ai/admin-ai-training-data.js:497
 msgid "Select Individual Items"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:495
+#: js/ai/admin-ai-training-data.js:506
 msgid ""
 "Choose one content type, then select the individual items you want to add to "
 "this collection."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:499
+#: js/ai/admin-ai-training-data.js:510
 msgid "Content Type"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:501
+#: js/ai/admin-ai-training-data.js:512
 msgid "No content types are currently available."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:521
+#: js/ai/admin-ai-training-data.js:532
 msgid "Select a content type to load its available items."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:525
+#: js/ai/admin-ai-training-data.js:536
 msgid "Loading available items..."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:528
+#: js/ai/admin-ai-training-data.js:539
 msgid "Unable to load the available items for this content type."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:556
+#: js/ai/admin-ai-training-data.js:567
 msgid "Search by name"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:566
+#: js/ai/admin-ai-training-data.js:577
 msgid "Select All"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:572
+#: js/ai/admin-ai-training-data.js:583
 msgid "Clear All"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:578
+#: js/ai/admin-ai-training-data.js:589
 msgid "No available items were found for this content type."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:579
+#: js/ai/admin-ai-training-data.js:590
 msgid "No items match the current filters."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:614
+#: js/ai/admin-ai-training-data.js:625
 msgid "Adding Items..."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:614
+#: js/ai/admin-ai-training-data.js:625
 msgid "Add Selected Items"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:634
+#: js/ai/admin-ai-training-data.js:645
 msgid "Cannot change actions while sync is in progress"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:635
+#: js/ai/admin-ai-training-data.js:646
 msgid "Cannot change actions while validation is in progress"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:836
+#: js/ai/admin-ai-training-data.js:849
 msgid "Checking available WordPress items..."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:849
+#: js/ai/admin-ai-training-data.js:862
 msgid "Unable to load available WordPress items"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:851
+#: js/ai/admin-ai-training-data.js:864
 msgid "Click Refresh to try again."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:870
+#: js/ai/admin-ai-training-data.js:883
 #, javascript-format
-msgid "Available WordPress items to add: %s"
+msgid "Items not in collection: %s"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:872
-msgid "Created in WordPress and not yet added to this collection."
+#: js/ai/admin-ai-training-data.js:885
+msgid "Published items of content types already in this collection."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:905
+#: js/ai/admin-ai-training-data.js:895 js/ai/admin-ai-training-data.js:1540
+msgid "Select items"
+msgstr ""
+
+#: js/ai/admin-ai-training-data.js:920
 msgid "Collection name updated successfully"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:915
+#: js/ai/admin-ai-training-data.js:930
 msgid "Failed to update collection name"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:988 js/ai/admin-ai-training-data.js:1921
+#: js/ai/admin-ai-training-data.js:957
+msgid "Auto-sync settings saved"
+msgstr ""
+
+#: js/ai/admin-ai-training-data.js:961
+msgid "Failed to save auto-sync settings"
+msgstr ""
+
+#: js/ai/admin-ai-training-data.js:1034 js/ai/admin-ai-training-data.js:1990
 msgid "Delete Collection"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:989
+#: js/ai/admin-ai-training-data.js:1035
 msgid "Are you sure you want to delete this collection?"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:989
+#: js/ai/admin-ai-training-data.js:1035
 msgid "Type the collection name to confirm:"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:994 js/ai/admin-ai-training-data.js:1801
+#: js/ai/admin-ai-training-data.js:1040 js/ai/admin-ai-training-data.js:1870
 msgid "Enter collection name"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1011
+#: js/ai/admin-ai-training-data.js:1057
 msgid "Collection deleted successfully"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1026
+#: js/ai/admin-ai-training-data.js:1072
 msgid "Failed to delete collection"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1035
+#: js/ai/admin-ai-training-data.js:1081
 msgid "Please select at least one data type"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1069
+#: js/ai/admin-ai-training-data.js:1115
 msgid "Failed to add data"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1109
+#: js/ai/admin-ai-training-data.js:1155
 msgid "Checking AI store for orphaned files..."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1112
+#: js/ai/admin-ai-training-data.js:1158
 msgid "Verifying"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1112
+#: js/ai/admin-ai-training-data.js:1158
 msgid "items"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1116
+#: js/ai/admin-ai-training-data.js:1162
 msgid "Verification complete:"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1118
+#: js/ai/admin-ai-training-data.js:1164
 msgid "marked outdated"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1123
+#: js/ai/admin-ai-training-data.js:1169
 msgid "WordPress items"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1126
+#: js/ai/admin-ai-training-data.js:1172
 msgid "PDFs"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1129
+#: js/ai/admin-ai-training-data.js:1175
 msgid "AI Notes"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1132
+#: js/ai/admin-ai-training-data.js:1178
 msgid "other files"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1135
+#: js/ai/admin-ai-training-data.js:1181
 msgid "orphan files removed from AI store"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1144
+#: js/ai/admin-ai-training-data.js:1190
 msgid "Run sync to re-upload outdated items."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1161
+#: js/ai/admin-ai-training-data.js:1207
 msgid "Choose an Action"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1205
+#: js/ai/admin-ai-training-data.js:1251
 msgid "Validate & Fix"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1251
+#: js/ai/admin-ai-training-data.js:1297
 msgid ""
 "Choose content types (KB Articles, Posts, Pages) to load into the table. "
 "This does not send anything to AI yet."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1253
+#: js/ai/admin-ai-training-data.js:1299
 msgid ""
 "To exclude specific items, search for them in the table, select them, then "
 "use Other Actions > Delete Selected."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1262
+#: js/ai/admin-ai-training-data.js:1308
 msgid ""
 "Select items from the table and send them to train the AI. Use the status "
 "tabs to filter, then select all and send."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1268
+#: js/ai/admin-ai-training-data.js:1314
 msgid "Keep Content in Sync"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1270
+#: js/ai/admin-ai-training-data.js:1316
 msgid ""
 "When you edit content on your site, its status changes to \"Outdated\". "
 "Filter by Outdated, select, and re-send to update the AI."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1275
+#: js/ai/admin-ai-training-data.js:1318
+msgid ""
+"Or turn on Auto-Sync for this collection under Send Data to AI (PRO) to send "
+"new and edited content automatically."
+msgstr ""
+
+#: js/ai/admin-ai-training-data.js:1324
 msgid "Statuses"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1278
+#: js/ai/admin-ai-training-data.js:1327
 msgid "In the table but not yet sent to AI."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1279
-msgid "Sent to AI successfully."
+#: js/ai/admin-ai-training-data.js:1328
+msgid "Sent to AI successfully for the first time."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1280
+#: js/ai/admin-ai-training-data.js:1329
 msgid "Re-sent after changes."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1281
+#: js/ai/admin-ai-training-data.js:1330
 msgid "Content changed since last sync. Re-send to update."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1282
+#: js/ai/admin-ai-training-data.js:1331
 msgid ""
 "Could not be synced because the content is empty or the source no longer "
 "exists."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1283
+#: js/ai/admin-ai-training-data.js:1332
 msgid ""
 "Sync failed. Re-send to retry. Check the content exists and is not empty."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1312 js/ai/admin-ai-training-data.js:1769
+#: js/ai/admin-ai-training-data.js:1361 js/ai/admin-ai-training-data.js:1838
 msgid "Validate & Fix Synced Items"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1349
+#: js/ai/admin-ai-training-data.js:1398
 msgid ""
 "Choose which content types you want to include in your AI training data."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1350
+#: js/ai/admin-ai-training-data.js:1399
 msgid ""
 "Only Published content is included. Drafts, Private, and Pending posts are "
 "not available for AI training."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1373
+#: js/ai/admin-ai-training-data.js:1422
 msgid "Access Manager Notice"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1374
+#: js/ai/admin-ai-training-data.js:1423
 msgid ""
 "Only publicly accessible articles can be uploaded to AI. Articles with "
 "access restrictions will not be included in the training data."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1382 js/ai/admin-ai-training-data.js:1387
+#: js/ai/admin-ai-training-data.js:1431 js/ai/admin-ai-training-data.js:1436
 msgid "Loading content types..."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1394
+#: js/ai/admin-ai-training-data.js:1443
 msgid "No content types available."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1424
+#: js/ai/admin-ai-training-data.js:1463
 msgid "excluded"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1432
+#: js/ai/admin-ai-training-data.js:1471
 msgid "All eligible items already added to collection"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1440
+#: js/ai/admin-ai-training-data.js:1479
 msgid "No eligible content"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1443
+#: js/ai/admin-ai-training-data.js:1482
 #, javascript-format
 msgid "No articles for %s found. First create and publish articles."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1445
+#: js/ai/admin-ai-training-data.js:1484
 #, javascript-format
 msgid "No %s found. First create and publish %s."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1463
+#: js/ai/admin-ai-training-data.js:1502
 msgid "Already in Collection"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1464
-msgid "These content types have been added"
+#: js/ai/admin-ai-training-data.js:1503
+msgid "Content types with items in this collection"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1477 js/ai/admin-ai-training-data.js:1516
+#: js/ai/admin-ai-training-data.js:1516 js/ai/admin-ai-training-data.js:1549
 msgid "Available to Add"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1478
+#: js/ai/admin-ai-training-data.js:1517
 msgid "Select items to include in training data"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1519
+#: js/ai/admin-ai-training-data.js:1552
 msgid "All available content types have been added."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1524
+#: js/ai/admin-ai-training-data.js:1557
 msgid "No Content Available"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1525
+#: js/ai/admin-ai-training-data.js:1558
 msgid "Create and publish content first"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1554
+#: js/ai/admin-ai-training-data.js:1587
 msgid "Requires AI Pro"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1589
+#: js/ai/admin-ai-training-data.js:1623
 msgid "Adding Data..."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1589
+#: js/ai/admin-ai-training-data.js:1623
 msgid "Add Data"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1666
+#: js/ai/admin-ai-training-data.js:1700
 msgid ""
 "Select items from the table and choose a sync method to update your AI "
 "training data."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1673
+#: js/ai/admin-ai-training-data.js:1707
+msgid "Auto-Sync applies to this Data Collection only."
+msgstr ""
+
+#: js/ai/admin-ai-training-data.js:1709
+msgid "Update AI Features PRO to use auto-sync"
+msgstr ""
+
+#: js/ai/admin-ai-training-data.js:1719
+msgid "Send updates to AI automatically"
+msgstr ""
+
+#: js/ai/admin-ai-training-data.js:1721
+msgid ""
+"Content of this collection that is waiting to be sent (the Pending tab) is "
+"sent to AI in the background, including content you edit from now on."
+msgstr ""
+
+#: js/ai/admin-ai-training-data.js:1733
+msgid ""
+"Newly published content is added to this collection and sent to AI when the "
+"collection already holds content of the same type, for example articles or "
+"pages."
+msgstr ""
+
+#: js/ai/admin-ai-training-data.js:1734
+msgid ""
+"WP Cron is disabled on this site. Auto-sync needs WP Cron or an external "
+"cron job."
+msgstr ""
+
+#: js/ai/admin-ai-training-data.js:1742
 msgid ""
 "Run an extra validation pass to make sure the local database and the AI "
 "store stay in sync. If a file is missing from the AI store, it will be "
 "marked as outdated so it can be re-sent."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1676
+#: js/ai/admin-ai-training-data.js:1745
 msgid ""
-"This checks Added and Updated items already tracked in this collection and "
-"removes orphaned WordPress items, PDFs, and AI Notes found only in the AI "
-"store. No local database items are deleted."
+"This checks items in this collection with the status First Upload or Updated "
+"and removes orphaned WordPress items, PDFs, and AI Notes found only in the "
+"AI store. No local database items are deleted."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1697
+#: js/ai/admin-ai-training-data.js:1766
 msgid "Collection:"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1702
+#: js/ai/admin-ai-training-data.js:1771
 msgid "synced items ready to validate"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1717
+#: js/ai/admin-ai-training-data.js:1786
 msgid ""
-"No Added or Updated items are available yet. Validation can still remove "
-"orphaned WordPress items, PDFs, and AI Notes left only in the AI store."
+"No items have the status First Upload or Updated yet. Validation can still "
+"remove orphaned WordPress items, PDFs, and AI Notes left only in the AI "
+"store."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1737
+#: js/ai/admin-ai-training-data.js:1806
 msgid "Cancel Verify"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1769
+#: js/ai/admin-ai-training-data.js:1838
 msgid "Validation in Progress..."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1776
+#: js/ai/admin-ai-training-data.js:1845
 msgid "Manage your collection settings and data."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1783
+#: js/ai/admin-ai-training-data.js:1852
 msgid "Collection Name"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1821
+#: js/ai/admin-ai-training-data.js:1890
 msgid "Change the display name for this collection."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1866
+#: js/ai/admin-ai-training-data.js:1935
 msgid "Unable to delete items. Please refresh the page and try again."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1884
+#: js/ai/admin-ai-training-data.js:1953
 msgid "Selected Records"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1890
+#: js/ai/admin-ai-training-data.js:1959
 msgid "Delete the selected training data items from this collection."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1926
+#: js/ai/admin-ai-training-data.js:1995
 msgid "This will permanently delete all training data in this collection."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:1996
+#: js/ai/admin-ai-training-data.js:2066
 msgid "Note added successfully"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:2006
+#: js/ai/admin-ai-training-data.js:2076
 msgid ""
 "AI Features Pro is not properly configured. Please ensure the plugin is "
 "activated."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:2008
+#: js/ai/admin-ai-training-data.js:2078
 msgid "Failed to save note"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:2417
+#: js/ai/admin-ai-training-data.js:2490
 msgid "Unable to determine next collection ID"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:2423
+#: js/ai/admin-ai-training-data.js:2496
 msgid "Creating new collection..."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:2441
+#: js/ai/admin-ai-training-data.js:2514
 msgid "Collection created successfully"
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:2507
+#: js/ai/admin-ai-training-data.js:2580
 msgid "Sync in progress. Please wait..."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:2531
+#: js/ai/admin-ai-training-data.js:2604
 msgid "No collections available. Click \"Add New\" to create one."
 msgstr ""
 
-#: js/ai/admin-ai-training-data.js:2543
+#: js/ai/admin-ai-training-data.js:2616
 msgid "No training data configuration available."
 msgstr ""
 
@@ -20740,37 +20950,45 @@ msgstr ""
 msgid "An unexpected error occurred. Please try again."
 msgstr ""
 
-#: js/ai/admin-ai-util.js:668
+#: js/ai/admin-ai-util.js:512 js/ai/admin-ai-util.js:516
+msgid "Requires AI Features PRO"
+msgstr ""
+
+#: js/ai/admin-ai-util.js:512
+msgid "with code"
+msgstr ""
+
+#: js/ai/admin-ai-util.js:682
 msgid "Confirm Action"
 msgstr ""
 
-#: js/ai/admin-ai-util.js:669
+#: js/ai/admin-ai-util.js:683
 msgid "Are you sure you want to proceed?"
 msgstr ""
 
-#: js/ai/admin-ai-util.js:670
+#: js/ai/admin-ai-util.js:684
 msgid "Confirm"
 msgstr ""
 
-#: js/ai/admin-ai-util.js:995
+#: js/ai/admin-ai-util.js:1009
 msgid "Setup Steps"
 msgstr ""
 
-#: js/ai/admin-ai-util.js:1104
+#: js/ai/admin-ai-util.js:1118
 msgid ""
 "To use AI features, please configure your API key and accept the data "
 "privacy agreement in General Settings."
 msgstr ""
 
-#: js/ai/admin-ai-util.js:1188
+#: js/ai/admin-ai-util.js:1202
 msgid "Session Expired"
 msgstr ""
 
-#: js/ai/admin-ai-util.js:1190
+#: js/ai/admin-ai-util.js:1204
 msgid "Refresh Page"
 msgstr ""
 
-#: js/ai/admin-ai-util.js:1314
+#: js/ai/admin-ai-util.js:1328
 msgid "No results found"
 msgstr ""
 

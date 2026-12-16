@@ -282,6 +282,24 @@ class EPKB_AI_Chat_Tab {
 					'value' => $widget_config['ai_message_background_color'],
 					'description' => __( 'Background color of AI response message bubbles', 'echo-knowledge-base' )
 				),
+
+				// Launcher Position
+				'launcher_horizontal_offset' => array(
+					'type' => 'number',
+					'label' => __( 'Launcher Horizontal Offset (px)', 'echo-knowledge-base' ),
+					'value' => $widget_config['launcher_horizontal_offset'],
+					'min' => 0,
+					'max' => 500,
+					'description' => __( 'Distance between the floating chat button and the side of the screen. Increase it to keep the button clear of other floating elements.', 'echo-knowledge-base' )
+				),
+				'launcher_vertical_offset' => array(
+					'type' => 'number',
+					'label' => __( 'Launcher Vertical Offset (px)', 'echo-knowledge-base' ),
+					'value' => $widget_config['launcher_vertical_offset'],
+					'min' => 0,
+					'max' => 300,
+					'description' => __( 'Distance between the floating chat button and the bottom of the screen.', 'echo-knowledge-base' )
+				),
 				
 				// Reset Button
 				'reset_widget_settings' => array(
@@ -388,6 +406,31 @@ class EPKB_AI_Chat_Tab {
 				'options' => $wp_roles_options,
 				'pro_feature' => ! $has_ai_features_pro,
 				'field_class' => 'epkb-ai-chat-access-roles',
+			);
+
+			// Optional overrides of the global chat texts for this location
+			$tab_fields["ai_chat_location_header_title{$suffix}"] = array(
+				'type' => 'text',
+				'label' => __( 'Widget Header Title', 'echo-knowledge-base' ),
+				'value' => $ai_config["ai_chat_location_header_title{$suffix}"],
+				'description' => __( 'Leave empty to use the Widget Header Title from Chat Widget Appearance.', 'echo-knowledge-base' ),
+				'pro_feature' => ! $has_ai_features_pro
+			);
+			$tab_fields["ai_chat_location_welcome_message{$suffix}"] = array(
+				'type' => 'textarea',
+				'label' => __( 'Welcome Message', 'echo-knowledge-base' ),
+				'value' => $ai_config["ai_chat_location_welcome_message{$suffix}"],
+				'description' => __( 'Leave empty to use the Welcome Message from Chat Widget Appearance.', 'echo-knowledge-base' ),
+				'rows' => 3,
+				'pro_feature' => ! $has_ai_features_pro
+			);
+			$tab_fields["ai_chat_location_instructions{$suffix}"] = array(
+				'type' => 'textarea',
+				'label' => __( 'AI Chat Instructions', 'echo-knowledge-base' ),
+				'value' => $ai_config["ai_chat_location_instructions{$suffix}"],
+				'description' => __( 'These instructions replace the global AI Chat Instructions for this location. Leave empty to use the global instructions.', 'echo-knowledge-base' ),
+				'rows' => 8,
+				'pro_feature' => ! $has_ai_features_pro
 			);
 
 			$location_tabs[$tab_id] = array(

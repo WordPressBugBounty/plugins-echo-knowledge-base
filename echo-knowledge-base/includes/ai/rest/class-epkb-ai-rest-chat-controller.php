@@ -212,7 +212,7 @@ class EPKB_AI_REST_Chat_Controller extends EPKB_AI_REST_Base_Controller {
 
 			// Process the message using the handler; new chat conversation is created if chat_id is empty
 			$this->message_handler = new EPKB_AI_Chat_Handler();
-			$result = $this->message_handler->process_message( $result['request_data']['message'], $conversation_obj, $result['request_data']['collection_id'] );
+			$result = $this->message_handler->process_message( $result['request_data']['message'], $conversation_obj, $result['request_data']['collection_id'], $result['request_data']['location'] );
 			if ( is_wp_error( $result ) ) {
 				// Include chat_id so the frontend can attach the retry to the same conversation the user message was recorded in
 				$error_payload = $conversation_obj->get_chat_id() ? array( 'chat_id' => $conversation_obj->get_chat_id() ) : array();
@@ -587,6 +587,10 @@ class EPKB_AI_REST_Chat_Controller extends EPKB_AI_REST_Base_Controller {
 		// Get collection ID (0 means not configured - will be validated in chat handler)
 		$collection_id = isset( $params['collection_id'] ) ? absint( $params['collection_id'] ) : 0;
 
+		// Get the chat location the widget was displayed for; its instructions apply only if the location serves the requested collection
+		$location = isset( $params['location'] ) ? absint( $params['location'] ) : 0;
+		$location = EPKB_AI_Chat_Frontend::is_location_using_collection( $location, $collection_id ) ? $location : 0;
+
 		// Get page URL where the chat was initiated
 		$page_url = isset( $params['page_url'] ) ? esc_url_raw( $params['page_url'] ) : '';
 
@@ -599,6 +603,7 @@ class EPKB_AI_REST_Chat_Controller extends EPKB_AI_REST_Base_Controller {
 			'idempotency_key' => $idempotency_key,
 			'widget_id'       => $widget_id,
 			'collection_id'   => $collection_id,
+			'location'        => $location,
 			'user_id'         => get_current_user_id(),
 			'force_new_conversation' => ! empty( $params['force_new_conversation'] ),
 			'page_url'        => $page_url,

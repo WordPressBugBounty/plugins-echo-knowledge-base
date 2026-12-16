@@ -2315,13 +2315,41 @@ button .epkb-ai-spinner {
   letter-spacing: 0.5px;
 }
 
-.epkb-ai-settings-section--ai_permissions .epkb-ai-core-permissions-box__description {
+.epkb-ai-info-box .epkb-ai-info-box__item + .epkb-ai-info-box__item {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid #E5E5E5;
+}
+.epkb-ai-info-box .epkb-ai-info-box__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #2C3338;
+}
+.epkb-ai-info-box .epkb-ai-info-box__title i {
+  color: #666666;
+}
+.epkb-ai-info-box .epkb-ai-info-box__description {
   margin: 0 0 16px;
   font-size: 14px;
   line-height: 1.5;
   color: #50575E;
 }
-.epkb-ai-settings-section--ai_permissions .epkb-ai-core-permissions-box__button {
+.epkb-ai-info-box .epkb-ai-info-box__points {
+  margin: 0 0 16px 20px;
+  padding: 0;
+  list-style: disc;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #50575E;
+}
+.epkb-ai-info-box .epkb-ai-info-box__points li {
+  margin-bottom: 6px;
+}
+.epkb-ai-info-box .epkb-ai-info-box__button {
   display: inline-flex;
   align-items: center;
 }
@@ -4918,6 +4946,11 @@ button .epkb-ai-spinner {
   font-weight: 600;
   line-height: 1.35;
 }
+.epkb-ai-training-data-container .epkb-ai-action-buttons .epkb-ai-action-summary .epkb-ai-action-summary__pill-select {
+  margin-left: 8px;
+  font-weight: 400;
+  text-decoration: underline;
+}
 .epkb-ai-training-data-container .epkb-ai-action-info {
   margin: 0 20px;
 }
@@ -4980,6 +5013,33 @@ button .epkb-ai-spinner {
   margin-bottom: 15px;
   font-size: 14px;
 }
+.epkb-ai-training-data-container .epkb-ai-action-content .epkb-ai-auto-sync-section {
+  margin: 30px 0;
+  padding-top: 30px;
+  border-top: 1px solid #E5E5E5;
+}
+.epkb-ai-training-data-container .epkb-ai-action-content .epkb-ai-auto-sync-section .epkb-ai-auto-sync-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.epkb-ai-training-data-container .epkb-ai-action-content .epkb-ai-auto-sync-section .epkb-ai-auto-sync-option--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.epkb-ai-training-data-container .epkb-ai-action-content .epkb-ai-auto-sync-section p {
+  margin: 8px 0 15px 28px;
+  font-size: 13px;
+}
+.epkb-ai-training-data-container .epkb-ai-action-content .epkb-ai-auto-sync-section .epkb-ai-auto-sync-intro {
+  margin-left: 0;
+}
+.epkb-ai-training-data-container .epkb-ai-action-content .epkb-ai-auto-sync-section .epkb-ai-auto-sync-notice {
+  margin-left: 0;
+  color: #B32D2E;
+}
 .epkb-ai-training-data-container .epkb-ai-action-content .epkb-ai-checkbox-list label {
   display: flex;
   align-items: center;
@@ -5024,10 +5084,16 @@ button .epkb-ai-spinner {
   background: #FFFFFF;
 }
 .epkb-ai-training-data-container .epkb-ai-action-content .epkb-ai-data-group__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 10px;
   padding: 6px 0;
 }
 .epkb-ai-training-data-container .epkb-ai-action-content .epkb-ai-data-group__label {
   display: flex;
+  flex: 1 1 0;
+  min-width: 0;
   align-items: center;
   gap: 8px;
   cursor: pointer;
@@ -5046,7 +5112,25 @@ button .epkb-ai-spinner {
   font-size: 12px;
   color: #666666;
 }
+.epkb-ai-training-data-container .epkb-ai-action-content .epkb-ai-data-group__item-select {
+  flex-shrink: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  color: #0073AA;
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.epkb-ai-training-data-container .epkb-ai-action-content .epkb-ai-data-group__item-select:hover:not(:disabled) {
+  color: #005A87;
+}
+.epkb-ai-training-data-container .epkb-ai-action-content .epkb-ai-data-group__item-select:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
 .epkb-ai-training-data-container .epkb-ai-action-content .epkb-ai-data-group__item-reason {
+  flex-basis: 100%;
   margin-left: 22px;
   font-size: 12px;
   color: #888888;
@@ -5054,6 +5138,7 @@ button .epkb-ai-spinner {
   margin-top: 2px;
 }
 .epkb-ai-training-data-container .epkb-ai-action-content .epkb-ai-data-group__item-pro-link {
+  flex-basis: 100%;
   margin-left: 22px;
   margin-top: 2px;
 }
@@ -5095,24 +5180,21 @@ button .epkb-ai-spinner {
   margin: 0;
   padding: 4px 0;
 }
-.epkb-ai-training-data-container .epkb-ai-action-content .epkb-ai-data-group__footer {
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid #DCFCE7;
-}
-.epkb-ai-training-data-container .epkb-ai-action-content .epkb-ai-data-group__footer-button {
+.epkb-ai-training-data-container .epkb-ai-action-content .epkb-ai-data-group__button.epkb-ai-button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
   background: #E5E7EB;
   border: 1px solid #CBD5E1;
   color: #1F2937;
 }
-.epkb-ai-training-data-container .epkb-ai-action-content .epkb-ai-data-group__footer-button:hover:not(:disabled) {
+.epkb-ai-training-data-container .epkb-ai-action-content .epkb-ai-data-group__button.epkb-ai-button:hover:not(:disabled) {
   background: #D1D5DB;
   border-color: #9CA3AF;
 }
-.epkb-ai-training-data-container .epkb-ai-action-content .epkb-ai-data-group__footer-button:disabled {
+.epkb-ai-training-data-container .epkb-ai-action-content .epkb-ai-data-group__button.epkb-ai-button:disabled {
   opacity: 0.6;
 }
 .epkb-ai-training-data-container .epkb-ai-action-content .epkb-ai-data-group--available {
@@ -9683,18 +9765,24 @@ body:not(.is-fullscreen-mode) .epkb-ai-help-sidebar {
 }
 .epkb-ai-pro-features-tab .epkb-ai-pro-feature-card .epkb-ai-pro-feature-content {
   display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
 }
 .epkb-ai-pro-features-tab .epkb-ai-pro-feature-card .epkb-ai-pro-feature-content .epkb-ai-pro-feature-left {
-  width: 40%;
+  flex: 2 1 160px;
 }
 .epkb-ai-pro-features-tab .epkb-ai-pro-feature-card .epkb-ai-pro-feature-content .epkb-ai-pro-feature-left img {
   width: 100%;
 }
 .epkb-ai-pro-features-tab .epkb-ai-pro-feature-card .epkb-ai-pro-feature-content .epkb-ai-pro-feature-right {
-  width: 60%;
+  flex: 3 1 240px;
+  min-width: 0;
 }
 .epkb-ai-pro-features-tab .epkb-ai-pro-feature-card .epkb-ai-pro-feature-content .epkb-ai-pro-feature-right img {
-  width: 100%;
+  display: block;
+  max-width: 100%;
+  max-height: 380px;
+  margin: 0 auto;
 }
 .epkb-ai-pro-features-tab .epkb-ai-pro-feature-card .epkb-ai-pro-feature-content .epkb-ai-pro-feature-icon-placeholder {
   display: flex;

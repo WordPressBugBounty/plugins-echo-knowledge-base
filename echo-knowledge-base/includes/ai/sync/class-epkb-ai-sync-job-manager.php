@@ -13,6 +13,7 @@ class EPKB_AI_Sync_Job_Manager {
 	const VERIFY_OPTION_NAME = 'epkb_ai_verify_job_status';
 	const CRON_HOOK = 'epkb_do_sync_cron_event';
 	const OLD_JOB_THRESHOLD_HOURS = 24; // Jobs older than 1 day are auto-canceled
+	const FATAL_ERROR_CODES = array( 'authentication_failed', 'invalid_api_key', 'missing_api_key', 'insufficient_quota' ); // every item fails the same way until the admin fixes the API key or billing
 
 	/**
 	 * Initialize a new sync job
@@ -23,6 +24,11 @@ class EPKB_AI_Sync_Job_Manager {
 	 * @return array|WP_Error
 	 */
 	public static function initialize_sync_job( $selected_post_ids, $mode, $collection_id ) {
+
+		$auto_sync_running = self::get_auto_sync_running_error( $collection_id );
+		if ( $auto_sync_running ) {
+			return $auto_sync_running;
+		}
 
 		// Check if there's an active job
 		if ( self::is_job_active() ) {
@@ -159,6 +165,13 @@ class EPKB_AI_Sync_Job_Manager {
 		if ( ! is_wp_error( $sync_data ) ) {
 			$new_status = $training_data_db->mark_as_synced( $sync_data['training_data_id'], $sync_data['sync_data'] );
 			$sync_data = is_wp_error( $new_status ) ? $new_status : $sync_data;
+
+			// made private, trashed or deleted during the upload: its hook ran before the row held the new file, so the file just uploaded
+			// has to leave the provider; this request still holds the post as it was before the upload
+			wp_cache_delete( absint( $post_id ), 'posts' );
+			if ( ! is_wp_error( $new_status ) && is_wp_error( EPKB_AI_Utilities::is_post_eligible_for_ai_training( absint( $post_id ) ) ) ) {
+				EPKB_AI_Sync_Hooks::queue_provider_file_removal( absint( $post_id ), array( $job['collection_id'] ) );
+			}
 		}
 
 		if ( is_wp_error( $sync_data ) ) {
@@ -186,7 +199,7 @@ class EPKB_AI_Sync_Job_Manager {
 			$job['errors']++;
 
 			// Check for fatal errors that should stop sync immediately (e.g., invalid API key, billing issues)
-			if ( in_array( $error_code, array( 'authentication_failed', 'invalid_api_key', 'missing_api_key', 'insufficient_quota' ), true ) ) {
+			if ( in_array( $error_code, self::FATAL_ERROR_CODES, true ) ) {
 				EPKB_AI_Log::add_log( 'Sync stopped due to fatal error: ' . $sync_data->get_error_message(), array( 'error_code' => $error_code, 'item_id' => $post_id ) );
 				self::update_sync_job( array(
 					'status' => 'failed',
@@ -283,7 +296,7 @@ class EPKB_AI_Sync_Job_Manager {
 	 * @param WP_Error $wp_error Error object
 	 * @return string 'skipped' for empty content items, 'error' for real errors
 	 */
-	private static function handle_sync_error( $training_data_db, $training_data_id, $wp_error ) {
+	public static function handle_sync_error( $training_data_db, $training_data_id, $wp_error ) {
 		if ( empty( $training_data_id ) ) {
 			EPKB_AI_Log::add_log( $wp_error, array( 'message' => 'Sync error for item without training data ID' ) );
 			return 'error';
@@ -296,7 +309,7 @@ class EPKB_AI_Sync_Job_Manager {
 			return 'skipped';
 		}
 
-		// For empty content errors, mark as skipped — retrying won't help
+		// For empty content errors, mark as skipped — retrying won't help; sync_post already removed the file synced earlier from the provider
 		if ( in_array( $wp_error_code, array( 'empty_markdown', 'empty_content' ), true ) ) {
 			$training_data_db->mark_as_skipped( $training_data_id, 500, $wp_error_code );
 			EPKB_AI_Log::add_log( $wp_error, array( 'item_id' => $training_data_id, 'message' => 'Sync warning: empty content' ) );
@@ -505,6 +518,36 @@ class EPKB_AI_Sync_Job_Manager {
 	}
 
 	/**
+	 * Check if a job is being processed right now. An abandoned job (e.g. admin closed the browser during sync) stays active for a day,
+	 * so background workers that only need to avoid colliding with a live sync use this check instead of is_job_active().
+	 *
+	 * @return bool
+	 */
+	public static function is_job_in_progress() {
+
+		foreach ( array( self::get_sync_job(), self::get_verify_job() ) as $job ) {
+			$last_activity = empty( $job['last_update'] ) ? $job['start_time'] : $job['last_update'];
+			if ( in_array( $job['status'], array( 'scheduled', 'running' ), true ) && ( time() - strtotime( $last_activity . ' UTC' ) ) < 5 * MINUTE_IN_SECONDS ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * The auto-sync worker is uploading right now: a sync started on top of it would upload the same rows twice,
+	 * and a Validate & Fix would remove its just uploaded files as orphans. A collection without auto-sync shares no rows or files with the worker.
+	 *
+	 * @param int $collection_id
+	 * @return WP_Error|false
+	 */
+	private static function get_auto_sync_running_error( $collection_id ) {
+		$auto_sync_collections = EPKB_AI_Training_Data_Config_Specs::get_auto_sync_collections();
+		return isset( $auto_sync_collections[ $collection_id ] ) && get_transient( EPKB_AI_Sync_Hooks::AUTO_SYNC_LOCK ) ? new WP_Error( 'auto_sync_running', __( 'Auto-sync is sending content to AI right now. Please try again in a minute.', 'echo-knowledge-base' ) ) : false;
+	}
+
+	/**
 	 * Check if an active job is older than 1 day
 	 *
 	 * @return bool
@@ -571,6 +614,11 @@ class EPKB_AI_Sync_Job_Manager {
 	 * @return array|WP_Error
 	 */
 	public static function initialize_verify_job( $collection_id ) {
+
+		$auto_sync_running = self::get_auto_sync_running_error( $collection_id );
+		if ( $auto_sync_running ) {
+			return $auto_sync_running;
+		}
 
 		// Check if there's an active verify job
 		$existing = self::get_verify_job();
@@ -677,6 +725,8 @@ class EPKB_AI_Sync_Job_Manager {
 				break;
 			case 'outdated':
 				$job['marked_outdated']++;
+				// the row now waits for sync; a collection with auto-sync on sends it once this job ends, is canceled or is abandoned
+				EPKB_AI_Sync_Hooks::schedule_auto_sync();
 				$updated_post['status'] = 'outdated';
 				$updated_post['message'] = isset( $result['message'] ) ? $result['message'] : '';
 				break;

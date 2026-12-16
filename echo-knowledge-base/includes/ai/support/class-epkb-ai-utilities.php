@@ -623,15 +623,6 @@ class EPKB_AI_Utilities {
 	}
 
 	/**
-	 * Check whether auto-sync is enabled.
-	 *
-	 * @return bool
-	 */
-	public static function is_auto_sync_enabled() {
-		return EPKB_AI_Config_Specs::get_ai_config_value( 'ai_auto_sync_enabled', 'off' ) === 'on';
-	}
-
-	/**
 	 * Reconcile post-backed training data rows with their source posts.
 	 *
 	 * Used when the Training Data UI is refreshed or opened.
@@ -687,6 +678,12 @@ class EPKB_AI_Utilities {
 			}
 
 			$training_data_db->update_training_data( $training_row->id, array( 'status' => 'outdated' ) );
+			$has_outdated_rows = true;
+		}
+
+		// a change that no save hook caught (e.g. made while auto-sync was off) is sent by auto-sync like any other waiting row
+		if ( ! empty( $has_outdated_rows ) ) {
+			EPKB_AI_Sync_Hooks::schedule_auto_sync();
 		}
 	}
 

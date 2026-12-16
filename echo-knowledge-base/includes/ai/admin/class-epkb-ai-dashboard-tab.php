@@ -590,8 +590,7 @@ add_action( 'wp_ajax_epkb_check_training_data_sync', array( $this, 'ajax_check_t
 		
 		/** @disregard P1011 Check cron status */
 		if ( defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON ) {
-			$auto_sync = EPKB_AI_Config_Specs::get_ai_config_value( 'ai_auto_sync_enabled' );
-			if ( $auto_sync === 'on' ) {
+			if ( ! empty( EPKB_AI_Training_Data_Config_Specs::get_auto_sync_collections() ) ) {
 				$checks[] = array(
 					'id' => 'cron_disabled',
 					'status' => 'warning',
@@ -841,7 +840,7 @@ add_action( 'wp_ajax_epkb_check_training_data_sync', array( $this, 'ajax_check_t
 		$last_sync_time = $training_data['last_sync'] ? strtotime( $training_data['last_sync'] ) : 0;
 		$synced_count = $training_data['synced'];
 		$pending_count = $training_data['pending'];
-		$auto_sync_enabled = EPKB_AI_Config_Specs::get_ai_config_value( 'ai_auto_sync_enabled' ) === 'on';
+		$auto_sync_enabled = ! empty( EPKB_AI_Training_Data_Config_Specs::get_auto_sync_collections() );
 
 		if ( $last_sync_time > 0 ) {
 			$time_diff = human_time_diff( $last_sync_time, current_time( 'timestamp' ) );
@@ -939,14 +938,66 @@ add_action( 'wp_ajax_epkb_check_training_data_sync', array( $this, 'ajax_check_t
 	}
 	
 	/**
-	 * Get news items for the dashboard
+	 * Get news items for the dashboard: newest release first, and within a release the feature that matters most to users first
 	 *
 	 * @return array
 	 */
 	private static function get_news_items() {
 		$quiz_demo_url = EPKB_Quizzes_Utilities::get_demo_quiz_url();
+		$training_data_url = admin_url( 'edit.php?post_type=epkb_post_type_1&page=epkb-kb-ai-features&active_tab=training-data' );
 
 		return array(
+			array(
+				'date' => '2026-12-15',
+				'type' => 'feature',
+				'title' => __( 'Training Data Auto-Sync (PRO)', 'echo-knowledge-base' ),
+				'description' => __( 'New and edited content is sent to AI automatically in the background, and content that is no longer public is removed from AI. Turn on Auto-Sync for each Data Collection under Send Data to AI.', 'echo-knowledge-base' ),
+				'link' => $training_data_url,
+				'link_label' => __( 'Open Training Data', 'echo-knowledge-base' )
+			),
+			array(
+				'date' => '2026-12-15',
+				'type' => 'feature',
+				'title' => __( 'AI Chat Location Settings (PRO)', 'echo-knowledge-base' ),
+				'description' => __( 'Each chat Location can have its own widget header title, welcome message and AI instructions.', 'echo-knowledge-base' ),
+				'link' => self::get_ai_chat_settings_admin_url()
+			),
+			array(
+				'date' => '2026-12-15',
+				'type' => 'feature',
+				'title' => __( 'AI Chat Launcher Position', 'echo-knowledge-base' ),
+				'description' => __( 'Move the floating chat button away from other floating elements on the page.', 'echo-knowledge-base' ),
+				'link' => self::get_ai_chat_settings_admin_url()
+			),
+			array(
+				'date' => '2026-11-22',
+				'type' => 'improvement',
+				'title' => __( 'Divi 5 Content in AI Training Data', 'echo-knowledge-base' ),
+				'description' => __( 'AI Training Data now includes content from articles built with Divi 5.', 'echo-knowledge-base' ),
+				'link' => $training_data_url
+			),
+			array(
+				'date' => '2026-11-08',
+				'type' => 'update',
+				'title' => __( 'New GPT and Gemini Models', 'echo-knowledge-base' ),
+				'description' => __( 'The latest GPT and Gemini models are available for AI Chat and AI Search.', 'echo-knowledge-base' ),
+				'link' => null
+			),
+			array(
+				'date' => '2026-08-16',
+				'type' => 'feature',
+				'title' => __( 'Quiz Results', 'echo-knowledge-base' ),
+				'description' => __( 'Submitted quiz results are saved and shown in the Quiz Results tab.', 'echo-knowledge-base' ),
+				'link' => admin_url( 'edit.php?post_type=epkb_post_type_1&page=epkb-quizzes' ),
+				'link_label' => __( 'Open Quizzes', 'echo-knowledge-base' )
+			),
+			array(
+				'date' => '2026-04-25',
+				'type' => 'feature',
+				'title' => __( 'Continue in AI Chat', 'echo-knowledge-base' ),
+				'description' => __( 'AI Search answers can show a button that continues the conversation in AI Chat.', 'echo-knowledge-base' ),
+				'link' => self::get_ai_search_settings_admin_url()
+			),
 			array(
 				'date' => '2026-03-29',
 				'type' => 'feature',
@@ -957,46 +1008,11 @@ add_action( 'wp_ajax_epkb_check_training_data_sync', array( $this, 'ajax_check_t
 				'secondary_link' => $quiz_demo_url,
 				'secondary_link_label' => __( 'See Demo Quiz', 'echo-knowledge-base' )
 			),
-			array(
-				'date' => '2026-03-09',
-				'type' => 'feature',
-				'title' => __( 'PDF to Articles (PRO)', 'echo-knowledge-base' ),
-				'description' => __( 'Upload PDF files and convert them into KB articles with AI-powered formatting. Import documentation, manuals, and guides directly into your knowledge base.', 'echo-knowledge-base' ),
-				'link' => admin_url( 'edit.php?post_type=epkb_post_type_1&page=epkb-kb-ai-features&active_tab=training-data' )
-			),
-			array(
-				'date' => '2026-03-09',
-				'type' => 'feature',
-				'title' => __( 'PDF Uploads for AI Data Collections (PRO)', 'echo-knowledge-base' ),
-				'description' => __( 'Upload PDF documents directly into AI Data Collections. Your AI Chat and Search will use the PDF content to provide accurate answers.', 'echo-knowledge-base' ),
-				'link' => admin_url( 'edit.php?post_type=epkb_post_type_1&page=epkb-kb-ai-features&active_tab=training-data' )
-			),
-			array(
-				'date' => '2026-03-01',
-				'type' => 'feature',
-				'title' => __( 'AI Chat Access Control (PRO)', 'echo-knowledge-base' ),
-				'description' => __( 'Control who can use AI Chat: allow everyone, logged-in users only, or specific WordPress roles. Set different access rules for each chat location.', 'echo-knowledge-base' ),
-				'link' => admin_url( 'edit.php?post_type=epkb_post_type_1&page=epkb-kb-ai-features&active_tab=chat' )
-			),
-			array(
-				'date' => '2026-02-21',
-				'type' => 'feature',
-				'title' => __( 'Glossary', 'echo-knowledge-base' ),
-				'description' => __( 'Add glossary terms with definitions that are automatically highlighted in articles with interactive tooltips.', 'echo-knowledge-base' ),
-				'link' => null
-			),
-			array(
-				'date' => '2026-02-21',
-				'type' => 'feature',
-				'title' => __( 'PDF to Notes (PRO)', 'echo-knowledge-base' ),
-				'description' => __( 'Upload PDF files and convert them into AI training notes to expand your AI knowledge beyond KB articles.', 'echo-knowledge-base' ),
-				'link' => admin_url( 'edit.php?post_type=epkb_post_type_1&page=epkb-kb-ai-features&active_tab=training-data' )
-			),
 		);
 	}
 	
 	/**
-	 * Get AI features for dashboard display
+	 * Get AI features for dashboard display. Within the free and the PRO group, cards are listed with the feature that matters most to users first.
 	 *
 	 * @return array
 	 */
@@ -1044,6 +1060,63 @@ add_action( 'wp_ajax_epkb_check_training_data_sync', array( $this, 'ajax_check_t
 				),
 			), self::get_ai_feature_action_links( admin_url( 'edit.php?post_type=epkb_post_type_1&page=epkb-kb-ai-features&active_tab=content-analysis' ), $has_ai_features_pro, true ) ),
 			array_merge( array(
+				'id'            => 'training-data-auto-sync',
+				'icon'          => 'epkbfa epkbfa-refresh',
+				'title'         => __( 'Training Data Auto-Sync', 'echo-knowledge-base' ),
+				'is_pro'        => ! $has_ai_features_pro,
+				'features'      => array(
+					__( 'Send new and edited content to AI automatically', 'echo-knowledge-base' ),
+					__( 'Add newly published content automatically', 'echo-knowledge-base' ),
+					__( 'Remove content that is no longer public from AI', 'echo-knowledge-base' ),
+					__( 'Turn on for each Data Collection', 'echo-knowledge-base' ),
+				),
+			), self::get_ai_feature_action_links( admin_url( 'edit.php?post_type=epkb_post_type_1&page=epkb-kb-ai-features&active_tab=training-data' ), $has_ai_features_pro ) ),
+			array_merge( array(
+				'id'            => 'ai-human-handoff',
+				'icon'          => 'epkbfa epkbfa-group',
+				'title'         => __( 'Human Handoff', 'echo-knowledge-base' ),
+				'is_pro'        => ! $has_ai_features_pro,
+				'features'      => array(
+					__( 'Seamless AI-to-human escalation', 'echo-knowledge-base' ),
+					__( 'Conversation context preserved', 'echo-knowledge-base' ),
+					__( 'Email and ticket integration', 'echo-knowledge-base' ),
+					__( 'Keyword-triggered handoff', 'echo-knowledge-base' ),
+				),
+			), self::get_ai_feature_action_links( self::get_ai_chat_settings_admin_url(), $has_ai_features_pro ) ),
+			array_merge( array(
+				'id'            => 'pdf-upload',
+				'icon'          => 'epkbfa epkbfa-cloud-upload',
+				'title'         => __( 'PDF Upload for AI Training', 'echo-knowledge-base' ),
+				'is_pro'        => ! $has_ai_features_pro,
+				'features'      => array(
+					__( 'Upload PDFs as AI training data', 'echo-knowledge-base' ),
+					__( 'AI-powered text extraction', 'echo-knowledge-base' ),
+					__( 'Multiple data collections', 'echo-knowledge-base' ),
+				),
+			), self::get_ai_feature_action_links( self::get_notes_and_pdfs_admin_url(), $has_ai_features_pro ) ),
+			array_merge( array(
+				'id'            => 'ai-chat-location-settings',
+				'icon'          => 'epkbfa epkbfa-map-marker',
+				'title'         => __( 'AI Chat Location Settings', 'echo-knowledge-base' ),
+				'is_pro'        => ! $has_ai_features_pro,
+				'features'      => array(
+					__( 'Widget header title and welcome message per location', 'echo-knowledge-base' ),
+					__( 'AI instructions per location', 'echo-knowledge-base' ),
+					__( 'Access by login status or user role', 'echo-knowledge-base' ),
+				),
+			), self::get_ai_feature_action_links( self::get_ai_chat_settings_admin_url(), $has_ai_features_pro ) ),
+			array_merge( array(
+				'id'            => 'pdf-to-articles',
+				'icon'          => 'epkbfa epkbfa-file-pdf-o',
+				'title'         => __( 'PDF to Articles', 'echo-knowledge-base' ),
+				'is_pro'        => ! $has_ai_features_pro,
+				'features'      => array(
+					__( 'Convert PDFs to KB articles', 'echo-knowledge-base' ),
+					__( 'AI-powered formatting', 'echo-knowledge-base' ),
+					__( 'Preserve document structure', 'echo-knowledge-base' ),
+				),
+			), self::get_ai_feature_action_links( self::get_notes_and_pdfs_admin_url(), $has_ai_features_pro ) ),
+			array_merge( array(
 				'id'            => 'ai-quizzes',
 				'icon'          => 'epkbfa epkbfa-graduation-cap',
 				'title'         => __( 'AI-Generated Quizzes', 'echo-knowledge-base' ),
@@ -1067,40 +1140,6 @@ add_action( 'wp_ajax_epkb_check_training_data_sync', array( $this, 'ajax_check_t
 					'enable_done_url'   => admin_url( 'edit.php?post_type=epkb_post_type_1&page=epkb-quizzes' ),
 				)
 			),
-			array_merge( array(
-				'id'            => 'ai-human-handoff',
-				'icon'          => 'epkbfa epkbfa-group',
-				'title'         => __( 'Human Handoff', 'echo-knowledge-base' ),
-				'is_pro'        => ! $has_ai_features_pro,
-				'features'      => array(
-					__( 'Seamless AI-to-human escalation', 'echo-knowledge-base' ),
-					__( 'Conversation context preserved', 'echo-knowledge-base' ),
-					__( 'Email and ticket integration', 'echo-knowledge-base' ),
-					__( 'Keyword-triggered handoff', 'echo-knowledge-base' ),
-				),
-			), self::get_ai_feature_action_links( self::get_ai_chat_settings_admin_url(), $has_ai_features_pro ) ),
-			array_merge( array(
-				'id'            => 'pdf-to-articles',
-				'icon'          => 'epkbfa epkbfa-file-pdf-o',
-				'title'         => __( 'PDF to Articles', 'echo-knowledge-base' ),
-				'is_pro'        => ! $has_ai_features_pro,
-				'features'      => array(
-					__( 'Convert PDFs to KB articles', 'echo-knowledge-base' ),
-					__( 'AI-powered formatting', 'echo-knowledge-base' ),
-					__( 'Preserve document structure', 'echo-knowledge-base' ),
-				),
-			), self::get_ai_feature_action_links( self::get_notes_and_pdfs_admin_url(), $has_ai_features_pro ) ),
-			array_merge( array(
-				'id'            => 'pdf-upload',
-				'icon'          => 'epkbfa epkbfa-cloud-upload',
-				'title'         => __( 'PDF Upload for AI Training', 'echo-knowledge-base' ),
-				'is_pro'        => ! $has_ai_features_pro,
-				'features'      => array(
-					__( 'Upload PDFs as AI training data', 'echo-knowledge-base' ),
-					__( 'AI-powered text extraction', 'echo-knowledge-base' ),
-					__( 'Multiple data collections', 'echo-knowledge-base' ),
-				),
-			), self::get_ai_feature_action_links( self::get_notes_and_pdfs_admin_url(), $has_ai_features_pro ) ),
 			array_merge( array(
 				'id'            => 'ai-glossary-generation',
 				'icon'          => 'epkbfa epkbfa-book',
