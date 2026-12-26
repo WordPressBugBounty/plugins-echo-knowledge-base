@@ -745,15 +745,40 @@ class EPKB_AI_REST_Training_Data_Controller extends EPKB_AI_REST_Base_Controller
 		// Regular post handling
 		$post_id = intval( $training_data->item_id );
 		$post = get_post( $post_id );
-		if ( ! $post ) {
-			return $this->create_rest_response( [], 404, new WP_Error( 'post_not_found', __( 'Original post not found. It may have been deleted.', 'echo-knowledge-base' ), array( 'training_data_id' => $id, 'post_id' => $post_id ) ) );
-		}
 
 		// Process the content for display; the row is left as it is, because its status tells the sync and removal workers what is still to be done
-		$content_processor = new EPKB_AI_Content_Processor();
-		$prepared_content = $content_processor->prepare_post( $post );
+		$prepared_content = $post ? ( new EPKB_AI_Content_Processor() )->prepare_post( $post )
+								: new WP_Error( 'post_not_found', __( 'The original post no longer exists. It was probably deleted.', 'echo-knowledge-base' ) );
 		if ( is_wp_error( $prepared_content ) ) {
 			$error_code = $prepared_content->get_error_code();
+
+			// a post the AI may not use is not a failure: the admin is told why, whether the AI still holds a copy, and what to do next
+			if ( in_array( $error_code, array( 'post_not_found', 'post_not_published', 'post_password_protected', 'linked_article', 'post_restricted' ), true ) ) {
+
+				// a copy that no hook or refresh has queued yet (e.g. a post restricted by a visibility plugin) is queued here, so the message below holds
+				if ( ! empty( $training_data->file_id ) && $training_data->status !== 'removing' ) {
+					EPKB_AI_Sync_Hooks::queue_provider_file_removal( $post_id, array( $training_data->collection_id ) );
+				}
+
+				// a removal that already failed is retried; the admin has to know, because the AI answers from the copy until it is gone
+				$stored_copy_message = $training_data->status === 'removing' && $training_data->retry_count > 0
+					? __( 'A copy is still stored in AI: removing it failed and will be tried again. If you still see this message later, check your AI API key.', 'echo-knowledge-base' )
+					: __( 'A copy is still stored in AI and is scheduled for removal. Refresh this page in a few minutes to check.', 'echo-knowledge-base' );
+
+				return $this->create_rest_response( array(
+					'success' => true,
+					'data' => array(
+						'title' => $training_data->title,
+						'item_id' => $training_data->item_id,
+						'status' => $training_data->status,
+						'unavailable_reason' => $prepared_content->get_error_message(),
+						'ai_copy_state' => $this->get_ai_copy_state_message( $training_data, $stored_copy_message ),
+						'next_step' => in_array( $error_code, array( 'post_not_found', 'linked_article' ), true )
+							? __( 'You can delete this item from Training Data.', 'echo-knowledge-base' )
+							: __( 'After you fix the post, select this item and send it to AI again; Auto-Sync does this for you. If you no longer need the item, delete it from Training Data.', 'echo-knowledge-base' )
+					)
+				) );
+			}
 
 			// For empty content errors, return original HTML so admin can inspect it
 			if ( in_array( $error_code, array( 'empty_markdown', 'empty_content' ), true ) ) {
@@ -765,6 +790,7 @@ class EPKB_AI_REST_Training_Data_Controller extends EPKB_AI_REST_Base_Controller
 						'processed_content' => '',
 						'error_type' => $error_code,
 						'error_message' => $prepared_content->get_error_message(),
+						'ai_copy_state' => $this->get_ai_copy_state_message( $training_data, __( 'A copy of the earlier content is still stored in AI. The next sync of this item removes it.', 'echo-knowledge-base' ) ),
 						'url' => get_permalink( $post_id ),
 						'post_type' => $post->post_type,
 						'status' => $training_data->status,
@@ -792,6 +818,23 @@ class EPKB_AI_REST_Training_Data_Controller extends EPKB_AI_REST_Base_Controller
 				'item_id' => $training_data->item_id // Add the post ID for retrieving cached content
 			)
 		) );
+	}
+
+	/**
+	 * Tell the admin whether the AI still holds a copy of an item it does not use. A row keeps its file ID until the provider file is deleted.
+	 *
+	 * @param object $training_data Training data row
+	 * @param string $stored_copy_message Shown while the provider file exists; says when the file is removed
+	 * @return string
+	 */
+	private function get_ai_copy_state_message( $training_data, $stored_copy_message ) {
+
+		if ( ! empty( $training_data->file_id ) ) {
+			return $stored_copy_message;
+		}
+
+		return empty( $training_data->last_synced ) ? __( 'It was not sent to AI, so AI Chat and AI Search do not use it.', 'echo-knowledge-base' )
+													: __( 'Its copy was removed from AI, so AI Chat and AI Search no longer use it.', 'echo-knowledge-base' );
 	}
 
 	/**
@@ -1346,7 +1389,8 @@ class EPKB_AI_REST_Training_Data_Controller extends EPKB_AI_REST_Base_Controller
 				continue;
 			}
 			
-			$eligibility_check = EPKB_AI_Utilities::is_post_eligible_for_ai_training( $post );
+			// visibility plugins are not asked for each listed post (several queries each with Access Manager); they are asked when a post is synced
+			$eligibility_check = EPKB_AI_Utilities::is_post_eligible_for_ai_training( $post, false );
 			if ( $eligibility_check === true ) {
 				if ( $stats_only ) {
 					$eligible_count++;
@@ -1464,18 +1508,20 @@ class EPKB_AI_REST_Training_Data_Controller extends EPKB_AI_REST_Base_Controller
 			return $this->create_rest_response( [], 500, new WP_Error( 'upload_failed', __( 'Failed to upload PDF to AI storage.', 'echo-knowledge-base' ) ) );
 		}
 
-		// For ChatGPT, add file to vector store (Gemini does this during upload)
 		$provider = EPKB_AI_Provider::get_active_provider();
+		$uploaded_file = (object) compact( 'store_id', 'file_id', 'collection_id', 'provider' );
+
+		// For ChatGPT, add file to vector store (Gemini does this during upload)
 		if ( $provider !== EPKB_AI_Provider::PROVIDER_GEMINI ) {
 			$add_result = $vector_store_handler->add_file_to_vector_store( $store_id, $file_id, true );
 			if ( is_wp_error( $add_result ) ) {
-				$this->cleanup_failed_pdf_upload( $vector_store_handler, $store_id, $file_id, $collection_id, $provider, 'add_failed' );
+				EPKB_AI_Utilities::cleanup_training_data_record_from_provider( $uploaded_file, 'add_failed' );
 				return $this->create_rest_response( [], 500, $add_result );
 			}
 
 			$processing_result = $vector_store_handler->wait_for_file_to_complete_in_vector_store( $store_id, $file_id );
 			if ( is_wp_error( $processing_result ) ) {
-				$this->cleanup_failed_pdf_upload( $vector_store_handler, $store_id, $file_id, $collection_id, $provider, 'processing_failed' );
+				EPKB_AI_Utilities::cleanup_training_data_record_from_provider( $uploaded_file, 'processing_failed' );
 				return $this->create_rest_response( [], 500, $processing_result );
 			}
 		}
@@ -1499,7 +1545,7 @@ class EPKB_AI_REST_Training_Data_Controller extends EPKB_AI_REST_Base_Controller
 
 		$insert_id = $training_data_db->insert_training_data( $training_data );
 		if ( is_wp_error( $insert_id ) ) {
-			$this->cleanup_failed_pdf_upload( $vector_store_handler, $store_id, $file_id, $collection_id, $provider, 'insert_failed' );
+			EPKB_AI_Utilities::cleanup_training_data_record_from_provider( $uploaded_file, 'insert_failed' );
 			return $this->create_rest_response( [], 500, $insert_id );
 		}
 
@@ -1535,49 +1581,6 @@ class EPKB_AI_REST_Training_Data_Controller extends EPKB_AI_REST_Base_Controller
 		}
 
 		return "<!DOCTYPE html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<title>" . esc_html( $document_title ) . "</title>\n</head>\n<body>\n" . $content . "\n</body>\n</html>";
-	}
-
-	/**
-	 * Remove a PDF file from the provider when upload processing fails before DB insert.
-	 *
-	 * @param EPKB_AI_ChatGPT_Vector_Store|EPKB_AI_Gemini_Vector_Store $vector_store_handler Vector store handler.
-	 * @param string $store_id Store ID.
-	 * @param string $file_id File ID.
-	 * @param int $collection_id Collection ID.
-	 * @param string $provider Provider slug.
-	 * @param string $reason Cleanup reason.
-	 */
-	private function cleanup_failed_pdf_upload( $vector_store_handler, $store_id, $file_id, $collection_id, $provider, $reason ) {
-
-		if ( empty( $file_id ) ) {
-			return;
-		}
-
-		if ( ! empty( $store_id ) ) {
-			$remove_result = $vector_store_handler->remove_file_from_vector_store( $store_id, $file_id );
-			if ( is_wp_error( $remove_result ) && $remove_result->get_error_code() !== 'not_found' ) {
-				EPKB_AI_Log::add_log( $remove_result, array(
-					'collection_id' => $collection_id,
-					'provider'      => $provider,
-					'store_id'      => $store_id,
-					'file_id'       => $file_id,
-					'reason'        => $reason,
-					'message'       => 'Failed to remove PDF from vector store during cleanup'
-				) );
-			}
-		}
-
-		$delete_result = $vector_store_handler->delete_file_from_file_storage( $file_id, $store_id );
-		if ( is_wp_error( $delete_result ) && $delete_result->get_error_code() !== 'not_found' ) {
-			EPKB_AI_Log::add_log( $delete_result, array(
-				'collection_id' => $collection_id,
-				'provider'      => $provider,
-				'store_id'      => $store_id,
-				'file_id'       => $file_id,
-				'reason'        => $reason,
-				'message'       => 'Failed to delete PDF from AI storage during cleanup'
-			) );
-		}
 	}
 
 	/**

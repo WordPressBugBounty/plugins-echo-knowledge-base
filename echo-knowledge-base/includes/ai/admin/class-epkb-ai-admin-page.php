@@ -323,11 +323,7 @@ class EPKB_AI_Admin_Page {
 	private function get_tab_config( $tab_key, $tab ) {
 		// Check if this tab requires AI to be enabled
 		if ( $this->tab_requires_ai( $tab ) && ! EPKB_AI_Utilities::is_ai_configured() ) {
-			return $this->get_ai_disabled_config( $tab_key, $tab['title'], 'missing_ai_config' );
-		}
-
-		if ( $tab_key === 'training-data' && ! EPKB_AI_Utilities::is_ai_chat_or_search_enabled() ) {
-			return $this->get_ai_disabled_config( $tab_key, $tab['title'], 'missing_ai_feature' );
+			return $this->get_ai_disabled_config( $tab_key, $tab['title'] );
 		}
 
 		// Get the tab configuration from the tab class
@@ -365,25 +361,21 @@ class EPKB_AI_Admin_Page {
 	 *
 	 * @param string $tab_key
 	 * @param string $tab_title
-	 * @param string $disabled_reason
 	 * @return array
 	 */
-	private function get_ai_disabled_config( $tab_key, $tab_title, $disabled_reason = '' ) {
+	private function get_ai_disabled_config( $tab_key, $tab_title ) {
 		// Base config (avoid repeating the full array)
 		$base = array(
 			'tab_id' => $tab_key,
 			'title' => $tab_title,
 			'ai_disabled' => true,
-			'disabled_reason' => $disabled_reason,
 			'message' => __( 'AI Features Required', 'echo-knowledge-base' ),
 		);
 
 		// Custom instructions per tab
 		$instructions = __( 'To use AI features, please configure your API key and accept the data privacy agreement in General Settings, then enable AI Search or AI Chat.', 'echo-knowledge-base' );
 		if ( $tab_key === 'training-data' ) {
-			$instructions = $disabled_reason === 'missing_ai_feature'
-				? __( 'To use Training Data, please enable either AI Chat or AI Search in their respective tabs.', 'echo-knowledge-base' )
-				: __( 'To use Training Data, please configure your API key and accept the data privacy agreement in General Settings.', 'echo-knowledge-base' );
+			$instructions = __( 'To use Training Data, please configure your API key and accept the data privacy agreement in General Settings.', 'echo-knowledge-base' );
 		} elseif ( $tab_key === 'content-analysis' ) {
 			$instructions = __( 'To use Content Analysis, please configure your API key and accept the data privacy agreement in General Settings.', 'echo-knowledge-base' );
 		}
@@ -477,6 +469,7 @@ class EPKB_AI_Admin_Page {
 
 				$steps = array(
 					array(
+						'key'         => 'sync_data',
 						'title'       => __( 'Add Training Data', 'echo-knowledge-base' ),
 						'description' => __( 'Select content and sync it to AI storage.', 'echo-knowledge-base' ),
 						'completed'   => $has_synced_data,
@@ -539,6 +532,7 @@ class EPKB_AI_Admin_Page {
 
 				$steps = array(
 					array(
+						'key'         => 'sync_data',
 						'title'       => __( 'Add Training Data', 'echo-knowledge-base' ),
 						'description' => __( 'Select content and sync it to AI storage.', 'echo-knowledge-base' ),
 						'completed'   => $has_synced_data,

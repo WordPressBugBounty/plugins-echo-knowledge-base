@@ -7,7 +7,7 @@ Tags: knowledge base, documentation, ai, chat, faq
 Requires at least: 5.3
 Tested up to: 7.2
 Requires PHP: 5.6
-Stable tag: 17.410.3
+Stable tag: 17.440.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,11 +52,24 @@ Designed with a modern and professional appearance by default, the plugin offers
 
 ## FREE AI FEATURES (Optional)
 
-All AI features are completely optional and **disabled by default**. You can enable them at any time if you choose to use AI-powered capabilities.
+All AI features are completely optional and **disabled by default**. You can enable them at any time if you choose to use AI-powered capabilities. Connect your own OpenAI or Google Gemini API key.
 
-* **AI Chat (Chatbot)**: Add a frontend chat dialog where users and visitors can ask questions and get instant AI-powered answers based on on your Knowledge Base, FAQs, internal documentation, notes, and any other source of information.
+* **AI Chat (Chatbot)**: Add a frontend chat dialog where users and visitors can ask questions and get instant AI-powered answers based on your Knowledge Base articles.
+  * **Source References** - answers link to the articles they are based on
+  * **Flexible Display** - show the chat everywhere or only on selected pages, with up to five locations that each use their own training data
+  * **Customizable Widget** - adjust colors, texts, welcome message, and launcher position; visitors can copy answers and expand the chat window
+  * **Custom AI Instructions** - guide the tone and behavior of AI answers
+  * **Chat History** - review visitor conversations in the admin
 
 * **AI Search**: When users search, results show relevant KB articles plus an 'Ask AI' button to dive deeper with the same query.
+  * **Source References** - AI answers link to the articles they are based on
+  * **Immediate AI Query** - optionally show the AI answer as soon as the search is submitted
+  * **Continue in AI Chat** - visitors can move from an AI Search answer to AI Chat to ask follow-up questions
+  * **Custom AI Instructions and Search History** - guide AI answers and review what visitors searched for
+
+* **AI Training Data**: Choose which KB articles the AI learns from, organize them into multiple data collections, and send them to your AI provider from one screen.
+
+* **OpenAI and Google Gemini Models**: Choose your AI provider and pick the fastest, smartest, or balanced AI behavior for AI Chat and AI Search.
 
 * **AI Content Analysis**: Automatically analyze your knowledge base articles for quality and optimization. Get AI-powered insights including:
   * **Tags Analysis** - Optimize article tags and categories for better organization and SEO
@@ -73,22 +86,40 @@ All AI features are completely optional and **disabled by default**. You can ena
 
 * **Articles Import and Export**: Import or export articles and categories using CSV or XML formats for easy migration or backup.
 
-* **AI Smart Search**: Display intelligent search results with optional multi-panel sections
-
 * **User Feedback System**: Gather valuable insights with article upvote/downvote and feedback forms.
 
 * **Article Links**: Turn any article into a link that points to PDFs, external documentation, videos, or other resources.
 
-* **AI Features**:
-   * Content Gap Analysis
-   * **AI Quiz Generation** - generate quiz drafts from KB articles, then review and edit the title, intro, questions, answers, and explanations before publishing
-   * Expand training to include notes, posts, pages, and custom post types
-   * **Email Notifications** for AI insights
-   * **Human Agent Handoff** – lets users escalate from AI to your support team
-   * **Feedback Buttons** – collect thumbs-up/down ratings on AI responses
-   * **PDF to Articles** – upload PDF files and convert them into KB articles with optional AI formatting that organizes content into headings, lists, and paragraphs
-   * **PDF to Notes** – upload PDF files via drag-and-drop or the Media Library and convert them into AI training notes to expand your AI's knowledge beyond KB articles
-   * **AI Chat Access Control** – restrict who can use AI Chat: everyone, logged-in users only, or specific WordPress roles. Set different access rules for each chat location
+
+## PRO AI FEATURES
+
+* **AI Smart Search**: Display AI search results in a multi-section layout with AI Answer, Matching Articles, Step-by-Step Instructions, Helpful Tips, Related Questions, Related Keywords, Glossary Terms, and Contact Us. Arrange sections in columns, customize the prompt of each section, and embed the search anywhere with the `[ai-smart-search]` shortcode.
+
+* **Advanced Training Data Sources**: Train the AI on posts, pages, custom post types, and private AI Notes in addition to KB articles.
+
+* **Training Data Auto-Sync**: Keep AI up to date without manual syncing. New and edited content is sent to AI in the background, newly published content can be added to a data collection, and content that is unpublished, made private, or password-protected is removed from AI.
+
+* **PDF Tools**:
+  * **Upload PDFs** – add PDF documents to your AI data collections so AI Chat and AI Search can answer from them
+  * **PDF to Notes** – upload PDF files via drag-and-drop or the Media Library and convert them into AI training notes to expand your AI's knowledge beyond KB articles
+  * **PDF to Articles** – upload PDF files and convert them into KB articles with optional AI formatting that organizes content into headings, lists, and paragraphs
+
+* **AI Chat Enhancements**:
+  * **Human Agent Handoff** – lets users escalate from AI to your support team by email, with the conversation included; show the handoff button always, after the first response, or when a keyword is used
+  * **Feedback Buttons** – collect thumbs-up/down ratings on AI responses
+  * **Location Settings** – give each chat location its own widget header title, welcome message, and AI instructions
+  * **Access Control** – restrict who can use AI Chat: everyone, logged-in users only, or specific WordPress roles. Set different access rules for each chat location
+  * **AI Chat Analytics** – track conversations, messages, satisfaction rate, handoff rate, and the pages where visitors chat the most
+
+* **Email Notifications**: Receive a daily email summary of AI Chat and AI Search activity at your chosen time.
+
+* **AI Quiz Generation**: Generate quiz drafts from KB articles, then review and edit the title, intro, questions, answers, and explanations before publishing.
+
+* **AI Glossary Term Generator**: Let AI scan your KB articles and suggest glossary terms with definitions, then review, edit, and approve them before adding.
+
+* **AI Content Analysis**:
+  * **Content Gap Analysis** – find missing information and unanswered questions in your articles, with recommendations for improvement
+  * **AI Tag Suggestions** – get broad and specific tag suggestions for each article to improve organization and discoverability
 
 See the [official website](https://www.echoknowledgebase.com/bundle-pricing/) for more details on Pro features.
 
@@ -208,9 +239,9 @@ After activation, here’s how to build your knowledge base in minutes:
 
 4. **Add AI Features (Optional):**
 
-   * Enter your OpenAI API key in the AI settings (this key is needed to enable AI Chatbot and AI Search features).
-   * Once configured, your AI Chatbot will be live on the front-end and the “Ask AI” option will appear on search result pages.
-   * Use AI writing assistance in the editor to help create or improve articles (e.g., check grammar or generate an outline).
+   * Go to **Knowledge Base → AI**, choose OpenAI or Google Gemini, and enter your API key (the key is needed for AI Chat and AI Search).
+   * On the Training Data tab, choose the KB articles the AI should learn from and send them to AI.
+   * Enable AI Chat and AI Search. The chat dialog appears on the front-end and the “Ask AI” option appears on search result pages.
 
 For detailed setup and configuration instructions, please visit our [Documentation](https://www.echoknowledgebase.com/documentation/).
 
@@ -250,18 +281,18 @@ For detailed setup and configuration instructions, please visit our [Documentati
 **Q: What AI features are included?**
 **A:** Our AI integration provides:
 
-* **AI-powered chatbot** – Provides instant Q\&A using your knowledge base content.
+* **AI-powered chatbot** – Provides instant Q\&A using your knowledge base content, with source references, a customizable chat widget, and chat history.
 * **AI-enhanced search** – Offers direct answer suggestions on your search results page via the "Ask AI" feature.
-* **AI Content Analysis (PRO)** – Automatically analyzes articles for tags usage, readability, and content gaps. Helps you prioritize which articles to improve based on traffic and provides actionable recommendations.
-* **Writing assistance tools** – Helps with content creation (grammar and spell checking, plus article outline generation).
-* **Intelligent content organization** – Recommends improvements to structure your knowledge base based on content analysis.
+* **AI Training Data** – Lets you choose which KB articles the AI learns from and organize them into data collections.
+* **AI Content Analysis** – Analyzes articles for tags usage and readability. Content gap analysis and AI tag suggestions are available with AI Features Pro.
 
 **Q: How do I set up the AI features?**
 **A:** Setting up AI features is quick and easy:
 
-1. Obtain an API key from OpenAI (for the ChatGPT integration) and add it in **Knowledge Base → AI Settings**.
-2. Enable the AI features you want (ChatGPT like chatbot, search integration, writing assistance) – they should start working immediately using your existing content.
-3. (Pro) If you have **Echo Knowledge Base Pro**, you can include additional content like pages and posts in the AI’s training data for even better answers.
+1. Obtain an API key from OpenAI or Google Gemini and add it in **Knowledge Base → AI**.
+2. On the Training Data tab, choose the KB articles the AI should learn from and send them to AI.
+3. Enable the AI features you want (AI Chat, AI Search) – they answer questions using the content you sent to AI.
+4. (Pro) If you have **AI Features Pro**, you can include additional content like pages, posts, notes, and PDFs in the AI’s training data for even better answers, and keep it up to date with Auto-Sync.
 
 *(For more details, see our [AI Integration Guide](https://www.echoknowledgebase.com/documentation/setup-ai-provider-and-key/) in the documentation.)*
 
@@ -295,12 +326,14 @@ You can safely update via the WordPress dashboard whenever a new version is avai
 **Q: What features are included in the Pro version?**
 **A:** Echo Knowledge Base **Pro** unlocks a range of advanced features and add-ons:
 
-* **AI Content Analysis:** Automatically evaluate article quality with tags analysis, readability scoring, and gap analysis. Prioritize improvements based on article traffic and get AI-powered recommendations to enhance your documentation.
+* **AI Content Gap Analysis and Tag Suggestions:** Find missing information and unanswered questions in your articles and get AI-suggested tags, in addition to the free tags analysis and readability scoring.
 * **AI Smart Search:** Display intelligent search results in a dialog with multiple sections (AI Answer, Matching Articles, Step-by-Step Instructions, Related Keywords, You Can Also Ask, Glossary Terms, Helpful Tips, Contact Us), fully customizable layout, and embeddable via shortcode anywhere on your site.
 * **AI Quiz Generation:** Generate quiz drafts from KB articles with AI, then fine-tune the title, intro, questions, answers, and explanations before publishing.
 * **Content Protection (Access Manager):** Restrict knowledge base access to specific users, roles, or groups – ideal for private or internal documentation.
 * **Unlimited Knowledge Bases:** Create multiple knowledge bases with separate content (useful for different products or user groups).
-* **Extended AI Features:** Train the AI on additional content sources beyond your KB (like pages, posts, or custom post types), upload PDFs and convert them into AI training notes, receive daily email notifications summarizing AI Chat and Search activity, and access advanced AI tools.
+* **Extended AI Training Data:** Train the AI on additional content sources beyond your KB (like pages, posts, custom post types, and private notes), upload PDFs or convert them into AI training notes and KB articles, and keep everything up to date with Training Data Auto-Sync.
+* **AI Chat Enhancements:** Human agent handoff, feedback buttons, per-location header title, welcome message and AI instructions, access control by login status or user role, AI Chat analytics, and daily email notifications summarizing AI Chat and Search activity.
+* **AI Glossary Term Generator:** Let AI suggest glossary terms and definitions from your KB articles, then review and approve them.
 * **Advanced Search Analytics:** Track what users search for, see top search terms, and find out when searches return no results (so you can fill the gaps).
 * **Article Rating & Feedback:** Enable users to rate articles and leave feedback, with analytics to show you the most helpful or lacking content.
 * **Custom Links (PDFs & External):** Turn articles into direct links to PDFs, external URLs, or other resources while still listing them in your KB.
@@ -350,8 +383,24 @@ For a full comparison and pricing, visit our [Pricing Page](https://www.echoknow
 
 == Changelog ==
 
+= 17.440.0 =
+Release Date: Dec 21, 2026
+* New: AI Search - Access Control setting to limit AI Search to logged-in users or selected WordPress roles (requires AI Features Pro)
+* Update: AI Training Data - content that is unpublished, made private or password-protected is removed from the AI provider in every collection, with or without Auto-Sync
+* Update: AI Training Data - opening the Training Data tab no longer waits for the AI provider when it finds content to remove
+* Update: AI Search and AI Chat settings show a warning when both use the same collection with different Access Control
+* Update: AI Dashboard warns when content is waiting to be removed from AI and WP Cron is disabled
+* Update: Access Manager - restricted content is not sent to AI or linked in AI answers; Auto-Sync is not available with Access Manager
+* Fix: AI answers link an article reference only when the article is public
+* Fix: AI Training Data collection settings are no longer reset to defaults when the stored AI provider name differs or the settings cannot be read
+* Fix: PHP 8.5 deprecation notice in the Drill Down layout
+
+= 17.420.0 =
+Release Date: Dec 18, 2026
+* New: AI Chat - Human Handoff Success Message setting customizes the confirmation shown after a visitor submits the handoff form (PRO)
+
 = 17.410.3 =
-Release Date: Dec 16, 2026
+Release Date: Dec 15, 2026
 * New: AI Training Data Auto-Sync - new and edited content of a collection is sent to AI automatically in the background (PRO)
 * New: AI Training Data Auto-Sync - newly published content can be added to a collection and sent to AI automatically (PRO)
 * New: AI Chat - each chat Location can have its own widget header title, welcome message and AI instructions (PRO)

@@ -38,6 +38,7 @@ class EPKB_AI_Chat_Tab {
 			'ai_config' => $ai_config,
 			'is_ai_features_pro_enabled' => $has_ai_features_pro,
 			'collection_issues' => self::get_collection_issues( $ai_config ),
+			'access_discrepancies' => EPKB_AI_Search_Tab::get_access_discrepancies( $ai_config ),
 			'widget_config' => $default_widget_config,
 			'all_widgets' => EPKB_AI_Chat_Widget_Config_Specs::get_all_widget_configs(),
 			'setup_steps' => EPKB_AI_Admin_Page::get_setup_steps_for_tab( 'chat' )
@@ -379,9 +380,9 @@ class EPKB_AI_Chat_Tab {
 			$tab_fields["ai_chat_display_url_patterns{$suffix}"] = array(
 				'type' => 'textarea',
 				'label' => __( 'URL Patterns', 'echo-knowledge-base' ),
-				'value' => isset( $ai_config["ai_chat_display_url_patterns{$suffix}"] ) ? str_replace( ',', "\n", $ai_config["ai_chat_display_url_patterns{$suffix}"] ) : '',
-				'placeholder' => '/' . __( 'sample-page', 'echo-knowledge-base' ) . "/\n/" . __( 'docs', 'echo-knowledge-base' ) . "/*\n/" . __( 'help', 'echo-knowledge-base' ) . '/*',
-				'description' => __( 'Enter one URL pattern per line. Use * as wildcard', 'echo-knowledge-base' ),
+				'value' => $ai_config["ai_chat_display_url_patterns{$suffix}"],
+				// the example lives in the description: a placeholder was mistaken for saved patterns that could not be deleted
+				'description' => __( 'Enter one URL pattern per line. Use * as wildcard', 'echo-knowledge-base' ) . '. ' . __( 'Example', 'echo-knowledge-base' ) . ': /docs/*',
 				'rows' => 3,
 				'field_class' => 'epkb-ai-chat-url-patterns'
 			);
@@ -604,6 +605,13 @@ class EPKB_AI_Chat_Tab {
 					'description' => __( 'Displayed below the handoff form before submission.', 'echo-knowledge-base' ),
 					'rows' => 3
 				),
+				'ai_chat_handoff_success_message' => array(
+					'type' => 'textarea',
+					'label' => __( 'Success Message', 'echo-knowledge-base' ),
+					'value' => $ai_config['ai_chat_handoff_success_message'],
+					'description' => __( 'Displayed after the visitor submits the handoff form. Line breaks are preserved, so you can list phone numbers or other contact details on separate lines.', 'echo-knowledge-base' ),
+					'rows' => 4
+				),
 			)
 		);
 	}
@@ -635,11 +643,11 @@ class EPKB_AI_Chat_Tab {
 	}
 
 	/**
-	 * Get all WordPress roles for access control checkboxes
+	 * Get all WordPress roles for access control checkboxes; also used by AI Search
 	 *
 	 * @return array
 	 */
-	private static function get_wp_roles_for_display() {
+	public static function get_wp_roles_for_display() {
 		$roles = wp_roles()->get_names();
 		$options = array();
 		foreach ( $roles as $role_key => $role_name ) {

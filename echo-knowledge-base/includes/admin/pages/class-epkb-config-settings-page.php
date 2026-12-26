@@ -3108,8 +3108,8 @@ class EPKB_Config_Settings_Page {
 		'data'    	=> [ 'target' => 'search-options-mp' ],
 	];
 
-	// Main Page Search Button (AI Search) - only show if AI Search is enabled
-	if ( $this->asea_enabled && EPKB_AI_Utilities::is_ai_search_smart_enabled() ) {
+	// Main Page Search Button (AI Search) - only show if AI Search is enabled; settings do not depend on whether this user may use AI Search
+	if ( $this->asea_enabled && EPKB_AI_Utilities::is_ai_search_smart_enabled( true ) ) {
 		$dedicated_module_boxes_config['main-page-search-button'] = [
 			'module'    => 'search',
 			'title'     => esc_html__( 'Search Button', 'echo-knowledge-base' ),

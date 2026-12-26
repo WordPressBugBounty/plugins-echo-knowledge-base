@@ -127,7 +127,7 @@ class EPKB_AI_PRO_Features_Tab {
 	 * @return array
 	 */
 	private static function get_pro_features() {
-		return array(
+		return array_values( array_filter( array(
 			array(
 				'id'          => 'advanced-training',
 			'title'       => __( 'Advanced Training Data Sources', 'echo-knowledge-base' ),
@@ -142,7 +142,7 @@ class EPKB_AI_PRO_Features_Tab {
 
 				'image' => esc_url( Echo_Knowledge_Base::$plugin_url . 'img/ad/ai-pro-features-training-data.png' )
 			),
-			array(
+			EPKB_Utilities::is_amag_on() ? null : array(		// Auto-Sync is not available with Access Manager
 				'id' => 'training-data-auto-sync',
 				'title' => __( 'AI Training Data Auto-Sync', 'echo-knowledge-base' ),
 				'description' => __( 'Keep AI up to date without manual syncing. Turn on Auto-Sync for each Data Collection under Send Data to AI.', 'echo-knowledge-base' ),
@@ -335,7 +335,7 @@ class EPKB_AI_PRO_Features_Tab {
 			// 	'badge' => __( 'upcoming feature', 'echo-knowledge-base' ),
 			// 	'badge_type' => 'coming-soon'
 			// )
-		);
+		) ) );
 	}
 
 	/**

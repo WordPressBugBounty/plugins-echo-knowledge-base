@@ -9,6 +9,7 @@
 class EPKB_AI_Log {
 
 	const EPKB_AI_LOGS_OPTION_NAME = 'epkb_ai_logs';
+	const MAX_CONTEXT_BYTES = 3000; // Allow 500 four-byte characters in the provider response plus request metadata.
 
 	/**
 	 * Add a log entry
@@ -25,7 +26,6 @@ class EPKB_AI_Log {
 
 		$max_logs = 50; // FIFO - when limit reached, oldest log is removed
 		$max_message_length = 800;
-		$max_context_size = 2000; // Increased to capture full AI error responses
 
 		// Handle WP_Error objects
 		if ( is_wp_error( $message ) ) {
@@ -52,16 +52,16 @@ class EPKB_AI_Log {
 		// Strip tags but keep raw characters for logging (escaping happens on display)
 		$message = wp_strip_all_tags( $message );
 
-		// Truncate message if too long
-		if ( strlen( $message ) > $max_message_length ) {
-			$message = substr( $message, 0, $max_message_length - 3 ) . '...';
+		// Truncate message if too long; cut by characters: a multibyte character cut in half (e.g. in Japanese text) makes the database reject the whole log
+		if ( mb_strlen( $message ) > $max_message_length ) {
+			$message = mb_substr( $message, 0, $max_message_length - 3 ) . '...';
 		}
 
 		// Enrich vector store logs with collection ID
 		$context = self::maybe_add_collection_id( $context );
 
 		// Sanitize and limit context
-		$context = self::sanitize_log_context( $context, $max_context_size );
+		$context = self::sanitize_log_context( $context );
 
 		// Get existing logs
 		$logs = get_option( self::EPKB_AI_LOGS_OPTION_NAME, array() );
@@ -116,7 +116,7 @@ class EPKB_AI_Log {
 		return array_map( function ( $log ) {
 			// Ensure no sensitive data is exposed
 			if ( isset( $log['context'] ) && is_array( $log['context'] ) ) {
-				$log['context'] = self::sanitize_log_context( $log['context'], 2000 );
+				$log['context'] = self::sanitize_log_context( $log['context'] );
 			}
 			return $log;
 		}, $logs );
@@ -147,10 +147,9 @@ class EPKB_AI_Log {
 	 * Sanitize log context to remove sensitive information
 	 *
 	 * @param array $context
-	 * @param int $max_size
 	 * @return array
 	 */
-	private static function sanitize_log_context( $context, $max_size ) {
+	private static function sanitize_log_context( $context ) {
 		if ( !is_array( $context ) ) {
 			return array();
 		}
@@ -188,7 +187,7 @@ class EPKB_AI_Log {
 			if ( is_string( $value ) ) {
 				// Allow debug keys to have more data (up to 1000 chars for full error responses)
 				$max_length = in_array( $key, $debug_keys, true ) ? 1000 : 100;
-				$sanitized[ $key ] = wp_strip_all_tags( substr( $value, 0, $max_length ) );
+				$sanitized[ $key ] = wp_strip_all_tags( mb_substr( $value, 0, $max_length ) );
 			} elseif ( is_float( $value ) ) {
 				$sanitized[ $key ] = number_format( $value, 1, '.', '' );
 			} elseif ( is_numeric( $value ) ) {
@@ -209,9 +208,9 @@ class EPKB_AI_Log {
 
 		// Check serialized size
 		$serialized = serialize( $sanitized );
-		if ( strlen( $serialized ) > $max_size ) {
+		if ( strlen( $serialized ) > self::MAX_CONTEXT_BYTES ) {
 			// Truncate to most important keys, including debug keys for AI errors
-			$important_keys = array( 'error_code', 'status', 'user_id', 'action', 'raw_response_body', 'response_code', 'request_endpoint', 'collection_id' );
+			$important_keys = array( 'title', 'item_id', 'error_code', 'status', 'user_id', 'action', 'raw_response_body', 'response_code', 'request_endpoint', 'collection_id' );
 			$truncated = array();
 			foreach ( $important_keys as $key ) {
 				if ( isset( $sanitized[ $key ] ) ) {
@@ -409,7 +408,7 @@ class EPKB_AI_Log {
 		$sanitized = array();
 		foreach ( $array as $key => $value ) {
 			if ( is_string( $value ) ) {
-				$sanitized[ $key ] = wp_strip_all_tags( substr( $value, 0, 200 ) );
+				$sanitized[ $key ] = wp_strip_all_tags( mb_substr( $value, 0, 200 ) );
 			} elseif ( is_numeric( $value ) || is_bool( $value ) ) {
 				$sanitized[ $key ] = $value;
 			} elseif ( is_array( $value ) ) {
@@ -475,8 +474,8 @@ class EPKB_AI_Log {
 		}
 
 		// Truncate long messages
-		if ( strlen( $message ) > 200 ) {
-			$message = substr( $message, 0, 197 ) . '...';
+		if ( mb_strlen( $message ) > 200 ) {
+			$message = mb_substr( $message, 0, 197 ) . '...';
 		}
 
 		return $message;

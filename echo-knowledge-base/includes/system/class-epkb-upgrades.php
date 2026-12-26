@@ -234,6 +234,18 @@ class EPKB_Upgrades {
 			self::upgrade_to_v17_1_0();
 		}
 
+		if ( version_compare( $last_version, '17.430.0', '<' ) ) {
+			self::upgrade_to_v17_430_0();
+		}
+	}
+
+	/**
+	 * Apply training table schema 1.4 to index item_id for bulk article removals.
+	 */
+	private static function upgrade_to_v17_430_0() {
+		// All KBs share the training table, so a site with the table is checked once per request; a site that has not set up AI has no table
+		// and only looks for it (one query per KB)
+		new EPKB_AI_Training_Data_DB( true );
 	}
 
 	/**

@@ -739,6 +739,7 @@
 #epkb-ai-chat-widget-root .epkb-ai-chat-widget .epkb-ai-chat-window .epkb-ai-chat-handoff-intro--success {
   color: #166534;
   font-weight: 500;
+  white-space: pre-line;
 }
 #epkb-ai-chat-widget-root .epkb-ai-chat-widget .epkb-ai-chat-window .epkb-ai-chat-handoff-field {
   display: flex;

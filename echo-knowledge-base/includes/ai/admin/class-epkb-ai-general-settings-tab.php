@@ -21,7 +21,7 @@ class EPKB_AI_General_Settings_Tab {
 			'settings_sections' => self::get_settings_sections( $ai_config ),
 			'ai_config' => $ai_config,
 			'has_kb_ai_collection' => self::any_kb_has_ai_collection(),
-			'info_box' => self::get_info_box_config(),
+			'info_box' => EPKB_Utilities::is_amag_on() ? null : self::get_info_box_config(),	// Access Manager: no Auto-Sync and its own role model
 			'setup_steps' => EPKB_AI_Admin_Page::get_setup_steps_for_tab( 'general-settings' )
 		);
 	}

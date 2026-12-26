@@ -504,7 +504,7 @@ class EPKB_AI_REST_Content_Analysis_Controller extends EPKB_AI_REST_Base_Control
 			return $this->create_rest_response( array( 'success' => false, 'message' => __( 'Article not found', 'echo-knowledge-base' ) ), 404 );
 		}
 
-		$is_post_eligible_for_ai_training = EPKB_AI_Utilities::is_post_eligible_for_ai_training( $post );
+		$is_post_eligible_for_ai_training = EPKB_AI_Utilities::is_post_eligible_for_ai_training( $post, false );
 		if ( is_wp_error( $is_post_eligible_for_ai_training ) ) {
 			return $this->create_rest_response( array( 'success' => false, 'message' => $is_post_eligible_for_ai_training->get_error_message() ), 400 );
 		}
@@ -588,7 +588,7 @@ class EPKB_AI_REST_Content_Analysis_Controller extends EPKB_AI_REST_Base_Control
 			return $this->create_rest_response( array( 'success' => false, 'message' => __( 'Article not found', 'echo-knowledge-base' ) ), 404 );
 		}
 
-		$is_post_eligible_for_ai_training = EPKB_AI_Utilities::is_post_eligible_for_ai_training( $post );
+		$is_post_eligible_for_ai_training = EPKB_AI_Utilities::is_post_eligible_for_ai_training( $post, false );
 		if ( is_wp_error( $is_post_eligible_for_ai_training ) ) {
 			return $this->create_rest_response( array( 'success' => false, 'message' => $is_post_eligible_for_ai_training->get_error_message() ), 400 );
 		}
@@ -678,7 +678,7 @@ class EPKB_AI_REST_Content_Analysis_Controller extends EPKB_AI_REST_Base_Control
 			return $this->create_rest_response( array( 'success' => false, 'message' => __( 'Article not found', 'echo-knowledge-base' ) ), 404 );
 		}
 
-		$is_post_eligible_for_ai_training = EPKB_AI_Utilities::is_post_eligible_for_ai_training( $post );
+		$is_post_eligible_for_ai_training = EPKB_AI_Utilities::is_post_eligible_for_ai_training( $post, false );
 		if ( is_wp_error( $is_post_eligible_for_ai_training ) ) {
 			return $this->create_rest_response( array( 'success' => false, 'message' => $is_post_eligible_for_ai_training->get_error_message() ), 400 );
 		}
@@ -896,7 +896,7 @@ class EPKB_AI_REST_Content_Analysis_Controller extends EPKB_AI_REST_Base_Control
 		$articles = array();
 		foreach ( $query->posts as $post ) {
 
-			$is_post_eligible_for_ai_training = EPKB_AI_Utilities::is_post_eligible_for_ai_training( $post );
+			$is_post_eligible_for_ai_training = EPKB_AI_Utilities::is_post_eligible_for_ai_training( $post, false );
 			if ( is_wp_error( $is_post_eligible_for_ai_training ) ) {
 				continue;
 			}
@@ -1038,7 +1038,7 @@ class EPKB_AI_REST_Content_Analysis_Controller extends EPKB_AI_REST_Base_Control
 			return $this->create_rest_response( array( 'success' => false, 'message' => __( 'Article not found', 'echo-knowledge-base' ) ), 404 );
 		}
 
-		$is_post_eligible_for_ai_training = EPKB_AI_Utilities::is_post_eligible_for_ai_training( $post );
+		$is_post_eligible_for_ai_training = EPKB_AI_Utilities::is_post_eligible_for_ai_training( $post, false );
 		if ( is_wp_error( $is_post_eligible_for_ai_training ) ) {
 			return $this->create_rest_response( array( 'success' => false, 'message' => $is_post_eligible_for_ai_training->get_error_message() ), 400 );
 		}
@@ -1187,7 +1187,7 @@ class EPKB_AI_REST_Content_Analysis_Controller extends EPKB_AI_REST_Base_Control
 			return $this->create_rest_response( array( 'success' => false, 'message' => __( 'Article not found', 'echo-knowledge-base' ) ), 404 );
 		}
 
-		$is_post_eligible_for_ai_training = EPKB_AI_Utilities::is_post_eligible_for_ai_training( $post );
+		$is_post_eligible_for_ai_training = EPKB_AI_Utilities::is_post_eligible_for_ai_training( $post, false );
 		if ( is_wp_error( $is_post_eligible_for_ai_training ) ) {
 			return $this->create_rest_response( array( 'success' => false, 'message' => $is_post_eligible_for_ai_training->get_error_message() ), 400 );
 		}
@@ -1284,7 +1284,7 @@ class EPKB_AI_REST_Content_Analysis_Controller extends EPKB_AI_REST_Base_Control
 			return $this->create_rest_response( array( 'success' => false, 'message' => __( 'Article not found', 'echo-knowledge-base' ) ), 404 );
 		}
 
-		$is_post_eligible_for_ai_training = EPKB_AI_Utilities::is_post_eligible_for_ai_training( $post );
+		$is_post_eligible_for_ai_training = EPKB_AI_Utilities::is_post_eligible_for_ai_training( $post, false );
 		if ( is_wp_error( $is_post_eligible_for_ai_training ) ) {
 			return $this->create_rest_response( array( 'success' => false, 'message' => $is_post_eligible_for_ai_training->get_error_message() ), 400 );
 		}
@@ -1345,7 +1345,7 @@ class EPKB_AI_REST_Content_Analysis_Controller extends EPKB_AI_REST_Base_Control
 			return $this->create_rest_response( array( 'success' => false, 'message' => __( 'Article not found', 'echo-knowledge-base' ) ), 404 );
 		}
 
-		$is_post_eligible_for_ai_training = EPKB_AI_Utilities::is_post_eligible_for_ai_training( $post );
+		$is_post_eligible_for_ai_training = EPKB_AI_Utilities::is_post_eligible_for_ai_training( $post, false );
 		if ( is_wp_error( $is_post_eligible_for_ai_training ) ) {
 			return $this->create_rest_response( array( 'success' => false, 'message' => $is_post_eligible_for_ai_training->get_error_message() ), 400 );
 		}
@@ -1401,7 +1401,7 @@ class EPKB_AI_REST_Content_Analysis_Controller extends EPKB_AI_REST_Base_Control
 			return $this->create_rest_response( array( 'success' => false, 'message' => __( 'Article not found', 'echo-knowledge-base' ) ), 404 );
 		}
 
-		$is_post_eligible_for_ai_training = EPKB_AI_Utilities::is_post_eligible_for_ai_training( $post );
+		$is_post_eligible_for_ai_training = EPKB_AI_Utilities::is_post_eligible_for_ai_training( $post, false );
 		if ( is_wp_error( $is_post_eligible_for_ai_training ) ) {
 			return $this->create_rest_response( array( 'success' => false, 'message' => $is_post_eligible_for_ai_training->get_error_message() ), 400 );
 		}

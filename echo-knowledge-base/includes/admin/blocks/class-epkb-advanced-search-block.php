@@ -857,8 +857,8 @@ final class EPKB_Advanced_Search_Block extends EPKB_Abstract_Block {
 			),
 		);
 
-		// Remove AI Search Button group if AI Search is not enabled
-		if ( ! EPKB_AI_Utilities::is_ai_search_smart_enabled() ) {
+		// Remove AI Search Button group if AI Search is not enabled; block settings do not depend on whether this user may use AI Search
+		if ( ! EPKB_AI_Utilities::is_ai_search_smart_enabled( true ) ) {
 			unset( $ui_config['style']['groups']['ai_search_button'] );
 		}
 

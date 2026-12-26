@@ -239,7 +239,7 @@ function epkb_load_public_resources() {
 			'copy_user_label'                 => esc_html__( 'User', 'echo-knowledge-base' ),
 			'copy_ai_label'                   => esc_html__( 'AI', 'echo-knowledge-base' ),
 			'handoff_intro_message'           => esc_html__( 'Connecting you with a human agent now. Please provide your details below.', 'echo-knowledge-base' ),
-			'handoff_success_message'         => esc_html__( 'Thanks! Our team will reach out via email shortly.', 'echo-knowledge-base' ),
+			'handoff_success_message'         => esc_html( EPKB_AI_Config_Specs::get_ai_config_value( 'ai_chat_handoff_success_message' ) ),
 			'handoff_error_message'           => esc_html__( 'Unable to submit your request. Please try again.', 'echo-knowledge-base' ),
 			'handoff_i18n'                    => array(
 				'form_title'          => esc_html( $handoff_heading ),

@@ -153,7 +153,8 @@ class EPKB_AI_Training_Data_Tab {
 	}
 
 	/**
-	 * Determine whether the active collection should be reconciled during tab load.
+	 * Determine whether the active collection should be reconciled during this page load. Every AI admin page load counts, not only one that opens
+	 * on the Training Data tab: the tabs switch without a page load, so an admin who starts on the Dashboard would otherwise see unreconciled rows.
 	 *
 	 * Manual refresh bypasses this cooldown through the REST endpoint.
 	 *
@@ -164,10 +165,6 @@ class EPKB_AI_Training_Data_Tab {
 
 		$collection_id = absint( $collection_id );
 		if ( empty( $collection_id ) ) {
-			return false;
-		}
-
-		if ( EPKB_Utilities::get( 'active_tab', 'dashboard' ) !== 'training-data' ) {
 			return false;
 		}
 

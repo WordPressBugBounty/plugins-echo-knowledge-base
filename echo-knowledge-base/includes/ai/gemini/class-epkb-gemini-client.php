@@ -376,7 +376,7 @@ class EPKB_Gemini_Client {
 		if ( empty( $error_message ) ) {
 			if ( ! empty( $body ) ) {
 				// Use the raw body as error message (e.g., "upstream connect error...")
-				$error_message = 'AI ERROR: ' . ( strlen( $body ) > 200 ? substr( $body, 0, 200 ) . '...' : $body );
+				$error_message = 'AI ERROR: ' . ( mb_strlen( $body ) > 200 ? mb_substr( $body, 0, 200 ) . '...' : $body );
 			} else {
 				$error_message = 'AI ERROR: HTTP ' . $status_code . ' ' . $response_message;
 			}
@@ -502,7 +502,7 @@ class EPKB_Gemini_Client {
 
 		// Include raw body for debugging (truncated if too long)
 		if ( ! empty( $body ) ) {
-			$error_data['raw_body'] = strlen( $body ) > 500 ? substr( $body, 0, 500 ) . '...' : $body;
+			$error_data['raw_body'] = mb_strlen( $body ) > 500 ? mb_substr( $body, 0, 500 ) . '...' : $body;
 		}
 
 		// Include rate limit headers if available

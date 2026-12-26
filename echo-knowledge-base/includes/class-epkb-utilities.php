@@ -1669,7 +1669,7 @@ class EPKB_Utilities {
 				break;
 
 			case EPKB_Layout::CLASSIC_LAYOUT:
-			case EPKB_Layout::DRILL_DOWN_LAYOUT;
+			case EPKB_Layout::DRILL_DOWN_LAYOUT:
 			case 'Module':
 				$a_tag_class = 'epkb-ml-article-container';
 				$outer_span = 'epkb-article-inner';

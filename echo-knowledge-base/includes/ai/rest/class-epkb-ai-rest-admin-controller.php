@@ -217,7 +217,8 @@ class EPKB_AI_REST_Admin_Controller extends EPKB_AI_REST_Base_Controller {
 
 		// Handle KB collection mappings if provided
 		if ( ! empty( $settings['kb_collection_mappings'] ) && is_array( $settings['kb_collection_mappings'] ) ) {
-			$kb_config_db = new EPKB_KB_Config_DB();
+			// the shared instance keeps its cache in step, so the access discrepancies below see the new mappings
+			$kb_config_db = epkb_get_instance()->kb_config_obj;
 
 			foreach ( $settings['kb_collection_mappings'] as $kb_id => $collection_id ) {
 				$kb_id = absint( $kb_id );
@@ -248,6 +249,7 @@ class EPKB_AI_REST_Admin_Controller extends EPKB_AI_REST_Base_Controller {
 			'message' => __( 'Settings saved successfully.', 'echo-knowledge-base' ),
 			'settings' => $updated_ai_config,
 			'ai_config' => $updated_ai_config,
+			'access_discrepancies' => EPKB_AI_Search_Tab::get_access_discrepancies( $updated_ai_config ),
 		);
 
 		if ( $is_chat_settings_context ) {

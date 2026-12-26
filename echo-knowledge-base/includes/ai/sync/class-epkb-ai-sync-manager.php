@@ -53,7 +53,7 @@ class EPKB_AI_Sync_Manager {
 				return $unavailable_source_code;
 			}
 			if ( ! empty( $unavailable_source_code ) ) {
-				EPKB_AI_Log::add_log( 'Post excluded from sync: ' . $unavailable_source_code, array( 'post_id' => $post_id, 'collection_id' => $collection_id ) );
+				EPKB_AI_Log::add_log( 'Post excluded from sync: ' . $unavailable_source_code, array( 'title' => $existing_record->title, 'item_id' => $post_id, 'collection_id' => $collection_id ) );
 				// translators: %s is the reason code, e.g. post_not_published
 				return new WP_Error( 'post_ineligible', sprintf( __( 'Post is no longer eligible for AI training (%s)', 'echo-knowledge-base' ), $unavailable_source_code ) );
 			}
@@ -62,7 +62,7 @@ class EPKB_AI_Sync_Manager {
 		// Get or create vector store (use $this->vector_store to ensure current_store_id is set for Gemini)
 		$vector_store_id = $this->vector_store->get_or_create_vector_store( $collection_id );
 		if ( is_wp_error( $vector_store_id ) ) {
-			EPKB_AI_Log::add_log( $vector_store_id, array( 'item_id' => $post_id, 'collection_id' => $collection_id, 'message' => 'Failed to get or create vector store' ) );
+			EPKB_AI_Log::add_log( $vector_store_id, array( 'title' => empty( $existing_record ) ? '' : $existing_record->title, 'item_id' => $post_id, 'collection_id' => $collection_id, 'message' => 'Failed to get or create vector store' ) );
 			return $vector_store_id;
 		}
 
@@ -114,7 +114,7 @@ class EPKB_AI_Sync_Manager {
 		if ( $remove_from_file_system ) {
 			$file_result = $this->vector_store->delete_file_from_file_storage( $existing_file_id, $vector_store_id );
 			if ( is_wp_error( $file_result ) ) {
-				EPKB_AI_Log::add_log( $file_result, array( 'item_id' => $post_id, 'file_id' => $existing_file_id, 'message' => 'Failed to delete file from file storage' ) );
+				EPKB_AI_Log::add_log( $file_result, array( 'title' => $content_title, 'item_id' => $post_id, 'file_id' => $existing_file_id, 'message' => 'Failed to delete file from file storage' ) );
 				return $file_result;
 			}
 			$file_id = '';
@@ -125,7 +125,7 @@ class EPKB_AI_Sync_Manager {
 		if ( $add_to_file_system ) {
 			$file_result = $this->vector_store->upload_file_to_file_storage( $post_id, $file_content, $item_type, $vector_store_id );
 			if ( is_wp_error( $file_result ) ) {
-				EPKB_AI_Log::add_log( $file_result, array( 'item_id' => $post_id, 'message' => 'Failed to upload file to file storage' ) );
+				EPKB_AI_Log::add_log( $file_result, array( 'title' => $content_title, 'item_id' => $post_id, 'message' => 'Failed to upload file to file storage' ) );
 				return $file_result;
 			}
 
@@ -138,11 +138,11 @@ class EPKB_AI_Sync_Manager {
 
 
 		// c) remove the file from the vector store
-		if ( $remove_from_vector_store ) {
+		if ( $remove_from_vector_store && EPKB_AI_Provider::get_active_provider() !== EPKB_AI_Provider::PROVIDER_GEMINI ) {
 			$file_result = $this->vector_store->remove_file_from_vector_store( $vector_store_id, $existing_file_id );
 			if ( is_wp_error( $file_result ) ) {
-				$this->rollback_uploaded_file( $vector_store_id, $uploaded_file_id, $post_id );
-				EPKB_AI_Log::add_log( $file_result, array( 'item_id' => $post_id, 'file_id' => $existing_file_id, 'message' => 'Failed to remove file from vector store' ) );
+				$this->rollback_uploaded_file( $vector_store_id, $uploaded_file_id, $post_id, $content_title );
+				EPKB_AI_Log::add_log( $file_result, array( 'title' => $content_title, 'item_id' => $post_id, 'file_id' => $existing_file_id, 'message' => 'Failed to remove file from vector store' ) );
 				return $file_result;
 			}
 		}
@@ -151,8 +151,8 @@ class EPKB_AI_Sync_Manager {
 		if ( $add_to_vector_store ) {
 			$file_result = $this->vector_store->add_file_to_vector_store( $vector_store_id, $file_id, true );	// checks file is in vector store
 			if ( is_wp_error( $file_result ) ) {
-				$this->rollback_uploaded_file( $vector_store_id, $uploaded_file_id, $post_id );
-				EPKB_AI_Log::add_log( $file_result, array( 'item_id' => $post_id, 'file_id' => $file_id, 'message' => 'Failed to add file to vector store' ) );
+				$this->rollback_uploaded_file( $vector_store_id, $uploaded_file_id, $post_id, $content_title );
+				EPKB_AI_Log::add_log( $file_result, array( 'title' => $content_title, 'item_id' => $post_id, 'file_id' => $file_id, 'message' => 'Failed to add file to vector store' ) );
 				return $file_result;
 			}
 		}
@@ -405,21 +405,15 @@ class EPKB_AI_Sync_Manager {
 		);
 	}
 
-	private function rollback_uploaded_file( $vector_store_id, $file_id, $post_id ) {
+	private function rollback_uploaded_file( $vector_store_id, $file_id, $post_id, $title ) {
 
-		if ( empty( $file_id ) ) {
-			return;
-		}
-
-		$result = $this->vector_store->remove_file_from_vector_store( $vector_store_id, $file_id );
-		if ( is_wp_error( $result ) ) {
-			EPKB_AI_Log::add_log( $result, array( 'item_id' => $post_id, 'file_id' => $file_id, 'message' => 'Failed to roll back file from vector store' ) );
-		}
-
-		$result = $this->vector_store->delete_file_from_file_storage( $file_id, $vector_store_id );
-		if ( is_wp_error( $result ) ) {
-			EPKB_AI_Log::add_log( $result, array( 'item_id' => $post_id, 'file_id' => $file_id, 'message' => 'Failed to roll back file from file storage' ) );
-		}
+		EPKB_AI_Utilities::cleanup_training_data_record_from_provider( (object) array(
+			'title'    => $title,
+			'item_id'  => $post_id,
+			'store_id' => $vector_store_id,
+			'file_id'  => $file_id,
+			'provider' => EPKB_AI_Provider::get_active_provider(),
+		), 'rollback_upload' );
 	}
 
 	/**

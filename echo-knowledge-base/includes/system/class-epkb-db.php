@@ -31,15 +31,20 @@ abstract class EPKB_DB {
 	protected function check_db() {
 		static $already_checked = [];
 
-		if ( in_array( $this->table_name, $already_checked ) || ! EPKB_AI_Utilities::is_ai_configured() ) {
+		if ( in_array( $this->table_name, $already_checked ) ) {
+			return;
+		}
+
+		// First, verify table actually exists (more reliable than version check alone)
+		$table_exists = $this->table_exists( $this->table_name );
+
+		// A site that has not set up AI gets no table, but an existing table still receives schema updates
+		if ( ! $table_exists && ! EPKB_AI_Utilities::is_ai_configured() ) {
 			return;
 		}
 
 		// Check if we need to create/update table
 		$already_checked = array_merge( $already_checked, [ $this->table_name ] );
-
-		// First, verify table actually exists (more reliable than version check alone)
-		$table_exists = $this->table_exists( $this->table_name );
 
 		// Get stored version
 		$stored_version = get_option( $this->get_version_option_name(), '0' );

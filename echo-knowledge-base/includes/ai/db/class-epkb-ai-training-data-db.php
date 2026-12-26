@@ -13,8 +13,9 @@ class EPKB_AI_Training_Data_DB extends EPKB_DB {
 	 * 1.0 - Initial table structure
 	 * 1.1 - Fixed index key length issue: Reduced item_id, store_id, file_id from VARCHAR(255) to VARCHAR(100)
 	 * 1.3 - Added provider column to track which AI provider owns the training data row
+	 * 1.4 - Added idx_item_id index for post-ID lookups on training data removal and status changes
 	 */
-	const TABLE_VERSION = '1.3';    /** update when table schema changes **/
+	const TABLE_VERSION = '1.4';    /** update when table schema changes **/
 	const PER_PAGE = 50;
 	const PRIMARY_KEY = 'id';
 
@@ -495,6 +496,28 @@ class EPKB_AI_Training_Data_DB extends EPKB_DB {
 	}
 
 	/**
+	 * Mark a row skipped after its provider file, if it had one, was deleted. The row is matched by the file it held as well (or by holding none):
+	 * if a sync stored a file during the removal, the row is left alone, so it keeps tracking that file and the removal worker deletes it on its next run.
+	 *
+	 * @param object $row Training data row as it was read before the provider file was deleted
+	 * @param int $error_code
+	 * @param string $error_message
+	 * @return int|WP_Error Number of updated rows
+	 */
+	public function mark_file_removed( $row, $error_code, $error_message ) {
+		global $wpdb;
+
+		$result = $wpdb->query( $wpdb->prepare( "UPDATE {$this->table_name} SET status = 'skipped', error_code = %d, error_message = %s, file_id = '', store_id = '', updated = %s WHERE id = %d AND COALESCE( file_id, '' ) = %s",
+			$error_code, EPKB_AI_Log::normalize_error_message( $error_message ), gmdate( 'Y-m-d H:i:s' ), $row->id, (string) $row->file_id ) );
+		if ( false === $result ) {
+			$result = new WP_Error( 'DB failure', $wpdb->last_error, array( 'table' => $this->table_name, 'action' => 'update', 'id' => $row->id ) );
+		}
+		$this->handle_db_error( $result, 'mark_file_removed' );
+
+		return $result;
+	}
+
+	/**
 	 * Migrate existing error records with empty content/deleted source to skipped status
 	 *
 	 * @return int|false Number of rows updated or false on failure
@@ -510,24 +533,44 @@ class EPKB_AI_Training_Data_DB extends EPKB_DB {
 	}
 
 	/**
-	 * Queue the synced rows of a trashed, deleted or no longer public post for provider file removal by the cron worker
+	 * Queue the synced rows of trashed, deleted or no longer public post(s) for provider file removal by the cron worker
 	 *
-	 * @param int $post_id
+	 * @param array $post_ids Non-empty list of post IDs; the caller splits large lists into batches
 	 * @param array $collection_ids Limit to these collections; all collections when empty
 	 * @return int|false Number of affected rows
 	 */
-	public function mark_post_as_removing( $post_id, $collection_ids = array() ) {
+	public function mark_post_as_removing( $post_ids, $collection_ids = array() ) {
 		global $wpdb;
 
-		$collection_where = empty( $collection_ids ) ? '' : ' AND collection_id IN ( ' . implode( ',', array_map( 'absint', $collection_ids ) ) . ' )';
+		$collection_where = empty( $collection_ids ) ? '' : ' AND ' . $this->prepare_column_value( 'collection_id', array_map( 'absint', $collection_ids ) );
+		$update = $wpdb->prepare( "UPDATE {$this->table_name} SET status = 'removing', retry_count = 0, updated = %s", gmdate( 'Y-m-d H:i:s' ) );
 
 		// uploaded PDF/HTML rows are not post-backed, so their item_id must not be matched against a post ID
-		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- collection IDs are integers
-		$result = $wpdb->query( $wpdb->prepare( "UPDATE {$this->table_name} SET status = 'removing', retry_count = 0, updated = %s WHERE item_id = %s AND type NOT IN ( 'PDF', 'HTML' ) AND file_id <> ''{$collection_where}",
-			gmdate( 'Y-m-d H:i:s' ), (string) $post_id ) );
-		$this->handle_db_error( $result, 'mark_post_as_removing' );
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- all values are prepared above
+		$result = $wpdb->query( "{$update} WHERE " . $this->prepare_column_value( 'item_id', $post_ids ) . " AND type NOT IN ( 'PDF', 'HTML' ) AND file_id <> ''{$collection_where}" );
+
+		// not retried here: a lock wait would block the trash, delete or access change request a second time
+		if ( false === $result ) {
+			$error = $wpdb->last_error;
+			$this->handle_db_error( $result, 'mark_post_as_removing' );
+			EPKB_AI_Log::add_log( 'Could not queue training file removal', array( 'first_post_id' => $post_ids[0], 'post_count' => count( $post_ids ), 'error' => $error ) );
+		}
 
 		return $result;
+	}
+
+	/**
+	 * Put the skipped rows of a post back in line for sync, in every collection. Called when the post is public again.
+	 *
+	 * @param int $post_id
+	 */
+	public function mark_skipped_post_as_pending( $post_id ) {
+		global $wpdb;
+
+		// uploaded PDF/HTML rows are not post-backed, so their item_id must not be matched against a post ID
+		$result = $wpdb->query( $wpdb->prepare( "UPDATE {$this->table_name} SET status = 'pending', error_code = NULL, error_message = NULL, retry_count = 0, updated = %s WHERE item_id = %s AND status = 'skipped' AND type NOT IN ( 'PDF', 'HTML' )",
+			gmdate( 'Y-m-d H:i:s' ), (string) $post_id ) );
+		$this->handle_db_error( $result, 'mark_skipped_post_as_pending' );
 	}
 
 	/**
@@ -1161,6 +1204,7 @@ class EPKB_AI_Training_Data_DB extends EPKB_DB {
 				    updated                 DATETIME            NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 				    PRIMARY KEY (id),
 				    KEY         idx_collection_item         (collection_id, item_id),
+				    KEY         idx_item_id                 (item_id),
 				    KEY         idx_provider_collection     (provider, collection_id),
 				    KEY         idx_status                  (status),
 				    KEY         idx_type                    (type),
@@ -1170,8 +1214,8 @@ class EPKB_AI_Training_Data_DB extends EPKB_DB {
 
 		dbDelta( $sql );
 
-		// Only store version if table was actually created successfully
-		if ( $this->table_exists( $this->table_name ) ) {
+		// An existing table can survive a failed ALTER. Leave the upgrade pending if the index is missing.
+		if ( $wpdb->get_var( "SHOW INDEX FROM {$this->table_name} WHERE Key_name = 'idx_item_id'" ) ) {
 			update_option( $this->get_version_option_name(), self::TABLE_VERSION, true );
 		}
 	}

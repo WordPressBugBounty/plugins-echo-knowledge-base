@@ -30,6 +30,7 @@ class EPKB_AI_Search_Tab {
 			'settings_sections' => self::get_settings_sections( $ai_config ),
 			'ai_config' => $ai_config,
 			'collection_issues' => self::get_collection_issues(),
+			'access_discrepancies' => self::get_access_discrepancies( $ai_config ),
 			'setup_steps' => EPKB_AI_Admin_Page::get_setup_steps_for_tab( 'search' )
 		);
 
@@ -101,10 +102,25 @@ class EPKB_AI_Search_Tab {
 						'options' => array(
 							'off'     => __( 'Off', 'echo-knowledge-base' ),
 							'preview' => __( 'Preview (Admins only)', 'echo-knowledge-base' ),
-							'on'      => __( 'On (Public)', 'echo-knowledge-base' )
+							'on'      => __( 'On', 'echo-knowledge-base' )
 						),
-						'description' => __( 'Control AI Search visibility: Off (disabled), Preview (admins only for testing), or On (public access)', 'echo-knowledge-base' ),
+						'description' => __( 'Preview limits AI Search to administrators. When AI Search is on, Access Control determines who can use it.', 'echo-knowledge-base' ),
 						'field_class' => 'epkb-ai-search-enabled'
+					),
+					'ai_search_access_mode' => array(
+						'type' => 'radio',
+						'label' => __( 'Access Control', 'echo-knowledge-base' ),
+						'value' => $ai_config['ai_search_access_mode'],
+						'options' => self::get_access_mode_labels(),
+						'pro_feature' => ! $has_ai_features_pro
+					),
+					'ai_search_access_roles' => array(
+						'type' => 'checkboxes',
+						'label' => __( 'Allowed Roles', 'echo-knowledge-base' ),
+						'value' => $ai_config['ai_search_access_roles'],
+						'options' => EPKB_AI_Chat_Tab::get_wp_roles_for_display(),
+						'pro_feature' => ! $has_ai_features_pro,
+						'field_class' => 'epkb-ai-chat-access-roles'
 					),
 					'ai_search_mode' => array(
 						'type' => 'radio',
@@ -712,6 +728,126 @@ class EPKB_AI_Search_Tab {
 		}
 
 		return $issues;
+	}
+
+	/**
+	 * Find Training Data Collections that AI Chat and AI Search both use but with different Access Control,
+	 * so that the admin knows visitors blocked in one can still reach the same content through the other.
+	 *
+	 * @param array $ai_config
+	 * @return array messages, one for each collection
+	 */
+	public static function get_access_discrepancies( $ai_config ) {
+
+		if ( $ai_config['ai_search_enabled'] == 'off' || $ai_config['ai_chat_enabled'] == 'off' ) {
+			return array();
+		}
+
+		$search_collection_ids = array_filter( array_column( self::get_kb_collection_mappings(), 'collection_id' ) );
+		$search_access = self::get_access_rule( EPKB_AI_Utilities::get_ai_search_access_mode( $ai_config ), $ai_config['ai_search_access_roles'] );
+
+		$chat_rules = array();
+		foreach ( EPKB_AI_Chat_Frontend::get_active_chat_slots( $ai_config ) as $slot ) {
+			$suffix = $slot === 1 ? '' : "_{$slot}";
+			$collection_id = absint( $ai_config["ai_chat_display_collection{$suffix}"] );
+			if ( ! in_array( $collection_id, $search_collection_ids, true ) ) {
+				continue;
+			}
+
+			// Location-specific access applies in selected_only mode; other modes use the global access
+			$suffix = $ai_config['ai_chat_display_mode'] === 'selected_only' ? $suffix : '';
+			$mode = $ai_config['ai_chat_enabled'] === 'preview' ? 'admin' : $ai_config["ai_chat_access_mode{$suffix}"];
+			$rule = self::get_access_rule( $mode, $ai_config["ai_chat_access_roles{$suffix}"] );
+			$chat_rules[ $collection_id ] = isset( $chat_rules[ $collection_id ] ) ? self::combine_chat_rules( $chat_rules[ $collection_id ], $rule ) : $rule;
+		}
+
+		$discrepancies = array();
+		foreach ( $chat_rules as $collection_id => $chat_access ) {
+			if ( $chat_access === $search_access ) {
+				continue;
+			}
+
+			// translators: %1$s is collection name, %2$s is AI Chat access e.g. Everyone, %3$s is AI Search access e.g. Logged-in Users Only
+			$discrepancies[] = sprintf( __( '%1$s is used by AI Chat (%2$s) and by AI Search (%3$s). Visitors blocked in one can still get its content through the other.', 'echo-knowledge-base' ),
+				self::get_collection_label( $collection_id ), self::get_access_label( $chat_access ), self::get_access_label( $search_access ) );
+		}
+
+		return $discrepancies;
+	}
+
+	/**
+	 * Chat grants access if any active location allows the visitor.
+	 */
+	private static function combine_chat_rules( $first, $second ) {
+		if ( $first[0] === 'wp_role' && $second[0] === 'wp_role' ) {
+			return self::get_access_rule( 'wp_role', array_merge( $first[1], $second[1] ) );
+		}
+
+		$priority = array( 'admin' => 0, 'wp_role' => 1, 'logged_in' => 2, 'all' => 3 );
+		return $priority[ $first[0] ] >= $priority[ $second[0] ] ? $first : $second;
+	}
+
+	/**
+	 * Get the Access Control rule in a form that is equal for two settings that let in the same users; follows EPKB_AI_Chat_Frontend::check_access_for_current_user()
+	 *
+	 * @param string $access_mode
+	 * @param array $allowed_roles
+	 * @return array access mode and sorted role slugs
+	 */
+	private static function get_access_rule( $access_mode, $allowed_roles ) {
+
+		if ( $access_mode === 'admin' ) {
+			return array( 'admin', array() );
+		}
+
+		if ( $access_mode === 'wp_role' && ! empty( $allowed_roles ) ) {
+			$allowed_roles = array_unique( $allowed_roles );
+			sort( $allowed_roles );
+			return array( 'wp_role', $allowed_roles );
+		}
+
+		// Chat treats an empty role list as logged-in access and unknown modes as public.
+		return array( in_array( $access_mode, array( 'logged_in', 'wp_role' ), true ) ? 'logged_in' : 'all', array() );
+	}
+
+	/**
+	 * Get a readable Access Control rule e.g. Specific WordPress Roles: Editor, Author
+	 *
+	 * @param array $access_rule
+	 * @return string
+	 */
+	private static function get_access_label( $access_rule ) {
+
+		if ( $access_rule[0] === 'admin' ) {
+			return __( 'Administrators Only', 'echo-knowledge-base' );
+		}
+
+		$mode_labels = self::get_access_mode_labels();
+		if ( $access_rule[0] !== 'wp_role' ) {
+			return $mode_labels[ $access_rule[0] ];
+		}
+
+		// a role that is no longer registered shows as its slug
+		$role_names = EPKB_AI_Chat_Tab::get_wp_roles_for_display();
+		$role_labels = array();
+		foreach ( $access_rule[1] as $role ) {
+			$role_labels[] = isset( $role_names[ $role ] ) ? $role_names[ $role ] : $role;
+		}
+
+		return $mode_labels['wp_role'] . ': ' . implode( ', ', $role_labels );
+	}
+
+	/**
+	 * Get Access Control options
+	 *
+	 * @return array
+	 */
+	private static function get_access_mode_labels() {
+		return array(
+			'all'       => __( 'Everyone', 'echo-knowledge-base' ),
+			'logged_in' => __( 'Logged-in Users Only', 'echo-knowledge-base' ),
+			'wp_role'   => __( 'Specific WordPress Roles', 'echo-knowledge-base' )
+		);
 	}
 
 	/**

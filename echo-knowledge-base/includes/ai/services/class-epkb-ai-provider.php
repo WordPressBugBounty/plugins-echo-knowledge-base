@@ -40,6 +40,16 @@ class EPKB_AI_Provider {
 	 * @return string
 	 */
 	public static function normalize_provider( $provider ) {
+		return self::get_recognized_provider( $provider ) ?: self::PROVIDER_GEMINI;
+	}
+
+	/**
+	 * Resolve a stored provider slug without assigning unknown data to the default provider.
+	 *
+	 * @param string $provider
+	 * @return string Supported provider or an empty string.
+	 */
+	public static function get_recognized_provider( $provider ) {
 
 		$provider = strtolower( trim( (string) $provider ) );
 		// TODO AI PRO LEGACY: Remove after old AI PRO and stored configs no longer use the legacy "openai" provider slug.
@@ -47,7 +57,7 @@ class EPKB_AI_Provider {
 			return self::PROVIDER_CHATGPT;
 		}
 
-		return in_array( $provider, self::get_supported_providers(), true ) ? $provider : self::PROVIDER_GEMINI;
+		return in_array( $provider, self::get_supported_providers(), true ) ? $provider : '';
 	}
 
 	/**

@@ -154,11 +154,8 @@ class EPKB_AI_Sync_Job_Manager {
 
 		try {
 			$sync_data = $sync_manager->sync_post( $post_id, $remaining_item['type'], $job['collection_id'] );
-		} catch ( Exception $e ) {
-			$error = new WP_Error( 'sync_exception', $e->getMessage() );
-			EPKB_AI_Log::add_log( 'Sync exception for item ' . $post_id . ': ' . $e->getMessage() );
-			self::handle_sync_error( $training_data_db, $training_data_id, $error );
-			return array( 'status' => 'failed', 'processed' => 0, 'errors' => 1, 'message' => $error->get_error_message(), 'updated_posts' => $updated_posts );
+		} catch ( Throwable $e ) {	// exceptions and PHP errors, e.g. a TypeError in a content filter: handled as an error of this item, so the job moves on to the next one
+			$sync_data = new WP_Error( 'sync_exception', $e->getMessage() );
 		}
 
 		// record the synced item; if that fails then the item is handled as an error below so that the job moves on to the next item
@@ -197,10 +194,11 @@ class EPKB_AI_Sync_Job_Manager {
 			$error_code = $sync_data->get_error_code();
 			$consecutive_errors = $error_code === 'max_retries_exceeded' ? $consecutive_errors + 1 : 0;
 			$job['errors']++;
+			$log_context = array_merge( self::get_item_log_context( $training_data_db->get_training_data_row_by_id( $training_data_id ) ), array( 'item_id' => $post_id ) );
 
 			// Check for fatal errors that should stop sync immediately (e.g., invalid API key, billing issues)
 			if ( in_array( $error_code, self::FATAL_ERROR_CODES, true ) ) {
-				EPKB_AI_Log::add_log( 'Sync stopped due to fatal error: ' . $sync_data->get_error_message(), array( 'error_code' => $error_code, 'item_id' => $post_id ) );
+				EPKB_AI_Log::add_log( 'Sync stopped due to fatal error: ' . $sync_data->get_error_message(), array_merge( $log_context, array( 'error_code' => $error_code ) ) );
 				self::update_sync_job( array(
 					'status' => 'failed',
 					'processed' => $job['processed'],
@@ -222,7 +220,7 @@ class EPKB_AI_Sync_Job_Manager {
 
 			// Check if we've hit 5 consecutive errors
 			if ( $consecutive_errors >= 5 ) {
-				EPKB_AI_Log::add_log( 'Sync stopped after 5 consecutive errors', array( 'item_id' => $post_id, 'last_error' => $sync_data->get_error_message() ) );
+				EPKB_AI_Log::add_log( 'Sync stopped after 5 consecutive errors', array_merge( $log_context, array( 'last_error' => $sync_data->get_error_message() ) ) );
 				// Update job status and exit sync
 				self::update_sync_job( array(
 					'status' => 'failed',
@@ -309,10 +307,12 @@ class EPKB_AI_Sync_Job_Manager {
 			return 'skipped';
 		}
 
+		$log_context = array_merge( self::get_item_log_context( $training_data_db->get_training_data_row_by_id( $training_data_id ) ), array( 'training_data_id' => $training_data_id ) );
+
 		// For empty content errors, mark as skipped — retrying won't help; sync_post already removed the file synced earlier from the provider
 		if ( in_array( $wp_error_code, array( 'empty_markdown', 'empty_content' ), true ) ) {
 			$training_data_db->mark_as_skipped( $training_data_id, 500, $wp_error_code );
-			EPKB_AI_Log::add_log( $wp_error, array( 'item_id' => $training_data_id, 'message' => 'Sync warning: empty content' ) );
+			EPKB_AI_Log::add_log( $wp_error, array_merge( $log_context, array( 'message' => 'Sync warning: empty content' ) ) );
 			return 'skipped';
 		}
 
@@ -320,8 +320,18 @@ class EPKB_AI_Sync_Job_Manager {
 		$error_code = isset( $mapped['code'] ) ? $mapped['code'] : 500;
 		$error_message = isset( $mapped['message'] ) ? $mapped['message'] : $wp_error->get_error_message();
 		$training_data_db->mark_as_error( $training_data_id, $error_code, $error_message );
-		EPKB_AI_Log::add_log( $wp_error, array( 'item_id' => $training_data_id, 'message' => 'Sync error for item' ) );
+		EPKB_AI_Log::add_log( $wp_error, array_merge( $log_context, array( 'message' => 'Sync error for item' ) ) );
 		return 'error';
+	}
+
+	/**
+	 * Name an item in the AI log by its title and post ID so that the admin can find it
+	 *
+	 * @param object|null|WP_Error $row Training data row; null if the row was deleted meanwhile
+	 * @return array
+	 */
+	private static function get_item_log_context( $row ) {
+		return array( 'title' => empty( $row->title ) ? '' : $row->title, 'item_id' => empty( $row->item_id ) ? '' : $row->item_id );
 	}
 
 
@@ -703,6 +713,7 @@ class EPKB_AI_Sync_Job_Manager {
 		$item = isset( $job['items'][ $job['processed'] ] ) ? $job['items'][ $job['processed'] ] : null;
 
 		// Verify the item
+		$training_data_db = new EPKB_AI_Training_Data_DB();
 		$sync_manager = new EPKB_AI_Sync_Manager();
 		if ( empty( $item ) ) {
 			return self::complete_verify_job( $job, $sync_manager );
@@ -711,7 +722,7 @@ class EPKB_AI_Sync_Job_Manager {
 		try {
 			$result = $sync_manager->verify_item( $item['id'], $job['collection_id'] );
 		} catch ( Exception $e ) {
-			EPKB_AI_Log::add_log( 'Verify exception for item ' . $item['id'] . ': ' . $e->getMessage() );
+			EPKB_AI_Log::add_log( 'Verify exception for item ' . $item['id'] . ': ' . $e->getMessage(), self::get_item_log_context( $training_data_db->get_training_data_record_by_item_id( $job['collection_id'], $item['id'] ) ) );
 			$result = array( 'status' => 'error', 'message' => $e->getMessage() );
 		}
 
@@ -734,7 +745,7 @@ class EPKB_AI_Sync_Job_Manager {
 				$job['errors']++;
 				$updated_post['status'] = 'verify_error';
 				$updated_post['message'] = isset( $result['message'] ) ? $result['message'] : '';
-				EPKB_AI_Log::add_log( 'Verify error for item ' . $item['id'] . ': ' . $updated_post['message'] );
+				EPKB_AI_Log::add_log( 'Verify error for item ' . $item['id'] . ': ' . $updated_post['message'], self::get_item_log_context( $training_data_db->get_training_data_record_by_item_id( $job['collection_id'], $item['id'] ) ) );
 				break;
 			default: // skipped
 				$updated_post['status'] = 'skipped';

@@ -413,6 +413,13 @@ class EPKB_AI_Config_Specs extends EPKB_AI_Config_Base {
 				'min'         => 0,
 				'max'         => 1000
 			),
+			'ai_chat_handoff_success_message' => array(
+				'name'        => 'ai_chat_handoff_success_message',
+				'type'        => EPKB_Input_Filter::AI_PROMPT,
+				'default'     => __( 'Thanks! Our team will reach out via email shortly.', 'echo-knowledge-base' ),
+				'min'         => 0,
+				'max'         => 1000
+			),
 
 			/***  AI Search Settings ***/
 			'ai_search_enabled' => array(
@@ -424,6 +431,16 @@ class EPKB_AI_Config_Specs extends EPKB_AI_Config_Base {
 					'on'      => __( 'On (Public)', 'echo-knowledge-base' )
 				),
 				'default'     => 'off'
+			),
+			// Access control: who can use AI Search; one setting for every KB search box, shortcode and block
+			'ai_search_access_mode' => array(
+				'name' => 'ai_search_access_mode', 'type' => EPKB_Input_Filter::SELECTION,
+				'options' => array( 'all' => 'Everyone', 'logged_in' => 'Logged-in Users Only', 'wp_role' => 'Specific WordPress Roles' ),
+				'mandatory' => true,	// an unknown mode is refused on save; the access check treats a mode it does not know as open to everyone
+				'default' => 'all'
+			),
+			'ai_search_access_roles' => array(
+				'name' => 'ai_search_access_roles', 'type' => EPKB_Input_Filter::INTERNAL_ARRAY, 'default' => array()
 			),
 			'ai_search_preset' => array(
 				'name'        => 'ai_search_preset',
@@ -786,8 +803,24 @@ class EPKB_AI_Config_Specs extends EPKB_AI_Config_Base {
 			$new_config['ai_provider'] = EPKB_AI_Provider::normalize_provider( $new_config['ai_provider'] );
 		}
 
-		if ( ! EPKB_Utilities::is_ai_features_pro_enabled() && isset( $new_config['ai_search_mode'] ) && $new_config['ai_search_mode'] === 'smart_search' ) {
+		$has_pro = EPKB_Utilities::is_ai_features_pro_enabled();
+		if ( ! $has_pro && isset( $new_config['ai_search_mode'] ) && $new_config['ai_search_mode'] === 'smart_search' ) {
 			return new WP_Error( 'validation_failed', __( 'Smart Search requires AI Features PRO.', 'echo-knowledge-base' ) );
+		}
+
+		// A partial save may include just one access field. Keep saved restrictions intact when Pro is inactive.
+		$access_mode = $new_config['ai_search_access_mode'] ?? $original_config['ai_search_access_mode'];
+		$access_roles = $new_config['ai_search_access_roles'] ?? $original_config['ai_search_access_roles'];
+		$access_changed = $access_mode !== $original_config['ai_search_access_mode'] || $access_roles !== $original_config['ai_search_access_roles'];
+		if ( ! $has_pro && $access_changed ) {
+			return new WP_Error( 'validation_failed', __( 'AI Search Access Control requires AI Features PRO.', 'echo-knowledge-base' ) );
+		}
+
+		if ( $has_pro && $access_mode === 'wp_role' && ( isset( $new_config['ai_search_access_mode'] ) || isset( $new_config['ai_search_access_roles'] ) ) ) {
+			$available_roles = array_keys( EPKB_AI_Chat_Tab::get_wp_roles_for_display() );
+			if ( ! is_array( $access_roles ) || ! array_intersect( $access_roles, $available_roles ) ) {
+				return new WP_Error( 'validation_failed', __( 'Select at least one WordPress role for AI Search.', 'echo-knowledge-base' ) );
+			}
 		}
 
 		// If provider is changing, reset collection settings that belong to the now-inactive provider

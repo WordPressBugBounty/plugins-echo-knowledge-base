@@ -4,35 +4,44 @@
  * Keeps the AI provider in step with WordPress content so AI Chat and AI Search answer from what is currently public.
  *
  * Provider calls take seconds, so the request that changes a post only updates training rows and schedules a WP-Cron event:
- * - a trashed or deleted post has its synced rows marked 'removing'; the cron worker deletes the provider files and marks the rows skipped
- * - auto-sync, registered only when AI Features Pro calls enable_auto_sync(), follows saved posts in the collections that have auto-sync on:
- *   a post that is no longer public leaves the provider the same way, and a public post has its rows marked as waiting for sync;
- *   the auto-sync cron worker sends the waiting rows of those collections in batches
+ * - a post that is trashed, deleted or no longer public (draft, pending, private, password-protected, restricted by Access Manager) has its
+ *   synced rows marked 'removing' in every collection; the cron worker deletes the provider files and marks the rows skipped;
+ *   when the post is public again its skipped rows wait for sync (Pending), sent by the user or by auto-sync
+ * - auto-sync, switched on when AI Features Pro calls enable_auto_sync(), follows saved public posts in the collections that have auto-sync on:
+ *   their rows are marked as waiting for sync and the auto-sync cron worker sends the waiting rows of those collections in batches
  */
 class EPKB_AI_Sync_Hooks {
 
 	const CRON_HOOK = 'epkb_do_remove_training_files_cron_event';
 	const AUTO_SYNC_CRON_HOOK = 'epkb_do_auto_sync_cron_event';
 	const AUTO_SYNC_LOCK = 'epkb_ai_auto_sync_lock';
-	const AUTO_SYNC_RUN_SECONDS = 20;
+	const RUN_SECONDS = 20;
 	const BATCH_SIZE = 20;
 	const MAX_RETRIES = 3;
 
 	private static $is_auto_sync_available = false;
 
 	public static function init() {
-		// both hooks fire after the change, so the cron worker never sees the post as still published
+		// Check collections only when needed. Looking up a missing option here would cost sites without AI a query on every request.
+		// These hooks fire after the change, including bulk restrictions that bypass WordPress status transitions.
 		add_action( 'trashed_post', array( __CLASS__, 'queue_provider_file_removal' ) );
 		add_action( 'deleted_post', array( __CLASS__, 'queue_provider_file_removal' ) );
+		add_action( 'epkb_articles_made_private', array( __CLASS__, 'queue_provider_file_removal' ) );
+		add_action( 'transition_post_status', array( __CLASS__, 'on_post_status_change' ), 10, 3 );
 		add_action( self::CRON_HOOK, array( __CLASS__, 'remove_provider_files' ) );
 	}
 
 	/**
-	 * Register the auto-sync hooks. Called by AI Features Pro, so a site without it has no hook on post save and no auto-sync worker.
+	 * Switch auto-sync on. Called by AI Features Pro, so a site without it has no auto-sync worker and its saved public posts are not followed.
 	 */
 	public static function enable_auto_sync() {
+
+		// Access Manager sites sync manually: an article can stop being public there without a WordPress save for auto-sync to follow
+		if ( EPKB_Utilities::is_amag_on() ) {
+			return;
+		}
+
 		self::$is_auto_sync_available = true;
-		add_action( 'transition_post_status', array( __CLASS__, 'on_post_status_change' ), 10, 3 );
 		add_action( self::AUTO_SYNC_CRON_HOOK, array( __CLASS__, 'auto_sync_pending_rows' ) );
 		// rows keep waiting after a bad API key or exceeded quota; saving the AI settings is the moment to try again right away
 		add_action( 'eckb_ai_config_updated', array( __CLASS__, 'schedule_auto_sync' ), 10, 0 );
@@ -48,63 +57,75 @@ class EPKB_AI_Sync_Hooks {
 	}
 
 	/**
-	 * Mark the synced training rows of a trashed, deleted or no longer public post for provider file removal and schedule the cron worker
+	 * Queue provider file removal for posts that are no longer public.
 	 *
-	 * @param int $post_id
-	 * @param array $collection_ids Limit to these collections; all collections when empty (trashed and deleted posts)
+	 * @param int|array $post_ids Single post ID or list of post IDs
+	 * @param array $collection_ids Limit to these collections; all collections when empty
 	 */
-	public static function queue_provider_file_removal( $post_id, $collection_ids = array() ) {
+	public static function queue_provider_file_removal( $post_ids, $collection_ids = array() ) {
 
 		// without collections there is no training data at all, and on sites that never set up AI not even the table
 		if ( empty( get_option( EPKB_AI_Training_Data_Config_Specs::OPTION_NAME ) ) ) {
 			return;
 		}
 
-		// one UPDATE; revisions, menu items and never-synced posts match no rows and schedule nothing
-		$marked_rows = ( new EPKB_AI_Training_Data_DB() )->mark_post_as_removing( $post_id, $collection_ids );
-		if ( $marked_rows > 0 ) {
-			wp_schedule_single_event( time(), self::CRON_HOOK );
+		// One UPDATE per batch. Never-synced posts match no rows and schedule nothing. The worker is scheduled after each batch
+		// (WP-Cron ignores the duplicates), so rows already marked are processed even if a bulk request is cut off.
+		$training_data_db = new EPKB_AI_Training_Data_DB();
+		foreach ( array_chunk( array_filter( wp_parse_id_list( $post_ids ) ), 200 ) as $batch_ids ) {
+			if ( $training_data_db->mark_post_as_removing( $batch_ids, $collection_ids ) ) {
+				wp_schedule_single_event( time(), self::CRON_HOOK );
+			}
 		}
 	}
 
 	/**
-	 * Cron worker: delete provider files of rows marked 'removing' and mark the rows skipped
+	 * Cron worker: delete provider files of rows marked 'removing' and mark the rows skipped. It does not wait for a running sync:
+	 * a row is cleared only while it still holds the file deleted here (see mark_file_removed()), so a file that a sync stores meanwhile stays queued.
 	 */
 	public static function remove_provider_files() {
 
 		$training_data_db = new EPKB_AI_Training_Data_DB();
-		$rows = $training_data_db->get_rows_pending_removal( self::MAX_RETRIES, self::BATCH_SIZE + 1 );
-		if ( empty( $rows ) ) {
-			return;
-		}
-
 		$had_error = false;
-		foreach ( array_slice( $rows, 0, self::BATCH_SIZE ) as $row ) {
+		$deadline = time() + self::RUN_SECONDS;
+		foreach ( $training_data_db->get_rows_pending_removal( self::MAX_RETRIES, self::BATCH_SIZE ) as $row ) {
 
-			// post gone or trashed: provider file deleted, row marked skipped with file_id cleared
+			// provider calls take seconds each, so a run stops well before a server timeout could cut it off; the next run continues
+			if ( time() > $deadline ) {
+				break;
+			}
+
+			// a status changed with direct SQL (e.g. by Access Manager) can leave the earlier post in a persistent object cache
+			$post_id = absint( $row->item_id );
+			wp_cache_delete( $post_id, 'posts' );
+
+			// post gone or not public: provider file deleted, row marked skipped with file_id cleared
 			$result = EPKB_AI_Utilities::skip_training_row_if_source_unavailable( $row, $training_data_db );
 			if ( is_wp_error( $result ) ) {
-				// row stays 'removing'; after MAX_RETRIES the Training Data reconcile or Sync removes the file
+				// row stays 'removing'; after MAX_RETRIES the Training Data refresh queues it again
 				$had_error = true;
 				$training_data_db->update_training_data( $row->id, array( 'retry_count' => $row->retry_count + 1 ) );
-				EPKB_AI_Log::add_log( $result, array( 'training_data_id' => $row->id, 'item_id' => $row->item_id, 'context' => 'remove_provider_files' ) );
+				EPKB_AI_Log::add_log( $result, array( 'training_data_id' => $row->id, 'title' => $row->title, 'item_id' => $row->item_id, 'context' => 'remove_provider_files' ) );
 				continue;
 			}
 
-			// post was restored before the worker ran: keep the provider file and let the user or auto-sync re-sync
+			// post is public again before the worker ran (restored, or access removed and granted again): the provider file stays and the row waits
+			// for the user or auto-sync. An earlier failed attempt may have removed part of the file, and the sync checks it, uploading only what is missing.
 			if ( $result === '' ) {
 				$training_data_db->update_training_data( $row->id, array( 'status' => 'outdated', 'error_code' => null, 'error_message' => null ) );
 				self::schedule_auto_sync();
 			}
 		}
 
-		if ( $had_error || count( $rows ) > self::BATCH_SIZE ) {
+		// rows still queued: beyond this batch or the deadline, failed (tried again later), or holding a newer file that a sync stored during the removal
+		if ( ! empty( $training_data_db->get_rows_pending_removal( self::MAX_RETRIES, 1 ) ) ) {
 			wp_schedule_single_event( time() + ( $had_error ? 5 * MINUTE_IN_SECONDS : 5 ), self::CRON_HOOK );
 		}
 	}
 
 	/**
-	 * A saved post either leaves the AI provider (no longer public) or is queued for auto-sync, in the collections that have auto-sync on
+	 * A saved post that is no longer public leaves the AI provider in every collection; a saved public post is queued for auto-sync
+	 * in the collections that have auto-sync on
 	 *
 	 * @param string $new_status
 	 * @param string $old_status
@@ -112,17 +133,30 @@ class EPKB_AI_Sync_Hooks {
 	 */
 	public static function on_post_status_change( $new_status, $old_status, $post ) {
 
-		// trash is handled by trashed_post; a revision never holds training data; a site with no auto-sync collection behaves as it did before auto-sync
-		$auto_sync_collections = EPKB_AI_Training_Data_Config_Specs::get_auto_sync_collections();
-		if ( $new_status === 'trash' || $post->post_type === 'revision' || empty( $auto_sync_collections ) ) {
+		// WordPress always passes a WP_Post, other code can fire this hook with less; trash is handled by trashed_post; a revision never holds training data
+		if ( ! $post instanceof WP_Post || empty( $post->ID ) || $new_status === 'trash' || $post->post_type === 'revision' ) {
 			return;
 		}
 
-		// draft, private, password-protected: the AI must stop answering from the post. Only a post that was public can have provider files.
-		if ( is_wp_error( EPKB_AI_Utilities::is_post_eligible_for_ai_training( $post ) ) ) {
-			if ( in_array( $old_status, array( 'publish', 'private' ), true ) ) {
-				self::queue_provider_file_removal( $post->ID, array_keys( $auto_sync_collections ) );
+		// draft, pending, private, password-protected: the AI must stop answering from the post. Only a post that was public (an AI Note: private)
+		// can have provider files. The check reads the post object alone, so a normal save of a public post runs no query here.
+		if ( EPKB_AI_Utilities::get_post_training_exclusion_code( $post ) !== '' ) {
+			if ( EPKB_AI_Utilities::is_post_status_eligible_for_training( $old_status, $post->post_type ) ) {
+				self::queue_provider_file_removal( $post->ID );
 			}
+			return;
+		}
+
+		// public again (published, or restored from trash and published): the rows skipped while the post was not public wait for sync again
+		// in every collection, so a collection without auto-sync shows them as Pending instead of leaving the post out of the AI unnoticed.
+		// Only a status change is checked, so a normal save runs no query; a new post has no rows.
+		if ( $new_status !== $old_status && ! in_array( $old_status, array( 'new', 'auto-draft' ), true ) && ! empty( get_option( EPKB_AI_Training_Data_Config_Specs::OPTION_NAME ) ) ) {
+			( new EPKB_AI_Training_Data_DB() )->mark_skipped_post_as_pending( $post->ID );
+		}
+
+		// the rest is auto-sync; a site with no auto-sync collection is done
+		$auto_sync_collections = EPKB_AI_Training_Data_Config_Specs::get_auto_sync_collections();
+		if ( empty( $auto_sync_collections ) ) {
 			return;
 		}
 
@@ -133,7 +167,7 @@ class EPKB_AI_Sync_Hooks {
 
 			// a row skipped while the post was not public (or had no content) would otherwise stay out of the AI unnoticed
 			if ( $post_row->status === 'skipped' ) {
-				$training_data_db->update_training_data( $post_row->id, array( 'status' => 'pending', 'error_code' => null, 'error_message' => null ) );
+				$training_data_db->update_training_data( $post_row->id, array( 'status' => 'pending', 'error_code' => null, 'error_message' => null, 'retry_count' => 0 ) );
 
 			// synced or failed rows, a row that is uploading right now, and a row whose provider file was about to be removed while the post was not public
 			} else if ( in_array( $post_row->status, array( 'added', 'updated', 'error', 'adding', 'removing' ), true ) ) {
@@ -194,7 +228,7 @@ class EPKB_AI_Sync_Hooks {
 
 		$sync_manager = new EPKB_AI_Sync_Manager();
 		$next_run_delay = 5;
-		$deadline = time() + self::AUTO_SYNC_RUN_SECONDS;
+		$deadline = time() + self::RUN_SECONDS;
 		foreach ( $training_data_db->get_rows_pending_sync( $collection_ids, self::BATCH_SIZE ) as $row ) {
 
 			// uploads take seconds each, so a run stops well before a server timeout could cut it off; the next run continues
@@ -253,7 +287,7 @@ class EPKB_AI_Sync_Hooks {
 				if ( ! $is_changed ) {
 					$training_data_db->update_training_data( $row->id, array( 'status' => $row->status ) );
 				}
-				EPKB_AI_Log::add_log( $result, array( 'training_data_id' => $row->id, 'item_id' => $row->item_id, 'context' => 'auto_sync_pending_rows' ) );
+				EPKB_AI_Log::add_log( $result, array( 'training_data_id' => $row->id, 'title' => $row->title, 'item_id' => $row->item_id, 'context' => 'auto_sync_pending_rows' ) );
 				$next_run_delay = HOUR_IN_SECONDS;
 				break;
 			}

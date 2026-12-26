@@ -384,18 +384,17 @@ class EPKB_AI_Chat_Frontend {
 
 		$access_mode = isset( $ai_config["ai_chat_access_mode{$suffix}"] ) ? $ai_config["ai_chat_access_mode{$suffix}"] : 'all';
 
-		return self::check_access_for_current_user( $access_mode, $ai_config, $suffix );
+		return self::check_access_for_current_user( $access_mode, $ai_config["ai_chat_access_roles{$suffix}"] );
 	}
 
 	/**
-	 * Check if current user passes the given access mode
+	 * Check if current user passes the given access mode; shared by AI Chat locations and AI Search
 	 *
 	 * @param string $access_mode 'all', 'logged_in', or 'wp_role'
-	 * @param array $ai_config Full AI configuration
-	 * @param string $suffix Setting suffix for the location slot
+	 * @param array $allowed_roles Role slugs allowed when $access_mode is 'wp_role'
 	 * @return bool
 	 */
-	private static function check_access_for_current_user( $access_mode, $ai_config, $suffix ) {
+	public static function check_access_for_current_user( $access_mode, $allowed_roles ) {
 
 		if ( $access_mode === 'all' ) {
 			return true;
@@ -409,7 +408,6 @@ class EPKB_AI_Chat_Frontend {
 			if ( ! is_user_logged_in() ) {
 				return false;
 			}
-			$allowed_roles = isset( $ai_config["ai_chat_access_roles{$suffix}"] ) ? $ai_config["ai_chat_access_roles{$suffix}"] : array();
 			if ( empty( $allowed_roles ) ) {
 				return true; // No roles configured = allow all logged-in users
 			}
@@ -451,7 +449,7 @@ class EPKB_AI_Chat_Frontend {
 			// Location-specific permissions apply in selected_only mode; other modes use global permissions.
 			$suffix = $display_mode === 'selected_only' ? $suffix : '';
 			$access_mode = isset( $ai_config["ai_chat_access_mode{$suffix}"] ) ? $ai_config["ai_chat_access_mode{$suffix}"] : 'all';
-			if ( self::check_access_for_current_user( $access_mode, $ai_config, $suffix ) ) {
+			if ( self::check_access_for_current_user( $access_mode, $ai_config["ai_chat_access_roles{$suffix}"] ) ) {
 				return true;
 			}
 		}

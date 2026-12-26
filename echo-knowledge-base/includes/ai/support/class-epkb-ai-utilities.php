@@ -102,11 +102,38 @@ class EPKB_AI_Utilities {
 	 * @return bool True if AI Search is enabled for frontend
 	 */
 	public static function is_ai_search_enabled_for_frontend( $skip_preview_check = false ) {
-		if ( ! self::is_ai_search_enabled() || ( EPKB_AI_Config_Specs::get_ai_config_value( 'ai_search_enabled' ) == 'preview' && ! $skip_preview_check && ( ! function_exists('wp_get_current_user') || ! current_user_can( 'manage_options' ) ) ) ) {
+		if ( ! self::is_ai_search_enabled() ) {
 			return false;
 		}
 
-		return true;
+		// Script registration and editor settings are independent of the current visitor.
+		$config = EPKB_AI_Config_Specs::get_ai_config();
+		$access_mode = self::get_ai_search_access_mode( $config );
+		if ( $skip_preview_check || $access_mode === 'all' ) {
+			return true;
+		}
+
+		if ( ! function_exists( 'wp_get_current_user' ) ) {
+			return false;
+		}
+
+		if ( current_user_can( 'manage_options' ) ) {
+			return true;
+		}
+
+		return $access_mode !== 'admin' && EPKB_AI_Chat_Frontend::check_access_for_current_user( $access_mode, $config['ai_search_access_roles'] );
+	}
+
+	/**
+	 * Keep the settings warning and frontend in sync. An empty Search role list must never broaden access.
+	 */
+	public static function get_ai_search_access_mode( $config ) {
+		$mode = $config['ai_search_access_mode'];
+		if ( $config['ai_search_enabled'] === 'preview' || ( $mode === 'wp_role' && empty( $config['ai_search_access_roles'] ) ) ) {
+			return 'admin';
+		}
+
+		return $mode;
 	}
 
 	/**
@@ -568,14 +595,36 @@ class EPKB_AI_Utilities {
 		return (bool) get_post_type_object( $type );
 	}
 
+	/** Both sides of a status transition use the same private AI Note exception. */
+	public static function is_post_status_eligible_for_training( $status, $post_type ) {
+		return $status === 'publish' || ( $status === 'private' && $post_type === self::AI_PRO_NOTES_POST_TYPE );
+	}
+
+	/**
+	 * Check the post itself without firing WordPress error hooks on routine saves such as draft autosaves.
+	 *
+	 * @param WP_Post $post
+	 * @return string Exclusion reason, or an empty string if the post passes the local checks.
+	 */
+	public static function get_post_training_exclusion_code( $post ) {
+		if ( ! self::is_post_status_eligible_for_training( $post->post_status, $post->post_type ) ) {
+			return 'post_not_published';
+		}
+		if ( ! empty( $post->post_password ) ) {
+			return 'post_password_protected';
+		}
+		return $post->post_mime_type === 'kb_link' ? 'linked_article' : '';
+	}
+
 	/**
 	 * Check if a post is eligible for AI training data.
 	 * Centralizes all eligibility checks for posts being added to AI training.
 	 *
 	 * @param WP_Post|int $post Post object or post ID
+	 * @param bool        $check_visibility_filter Whether to run visibility filters (e.g. Access Manager public-only check). Pass false for admin-only tools like Content Analysis and Quizzes.
 	 * @return true|WP_Error True if eligible, WP_Error with reason if not
 	 */
-	public static function is_post_eligible_for_ai_training( $post ) {
+	public static function is_post_eligible_for_ai_training( $post, $check_visibility_filter = true ) {
 		
 		// Get post object if ID was passed
 		$was_numeric = is_numeric( $post );
@@ -591,33 +640,37 @@ class EPKB_AI_Utilities {
 			return new WP_Error( 'invalid_post', $message );
 		}
 
-		// Check post status - allow 'publish' for all, and 'private' for AI Notes
-		$allowed_statuses = array( 'publish' );
-		if ( $post->post_type === self::AI_PRO_NOTES_POST_TYPE ) {
-			$allowed_statuses[] = 'private';
-		}
-		if ( ! in_array( $post->post_status, $allowed_statuses, true ) ) {
-			return new WP_Error( 'post_not_published', sprintf( __( 'Post is not published (current status: %s)', 'echo-knowledge-base' ), $post->post_status ) );
-		}
-		
-		// Check if post is password protected
-		if ( ! empty( $post->post_password ) ) {
-			return new WP_Error( 'post_password_protected', __( 'Post is password protected', 'echo-knowledge-base' ) );
-		}
-		
-		// Check if it's a linked article (from echo-links-editor plugin)
-		if ( $post->post_mime_type === 'kb_link' ) {
-			return new WP_Error( 'linked_article', __( 'Linked articles are excluded from AI training data', 'echo-knowledge-base' ) );
+		// each message is shown to the admin as is, so it says what is wrong with the post and how to fix it
+		$restricted_message = __( 'Access to this post is restricted. Make it public to use it with AI.', 'echo-knowledge-base' );
+		$reason = self::get_post_training_exclusion_code( $post );
+		switch ( $reason ) {
+			case 'post_not_published':
+				if ( $post->post_status === 'trash' ) {
+					return new WP_Error( $reason, __( 'This post is in the Trash. Restore and publish it to use it with AI.', 'echo-knowledge-base' ) );
+				}
+				// Access Manager keeps a restricted article private and would undo publishing it
+				if ( $post->post_status === 'private' && EPKB_Utilities::is_amag_on() && EPKB_KB_Handler::is_kb_post_type( $post->post_type ) ) {
+					return new WP_Error( $reason, $restricted_message );
+				}
+				$status_object = get_post_status_object( $post->post_status );
+				// translators: %s is the post status, e.g. Private
+				return new WP_Error( $reason, sprintf( __( 'This post is not published (current status: %s). Publish it to use it with AI.', 'echo-knowledge-base' ), $status_object ? $status_object->label : $post->post_status ) );
+			case 'post_password_protected':
+				return new WP_Error( $reason, __( 'This post is password protected. Remove the password to use it with AI.', 'echo-knowledge-base' ) );
+			case 'linked_article':
+				return new WP_Error( $reason, __( 'This is a linked article. It points to another page or file, so it cannot be used with AI.', 'echo-knowledge-base' ) );
 		}
 
-		// FUTURE: let Access Manager and other visibility plugins exclude restricted content
-		/* $is_eligible = apply_filters( 'epkb_ai_is_post_eligible_for_training', true, $post );
-		if ( is_wp_error( $is_eligible ) ) {
-			return $is_eligible;
+		// Access Manager and other visibility plugins exclude restricted content; a check that fails on their side excludes the post as well
+		if ( $check_visibility_filter ) {
+			$is_eligible = apply_filters( 'epkb_ai_is_post_eligible_for_training', true, $post );
+			if ( is_wp_error( $is_eligible ) ) {
+				return $is_eligible;
+			}
+			if ( ! $is_eligible ) {
+				return new WP_Error( 'post_restricted', $restricted_message );
+			}
 		}
-		if ( ! $is_eligible ) {
-			return new WP_Error( 'post_restricted', __( 'Post is restricted and excluded from AI training data', 'echo-knowledge-base' ) );
-		} */
 
 		return true;
 	}
@@ -625,8 +678,9 @@ class EPKB_AI_Utilities {
 	/**
 	 * Reconcile post-backed training data rows with their source posts.
 	 *
-	 * Used when the Training Data UI is refreshed or opened.
-	 * Missing or no-longer-eligible sources are marked as skipped.
+	 * Used when the Training Data UI is refreshed or opened; catches changes that no hook saw (e.g. a post status set with direct SQL).
+	 * Missing or no-longer-eligible sources are marked as skipped; those with a provider file are queued for the removal worker,
+	 * so the page load makes no provider calls.
 	 * Synced items whose source changed are marked as outdated.
 	 *
 	 * @param int                      $collection_id Collection ID.
@@ -657,13 +711,28 @@ class EPKB_AI_Utilities {
 			return;
 		}
 
+		// load the posts in one query instead of one per row, and from the database: a status set with direct SQL can leave the earlier post
+		// in a persistent object cache
+		$training_rows = array_filter( $training_rows, array( __CLASS__, 'is_refresh_reconcilable_training_row' ) );
+		$post_ids = array_map( 'absint', wp_list_pluck( $training_rows, 'item_id' ) );
+		foreach ( $post_ids as $post_id ) {
+			wp_cache_delete( $post_id, 'posts' );
+		}
+		_prime_post_caches( $post_ids, false, false );
+
+		$removal_post_ids = array();
 		foreach ( $training_rows as $training_row ) {
-			if ( ! self::is_refresh_reconcilable_training_row( $training_row ) ) {
+
+			// visibility plugins are not asked for each row: Access Manager sets its restricted articles to private, which the status check catches
+			$post = get_post( absint( $training_row->item_id ) );
+			$unavailable_source_code = self::get_training_row_unavailable_source_code( $post, false );
+
+			// a provider file is deleted by the removal worker; a row already queued is queued again in case its cron event was lost or its retries ran out
+			if ( ! empty( $training_row->file_id ) && ( ! empty( $unavailable_source_code ) || $training_row->status === 'removing' ) ) {
+				$removal_post_ids[] = $training_row->item_id;
 				continue;
 			}
 
-			$post = get_post( absint( $training_row->item_id ) );
-			$unavailable_source_code = self::get_training_row_unavailable_source_code( $post );
 			if ( ! empty( $unavailable_source_code ) ) {
 				self::mark_unavailable_training_row_as_skipped( $training_row, $unavailable_source_code, $training_data_db );
 				continue;
@@ -680,6 +749,8 @@ class EPKB_AI_Utilities {
 			$training_data_db->update_training_data( $training_row->id, array( 'status' => 'outdated' ) );
 			$has_outdated_rows = true;
 		}
+
+		EPKB_AI_Sync_Hooks::queue_provider_file_removal( $removal_post_ids, array( $collection_id ) );
 
 		// a change that no save hook caught (e.g. made while auto-sync was off) is sent by auto-sync like any other waiting row
 		if ( ! empty( $has_outdated_rows ) ) {
@@ -720,7 +791,7 @@ class EPKB_AI_Utilities {
 	 * @param object                    $training_row Training data row.
 	 * @param string                    $unavailable_source_code Source unavailability code.
 	 * @param EPKB_AI_Training_Data_DB  $training_data_db Training data DB instance.
-	 * @return bool|WP_Error
+	 * @return int|WP_Error Number of updated rows
 	 */
 	private static function mark_unavailable_training_row_as_skipped( $training_row, $unavailable_source_code, $training_data_db ) {
 
@@ -731,13 +802,7 @@ class EPKB_AI_Utilities {
 			}
 		}
 
-		return $training_data_db->update_training_data( $training_row->id, array(
-			'status'        => 'skipped',
-			'error_code'    => $unavailable_source_code === 'post_not_found' ? 404 : 400,
-			'error_message' => $unavailable_source_code,
-			'file_id'       => '',
-			'store_id'      => '',
-		) );
+		return $training_data_db->mark_file_removed( $training_row, $unavailable_source_code === 'post_not_found' ? 404 : 400, $unavailable_source_code );
 	}
 
 	/**
@@ -762,15 +827,16 @@ class EPKB_AI_Utilities {
 	 * Get the refresh reconciliation error code for an unavailable source post.
 	 *
 	 * @param WP_Post|null $post Source post.
+	 * @param bool $check_visibility_filter Whether to run visibility filters, see is_post_eligible_for_ai_training().
 	 * @return string Empty string when the post is available.
 	 */
-	private static function get_training_row_unavailable_source_code( $post ) {
+	private static function get_training_row_unavailable_source_code( $post, $check_visibility_filter = true ) {
 
 		if ( empty( $post ) || ! is_object( $post ) || empty( $post->ID ) ) {
 			return 'post_not_found';
 		}
 
-		$eligibility_check = self::is_post_eligible_for_ai_training( $post );
+		$eligibility_check = self::is_post_eligible_for_ai_training( $post, $check_visibility_filter );
 		if ( ! is_wp_error( $eligibility_check ) ) {
 			return '';
 		}
@@ -806,7 +872,7 @@ class EPKB_AI_Utilities {
 	 * @return array
 	 */
 	private static function get_refresh_reconcilable_training_statuses() {
-		return array( 'pending', 'added', 'updated', 'outdated', 'removing' );
+		return array( 'pending', 'added', 'updated', 'outdated', 'error', 'removing' );
 	}
 
 	/**
@@ -836,6 +902,7 @@ class EPKB_AI_Utilities {
 		$vector_store_handler = EPKB_AI_Provider::get_vector_store_handler( $provider );
 		$log_context = array(
 			'training_data_id' => isset( $record->id ) ? (int) $record->id : 0,
+			'title'            => isset( $record->title ) ? (string) $record->title : '',
 			'item_id'          => isset( $record->item_id ) ? (string) $record->item_id : '',
 			'collection_id'    => isset( $record->collection_id ) ? (int) $record->collection_id : 0,
 			'provider'         => $provider,
@@ -845,7 +912,8 @@ class EPKB_AI_Utilities {
 		);
 		$cleanup_error = null;
 
-		if ( ! empty( $record->store_id ) ) {
+		// Gemini stores the file directly in the vector store, so deleting it from storage also removes it from the store.
+		if ( $provider !== EPKB_AI_Provider::PROVIDER_GEMINI && ! empty( $record->store_id ) ) {
 			$remove_result = $vector_store_handler->remove_file_from_vector_store( $record->store_id, $record->file_id );
 			if ( is_wp_error( $remove_result ) && $remove_result->get_error_code() !== 'not_found' ) {
 				EPKB_AI_Log::add_log( $remove_result, array_merge( $log_context, array(
@@ -1257,9 +1325,10 @@ class EPKB_AI_Utilities {
 				$file_reference = $match[0];
 				$post_id = $match[1];
 
-				// Get the post to retrieve its title
+				// The post ID comes from the answer text, which a visitor can steer, so a title is shown only for content that is public
+				// (published, no password, not restricted by Access Manager) and of a post type that has public pages
 				$post = get_post( $post_id );
-				if ( $post ) {
+				if ( $post && is_post_type_viewable( $post->post_type ) && ! is_wp_error( self::is_post_eligible_for_ai_training( $post ) ) ) {
 					// Get the article URL
 					$article_url = get_permalink( $post_id );
 					// Get the article title

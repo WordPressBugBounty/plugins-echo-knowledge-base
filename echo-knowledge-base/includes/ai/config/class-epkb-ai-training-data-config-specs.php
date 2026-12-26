@@ -75,9 +75,17 @@ class EPKB_AI_Training_Data_Config_Specs extends EPKB_AI_Config_Base {
 	 * @return array|WP_Error Array of training data collection configurations or WP_Error if strict mode and error occurs
 	 */
 	public static function get_training_data_collections( $strict_mode = false, $use_active_provider = true ) {
+		global $wpdb;
 
-		$collections = get_option( self::OPTION_NAME, array() );
-		if ( $collections === false && $strict_mode ) {
+		$collections = get_option( self::OPTION_NAME, null );
+		// WordPress can cache a failed SELECT as a missing option. Confirm absence before allowing a write.
+		if ( $strict_mode && $collections === null && empty( $wpdb->last_error ) ) {
+			$exists = $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM $wpdb->options WHERE option_name = %s", self::OPTION_NAME ) );
+			if ( $exists === null && empty( $wpdb->last_error ) ) {
+				return array();
+			}
+		}
+		if ( $strict_mode && ( $collections === null || $collections === false ) ) {
 			return new WP_Error( 'option_read_failed', __( 'Failed to read training data collections from database', 'echo-knowledge-base' ) );
 		}
 
@@ -131,6 +139,12 @@ class EPKB_AI_Training_Data_Config_Specs extends EPKB_AI_Config_Base {
 	public static function get_auto_sync_collections() {
 
 		if ( ! EPKB_AI_Sync_Hooks::is_auto_sync_available() ) {
+			return array();
+		}
+
+		// Loading full collections can repair and write legacy provider settings. Leave manual sites alone on post saves.
+		$collections = get_option( self::OPTION_NAME, array() );
+		if ( ! is_array( $collections ) || ! in_array( 'on', array_column( $collections, 'ai_training_data_auto_sync' ), true ) ) {
 			return array();
 		}
 
@@ -260,33 +274,40 @@ class EPKB_AI_Training_Data_Config_Specs extends EPKB_AI_Config_Base {
 			return $db_collections;
 		}
 
-		// Get existing collections from configuration
-		$config_collections = self::get_training_data_collections( false, false );
+		// Never rebuild access settings from defaults after a failed configuration read.
+		$config_collections = self::get_training_data_collections( true, false );
 		if ( is_wp_error( $config_collections ) ) {
-			$config_collections = array(); // Start with empty if error
+			return $config_collections;
 		}
 
 		// Check each database collection ID
 		$updated = false;
 		foreach ( $db_collections as $collection_id => $db_provider ) {
 
-			if ( isset( $config_collections[$collection_id]['ai_training_data_provider'] ) && $config_collections[$collection_id]['ai_training_data_provider'] === $db_provider ) {
-				continue;  // Collection already exists in config
+			$provider = EPKB_AI_Provider::get_recognized_provider( $db_provider );
+			if ( $provider === '' ) {
+				continue;
 			}
 
-			// If collection doesn't exist in config, add it with default settings
-			$existing_data = $training_data_db->get_training_data_by_collection( $collection_id );
-			$first_entry = ! empty( $existing_data ) ? reset( $existing_data ) : null;
-			$config_collections[$collection_id] = array(
-				'ai_training_data_store_name' => self::get_default_collection_name( $collection_id ),
-				'ai_training_data_store_id' => isset( $first_entry->store_id ) ? $first_entry->store_id : '',
-				'ai_training_data_provider' => $db_provider,
-				'ai_training_data_store_post_types' => [EPKB_KB_Handler::KB_POST_TYPE_PREFIX . EPKB_KB_Config_DB::DEFAULT_KB_ID],
-				'ai_training_data_use_summary' => 'off',
-				'ai_training_data_auto_sync' => 'off',
-				'ai_training_data_auto_add' => 'off',
-			);
+			// Preserve collection settings and never replace a configured store with an older training row.
+			if ( isset( $config_collections[ $collection_id ] ) ) {
+				if ( $config_collections[ $collection_id ]['ai_training_data_provider'] === $provider && ! empty( $config_collections[ $collection_id ]['ai_training_data_store_id'] ) ) {
+					continue;
+				}
+			} else {
+				$config_collections[ $collection_id ] = self::get_default_config();
+				$config_collections[ $collection_id ]['ai_training_data_store_name'] = self::get_default_collection_name( $collection_id );
+			}
 
+			// Read the original rows because the stored provider slug may differ from its normalized name.
+			$config_collections[ $collection_id ]['ai_training_data_provider'] = $provider;
+			$config_collections[ $collection_id ]['ai_training_data_store_id'] = '';
+			foreach ( $training_data_db->get_training_data_by_collection( $collection_id ) as $row ) {
+				if ( ! empty( $row->store_id ) && EPKB_AI_Provider::get_recognized_provider( $row->provider ) === $provider ) {
+					$config_collections[ $collection_id ]['ai_training_data_store_id'] = $row->store_id;
+					break;
+				}
+			}
 			$updated = true;
 		}
 		

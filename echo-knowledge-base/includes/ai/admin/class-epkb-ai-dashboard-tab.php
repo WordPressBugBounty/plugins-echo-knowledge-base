@@ -590,12 +590,15 @@ add_action( 'wp_ajax_epkb_check_training_data_sync', array( $this, 'ajax_check_t
 		
 		/** @disregard P1011 Check cron status */
 		if ( defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON ) {
-			if ( ! empty( EPKB_AI_Training_Data_Config_Specs::get_auto_sync_collections() ) ) {
+
+			// content that is no longer public is removed from the AI provider by a WP-Cron worker on every site; the training data table exists once a collection does
+			$has_waiting_removals = ! empty( get_option( EPKB_AI_Training_Data_Config_Specs::OPTION_NAME ) ) && ( new EPKB_AI_Training_Data_DB() )->get_training_data_count( array( 'status' => 'removing' ) ) > 0;
+			if ( $has_waiting_removals || ! empty( EPKB_AI_Training_Data_Config_Specs::get_auto_sync_collections() ) ) {
 				$checks[] = array(
 					'id' => 'cron_disabled',
 					'status' => 'warning',
 					'message' => __( 'WP Cron is disabled', 'echo-knowledge-base' ),
-					'action' => __( 'Auto-sync requires WP Cron or external cron', 'echo-knowledge-base' ),
+					'action' => $has_waiting_removals ? __( 'Content that is no longer public is waiting to be removed from AI, which requires WP Cron or external cron', 'echo-knowledge-base' ) : __( 'Auto-sync requires WP Cron or external cron', 'echo-knowledge-base' ),
 					'details' => __( 'Set up external cron or enable WP Cron', 'echo-knowledge-base' )
 				);
 			}
@@ -946,8 +949,9 @@ add_action( 'wp_ajax_epkb_check_training_data_sync', array( $this, 'ajax_check_t
 		$quiz_demo_url = EPKB_Quizzes_Utilities::get_demo_quiz_url();
 		$training_data_url = admin_url( 'edit.php?post_type=epkb_post_type_1&page=epkb-kb-ai-features&active_tab=training-data' );
 
-		return array(
-			array(
+		// Auto-Sync is not available with Access Manager
+		return array_values( array_filter( array(
+			EPKB_Utilities::is_amag_on() ? null : array(
 				'date' => '2026-12-15',
 				'type' => 'feature',
 				'title' => __( 'Training Data Auto-Sync (PRO)', 'echo-knowledge-base' ),
@@ -1008,7 +1012,7 @@ add_action( 'wp_ajax_epkb_check_training_data_sync', array( $this, 'ajax_check_t
 				'secondary_link' => $quiz_demo_url,
 				'secondary_link_label' => __( 'See Demo Quiz', 'echo-knowledge-base' )
 			),
-		);
+		) ) );
 	}
 	
 	/**
@@ -1020,7 +1024,7 @@ add_action( 'wp_ajax_epkb_check_training_data_sync', array( $this, 'ajax_check_t
 		$has_ai_features_pro = EPKB_AI_Utilities::is_ai_features_pro_enabled();
 		$quiz_demo_url = EPKB_Quizzes_Utilities::get_demo_quiz_url();
 
-		return array(
+		return array_values( array_filter( array(
 			array_merge( array(
 				'id'            => 'ai-chat',
 				'icon'          => 'epkbfa epkbfa-comments',
@@ -1059,7 +1063,7 @@ add_action( 'wp_ajax_epkb_check_training_data_sync', array( $this, 'ajax_check_t
 					__( 'SEO-aware suggestions', 'echo-knowledge-base' ),
 				),
 			), self::get_ai_feature_action_links( admin_url( 'edit.php?post_type=epkb_post_type_1&page=epkb-kb-ai-features&active_tab=content-analysis' ), $has_ai_features_pro, true ) ),
-			array_merge( array(
+			EPKB_Utilities::is_amag_on() ? null : array_merge( array(		// Auto-Sync is not available with Access Manager
 				'id'            => 'training-data-auto-sync',
 				'icon'          => 'epkbfa epkbfa-refresh',
 				'title'         => __( 'Training Data Auto-Sync', 'echo-knowledge-base' ),
@@ -1152,7 +1156,7 @@ add_action( 'wp_ajax_epkb_check_training_data_sync', array( $this, 'ajax_check_t
 					__( 'Tooltip auto-highlighting', 'echo-knowledge-base' ),
 				),
 			), self::get_ai_feature_action_links( self::get_glossary_admin_url( '#glossary-ai-generate' ), $has_ai_features_pro ) ),
-		);
+		) ) );
 	}
 
 	/**
